@@ -1,4 +1,0 @@
-## 资料
-
-- [Personal Agent 落地思考：主动性从哪来，又卡在哪？](<https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA==&mid=2247512178&idx=1&sn=78ebbd60fa0df076d9e53b5ae7d109e0&chksm=ce298c333263e6b261af22f78eb86733539502feea74e0b9587c9e6fff4c6642aae965140db4&mpshare=1&scene=1&srcid=1026BM27jY0deh45bm0GPFpq&sharer_shareinfo=1bc44d3c3523c819796c03d025f9f210&sharer_shareinfo_first=1bc44d3c3523c819796c03d025f9f210#rd>) ^bk-191
-- [百度网盘不再只是"存文件"：从被动存储到主动服务，AI 重构的完整思路](<https://mp.weixin.qq.com/s?__biz=MjM5OTEwNjI2MA==&mid=2651931735&idx=3&sn=86428d02d852a8b5cb22cdc7204befc2&chksm=bc08a1840a9b7a05032034d3c172654f3457148383e8c89085f48a8e0d6016bb8eae2b3b5425&mpshare=1&scene=1&srcid=0919m2s6eguUVBFFRtURCJ3d&sharer_shareinfo=316bf38273566608fd69f6ceb2b0b6a5&sharer_shareinfo_first=316bf38273566608fd69f6ceb2b0b6a5#rd>) ^bk-125

@@ -2,7 +2,7 @@
 
 ### RLHF vs RLAIF 对比与 Policy Optimization（PO）统一优化框架
 
-> **来源**：[[B · MiniMind 大语言模型]] · Ⅳ 强化学习 · 路线对比与 PO 算法的统一视角
+> **来源**：[[A · MiniMind 大语言模型]] · Ⅳ 强化学习 · 路线对比与 PO 算法的统一视角
 
 在 LLM 的后训练实践中，常见的强化学习路径主要有两条：
 
@@ -58,7 +58,7 @@ LPO=−JPO
 
 ### RLAIF / RLVR 广义反馈、奖励机制多样性与奖励稀疏问题
 
-> **来源**：[[B · MiniMind 大语言模型]] · 7' RLAIF · 数据格式、Model/Rule/Environment 奖励与奖励稀疏分析
+> **来源**：[[A · MiniMind 大语言模型]] · 7' RLAIF · 数据格式、Model/Rule/Environment 奖励与奖励稀疏分析
 
 稍微花篇幅解释一下，我还是更想把这一节叫作 `RLAIF`，虽然严格来说，这个命名并不完全准确。像 RLVR 这类依赖可验证奖励的路线，本身有相对独立的脉络，很难被简单并进狭义的 AI feedback 里。 但如果把“AI”理解得稍微宽一点，我又觉得这个名字并非完全说不通：奖励既可以来自奖励模型、judge model 这类显式的智能体，也可以来自规则函数、Ground Truth校验、工具调用结果、环境返回状态这类可自动获得的信号。规则足够复杂、符号系统足够丰富时，它们和“智能反馈”之间的边界，本来就未必那么泾渭分明。 因此这一章更想讨论的，其实是 LLM 在 SFT 之后，借助各种**非人工、可自动获得的反馈信号**继续做强化学习优化的方法。比如数学题答案是否正确、工具调用执行代码能否通过测试用例、推理过程是否符合格式...都可以自动化判断。 对于单轮可验证任务，这类反馈往往更接近“即时打分”；而在 Agentic RL 场景中，奖励则更常表现为多步交互后的延迟结算，甚至直接来自环境本身。 它们共同的特点通常都是**On-Policy**与**可扩展性强**——不需要昂贵的人工标注，可以生成海量训练样本，让模型在在线大量试错中快速进化。
 
@@ -136,7 +136,7 @@ RLAIF训练既可以针对推理模型也可以针对非推理模型，区别仅
 
 ### PPO（Proximal Policy Optimization）与 DPO 对比及双网络收敛特征
 
-> **来源**：[[B · MiniMind 大语言模型]] · 7.1 PPO（已略去启动脚本）
+> **来源**：[[A · MiniMind 大语言模型]] · 7.1 PPO（已略去启动脚本）
 
 PPO 是 2017 年 OpenAI 提出的非常经典的强化学习算法，也是 LLM RL 领域最常见的基线方法之一。
 
@@ -172,7 +172,7 @@ MiniMind 的 PPO 实现包含 Actor（生成回答）、Critic（评估回答价
 
 ### GRPO（Group Relative Policy Optimization）分组相对优势与退化组分析
 
-> **来源**：[[B · MiniMind 大语言模型]] · 7.2 GRPO（已略去启动脚本）
+> **来源**：[[A · MiniMind 大语言模型]] · 7.2 GRPO（已略去启动脚本）
 
 2025 年初，随着 DeepSeek-R1 火爆出圈，来自 DeepSeekMath 论文的 GRPO 也迅速进入主流视野，一度成为最受关注的 RL 算法之一。不过 AI 领域向来迭代极快。时至今日，GRPO 更多已经演变成各类 XXPO 变体（如 DAPO、GSPO、CISPO 等）的共同基线。一句话概括它的核心创新，就是“分组相对价值估计”。
 
@@ -202,7 +202,7 @@ GRPO 更显著的问题是退化组（Degenerate Groups）：如果某个问题�
 
 ### CISPO（Clipped Importance Sampling Policy Optimization）与 RL 统一框架总结表
 
-> **来源**：[[B · MiniMind 大语言模型]] · 7.3 CISPO 与 RL 小结
+> **来源**：[[A · MiniMind 大语言模型]] · 7.3 CISPO 与 RL 小结
 
 ##### 7.3 [Clipped Importance Sampling Policy Optimization](https://huggingface.co/papers/2506.13585)
 
@@ -237,7 +237,7 @@ CISPO在GRPO基础上，把原本容易被clip成常数的策略项改写成“�
 
 ### 多轮 Tool-Use Rollout、延迟联合奖励与训推分离架构
 
-> **来源**：[[B · MiniMind 大语言模型]] · 7.4 Agentic RL（已略去训练与评估 CLI 命令）
+> **来源**：[[A · MiniMind 大语言模型]] · 7.4 Agentic RL（已略去训练与评估 CLI 命令）
 
 “Agentic”的概念其实很大，所以这里说的 Agentic 只能是一个相对狭义的版本：它更聚焦于让 MiniMind 这样的~百M小模型在有限工具集上学会基础的调用、观察与再规划能力，而不是去覆盖完整 Agent 系统里更大范围的状态管理、长期记忆与复杂工作流编排。
 
@@ -273,13 +273,3 @@ R(τ)=Ranswer+Rtool+Rformat+Rrm−Runfinished
 - 工具执行与环境反馈本身不直接进入 loss，但会直接影响整条轨迹的 reward 质量
 
 所以我自己会把这套实现视为 MiniMind 里一个很有意思的过渡版本：虽然还远不是工业级 Agent 训练框架，但已经把 **模板组织、工具执行、多轮 rollout、延迟奖励、训推分离** 这些关键元素真正实现了最小串联（也许目前没有比它更简洁的了）。
-
----
-
-## 资料
-
-- [Agent Lightning · 智能体强化学习框架](<https://arxiv.org/abs/2508.03680>)
-- [DeepSeekMath · GRPO 与强化学习](<https://arxiv.org/abs/2402.03300>)
-- [[F · 监督微调与参数高效训练|监督微调与参数高效训练]]
-- [Agent Lightning v1.0 开源：面向真实Agent Harness的轻量级强化学习框架](<https://zhuanlan.zhihu.com/p/2074220666811949400>)　·　知乎　·　微软亚洲研究院　·　2026-08-22 ^cn2612-z27
-- [[B · MiniMind 大语言模型#Ⅳ 强化学习（可选）|MiniMind · 后训练强化学习与 Agentic RL 原文]]

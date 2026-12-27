@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 422">
+  <title>大模型训练四阶段与上线后权重冻结分界</title>
+  <desc>上方展示修改参数的四个训练阶段（预训练、监督微调、偏好对齐、推理强化学习），中间为权重冻结分界线，下方展示权重固定后的三种在线使用方式。</desc>
+  <defs>
+    <style>
+      text {
+        font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      }
+      .zone { font-size: 12.5px; font-weight: 600; fill: #64748b; }
+      .title { font-size: 13.5px; font-weight: 600; fill: #1f2937; }
+      .title-blue { font-size: 13.5px; font-weight: 600; fill: #1d5494; }
+      .body { font-size: 12px; fill: #3e4753; }
+      .sub { font-size: 11.5px; fill: #64748b; }
+      .divider-text { font-size: 12px; font-weight: 600; fill: #1d5494; }
+    </style>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="422" fill="#ffffff"/>
+
+  <!-- Upper Zone: Training -->
+  <rect x="20" y="18" width="720" height="172" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="42" class="zone">训练阶段（离线高算力）：真正改动内部权重与偏置</text>
+
+  <!-- Stage 1 -->
+  <rect x="36" y="58" width="154" height="112" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="113" y="82" text-anchor="middle" class="title">1. 预训练</text>
+  <text x="113" y="103" text-anchor="middle" class="body">万亿级无标注语料</text>
+  <text x="113" y="121" text-anchor="middle" class="sub">自监督猜下一个词</text>
+  <line x1="54" y1="136" x2="172" y2="136" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="113" y="156" text-anchor="middle" class="title-blue">产出：基座模型</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="190" y1="114" x2="210" y2="114" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+  <!-- Stage 2 -->
+  <rect x="214" y="58" width="154" height="112" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="291" y="82" text-anchor="middle" class="title">2. 监督微调 (SFT)</text>
+  <text x="291" y="103" text-anchor="middle" class="body">指令 + 理想答复样例</text>
+  <text x="291" y="121" text-anchor="middle" class="sub">仅对答复段算 Loss</text>
+  <line x1="232" y1="136" x2="350" y2="136" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="291" y="156" text-anchor="middle" class="title-blue">产出：指令模型</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="368" y1="114" x2="388" y2="114" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+  <!-- Stage 3 -->
+  <rect x="392" y="58" width="154" height="112" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="469" y="82" text-anchor="middle" class="title">3. 偏好对齐</text>
+  <text x="469" y="103" text-anchor="middle" class="body">RLHF / DPO 排序优化</text>
+  <text x="469" y="121" text-anchor="middle" class="sub">对齐有用、诚实与安全</text>
+  <line x1="410" y1="136" x2="528" y2="136" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="469" y="156" text-anchor="middle" class="title-blue">产出：对话助手</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="546" y1="114" x2="566" y2="114" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Stage 4 -->
+  <rect x="570" y="58" width="154" height="112" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="647" y="82" text-anchor="middle" class="title-blue">4. 推理强化学习</text>
+  <text x="647" y="103" text-anchor="middle" class="body">数学/代码硬结果奖励</text>
+  <text x="647" y="121" text-anchor="middle" class="sub">先拉长草稿链再作答</text>
+  <line x1="588" y1="136" x2="706" y2="136" stroke="#cfe0f2" stroke-width="1"/>
+  <text x="647" y="156" text-anchor="middle" class="title-blue">产出：推理模型</text>
+
+  <!-- Divider Line: Frozen Weights Boundary -->
+  <line x1="20" y1="218" x2="740" y2="218" stroke="#3b82d6" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <rect x="184" y="204" width="392" height="28" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="380" y="222" text-anchor="middle" class="divider-text">权重冻结分界线：部署上线后日常对话不再修改任何参数</text>
+
+  <!-- Lower Zone: Inference / Application -->
+  <rect x="20" y="246" width="720" height="158" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="270" class="zone">在线运行阶段（权重不动）：按改动代价从低到高选择扩展手段</text>
+
+  <!-- Card 1 -->
+  <rect x="36" y="286" width="214" height="100" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="143" y="310" text-anchor="middle" class="title">① 提示词与少样本样例</text>
+  <text x="143" y="333" text-anchor="middle" class="body">写清规矩并附 2～3 个好例子</text>
+  <text x="143" y="352" text-anchor="middle" class="sub">迭代秒级，能稳住就停在这里</text>
+  <text x="143" y="371" text-anchor="middle" class="sub">边界：受单次上下文窗口约束</text>
+
+  <!-- Card 2 -->
+  <rect x="273" y="286" width="214" height="100" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="380" y="310" text-anchor="middle" class="title-blue">② 检索增强生成（RAG）</text>
+  <text x="380" y="333" text-anchor="middle" class="body">答前现查知识库并塞入原文</text>
+  <text x="380" y="352" text-anchor="middle" class="sub">适合常更新、要查出处的事实</text>
+  <text x="380" y="371" text-anchor="middle" class="sub">暗坑：切块漏掉例外条款照样错</text>
+
+  <!-- Card 3 -->
+  <rect x="510" y="286" width="214" height="100" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="617" y="310" text-anchor="middle" class="title">③ 混合路由与 Agent</text>
+  <text x="617" y="333" text-anchor="middle" class="body">按复杂度选模型并接外部工具</text>
+  <text x="617" y="352" text-anchor="middle" class="sub">只有长期固定套路才回线上微调</text>
+  <text x="617" y="371" text-anchor="middle" class="sub">靠代码硬校验替概率输出兜底</text>
+</svg>

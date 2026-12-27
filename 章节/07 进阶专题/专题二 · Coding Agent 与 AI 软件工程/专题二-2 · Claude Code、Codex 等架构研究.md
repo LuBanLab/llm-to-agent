@@ -1,9 +1,0 @@
-## 资料
-
-- [Claude Code · 执行循环、工具与上下文](<https://code.claude.com/docs/en/how-claude-code-works>)
-- [OpenAI · Unrolling the Codex Agent Loop](<https://openai.com/index/unrolling-the-codex-agent-loop/>)
-- [[Claude Code|Claude Code]]
-- [重磅！Claude Code的Harness实战教程来了！](<https://mp.weixin.qq.com/s?__biz=MzIyNjM2MzQyNg==&mid=2247730045&idx=1&sn=2580121ff467f292a96a18d7ea42b245&chksm=e9de7a944acd9bde26c155060d81d888d170a1f4302961dee2c21b4f18b44311ce0e289f0b57&mpshare=1&scene=1&srcid=1114LChfhULXvtKheTqoMAV4&sharer_shareinfo=5481c42a76a03cffd35e7b477aa0b12c&sharer_shareinfo_first=5481c42a76a03cffd35e7b477aa0b12c#rd>) ^bk-173
-- [Codex App 官方白皮书！10 个你今天就能抄的小技巧](<https://mp.weixin.qq.com/s?__biz=MzIzMzQyMzUzNw==&mid=2247518462&idx=1&sn=c205704c5a2526e1f4e0c3d37ea1c17c&chksm=e96345e231cf03ec27d5cf34bcac5d54c308ceeb3ee77e0788f9e35c515e207b92aa4f6604bc&mpshare=1&scene=1&srcid=0802OETDoVaTO4vzcZcQFLfS&sharer_shareinfo=d013298730b3a87bb5f71fb355379021&sharer_shareinfo_first=d013298730b3a87bb5f71fb355379021#rd>) ^bk-276
-- [Claude Code神级技巧：让AI编程更省心](<https://mp.weixin.qq.com/s?__biz=MzI2NDU4OTExOQ==&mid=2247696809&idx=1&sn=e7e00717c8a296b8e0d92558f032edf8&chksm=eb8ad655df7dbfeaa0c4ce1232adf3c6be5fd8acb774060487260fb3e6ef45f831b6c35c81ea&mpshare=1&scene=1&srcid=0805dvYNzOfxTUk70PMlrXgB&sharer_shareinfo=db57b25361f5e9d8206898416740d909&sharer_shareinfo_first=db57b25361f5e9d8206898416740d909#rd>) ^bk-277
-- [重度使用 Claude Code 又半年：几个命令、一个搭档、两个坑](<https://mp.weixin.qq.com/s?__biz=Mzk5MDA4MzUwNw==&mid=2247484923&idx=1&sn=25d7a24985fbda11a349818ded39e403&chksm=c46c3d2b47724576a040d94d5bd8812449b894841a7931e4a7464426cf30b05bd220f112c51d&mpshare=1&scene=1&srcid=0527LA22UrAe2qXT7Tmj5hgV&sharer_shareinfo=8b7c230a5ee4bb046e19fe1c42205381&sharer_shareinfo_first=8b7c230a5ee4bb046e19fe1c42205381#rd>) ^bk-287
