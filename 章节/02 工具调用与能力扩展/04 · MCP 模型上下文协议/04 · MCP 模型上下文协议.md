@@ -1,0 +1,5 @@
+- [[4.1 · MCP 设计背景与架构]]
+- [[4.2 · Host、Client 与 Server]]
+- [[4.3 · Tools、Resources 与 Prompts]]
+- [[4.4 · 工具发现与通信机制]]
+- [[4.5 · 认证授权与安全边界]]

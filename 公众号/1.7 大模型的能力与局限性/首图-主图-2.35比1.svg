@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1880 800" role="img" aria-labelledby="ctitle cdesc">
+  <title id="ctitle">01.7 大模型的能力边界与尽头：从规模定律到为什么要造 Agent</title>
+  <desc id="cdesc">极简平面编辑风公众号首图，左侧为规模定律曲线与语言熵底线几何示意，右侧为标题排版。</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Flat calm deep slate background (zero 3D neon bloat) -->
+  <rect width="1880" height="800" fill="#16202e"/>
+  <rect width="1880" height="800" fill="url(#grid)"/>
+
+  <!-- Top subtle accent line -->
+  <rect x="0" y="0" width="1880" height="5" fill="#3b82d6"/>
+
+  <!-- Left geometric engineering diagram (x=110..790, y=140..650) -->
+  <rect x="110" y="138" width="680" height="524" rx="10" fill="#1c293a" stroke="#2c3e55" stroke-width="1.5"/>
+
+  <!-- Axes -->
+  <line x1="184" y1="210" x2="184" y2="544" stroke="#64748b" stroke-width="1.8"/>
+  <line x1="184" y1="544" x2="720" y2="544" stroke="#64748b" stroke-width="1.8"/>
+  <text x="172" y="200" text-anchor="end" class="font-mono" font-size="18" fill="#94a3b8">Loss</text>
+  <text x="720" y="576" text-anchor="end" class="font-mono" font-size="18" fill="#94a3b8">Compute / Scale (log)</text>
+
+  <!-- Subtle horizontal entropy floor -->
+  <line x1="184" y1="454" x2="716" y2="454" stroke="#64748b" stroke-width="1.8" stroke-dasharray="9 7"/>
+  <text x="710" y="486" text-anchor="end" class="font-mono" font-size="18" fill="#94a3b8">Entropy Floor E ≈ 1.69 nat</text>
+
+  <!-- Smooth Scaling Law curve (single soft blue) -->
+  <path d="M 206 236 C 280 342, 410 416, 706 446" fill="none" stroke="#3b82d6" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Sample data points along curve (exact Bezier coordinates) -->
+  <circle cx="243" cy="282" r="6" fill="#16202e" stroke="#3b82d6" stroke-width="3"/>
+  <circle cx="350" cy="359" r="6" fill="#16202e" stroke="#3b82d6" stroke-width="3"/>
+  <circle cx="494" cy="411" r="6" fill="#16202e" stroke="#3b82d6" stroke-width="3"/>
+  <circle cx="671" cy="442" r="7" fill="#3b82d6"/>
+
+  <!-- Minimal bottom transition nodes inside chart card: LLM -> Tools -> Agent -->
+  <line x1="184" y1="604" x2="716" y2="604" stroke="#2c3e55" stroke-width="1"/>
+  <text x="184" y="636" class="font-mono" font-size="18" fill="#94a3b8">LLM</text>
+  <text x="242" y="636" class="font-mono" font-size="18" fill="#475569">→</text>
+  <text x="278" y="636" class="font-mono" font-size="18" fill="#94a3b8">Tools &amp; RAG</text>
+  <text x="424" y="636" class="font-mono" font-size="18" fill="#475569">→</text>
+  <text x="460" y="636" class="font-mono" font-size="18" font-weight="600" fill="#7cb3f0">Agent &amp; Harness</text>
+
+  <!-- Right editorial typography block -->
+  <rect x="886" y="220" width="38" height="4" rx="2" fill="#3b82d6"/>
+  <text x="940" y="230" class="font-mono" font-size="24" font-weight="500" fill="#94a3b8" letter-spacing="1">01.7 · 从 LLM 到 Agent</text>
+
+  <text x="886" y="346" class="font-main" font-size="74" font-weight="600" fill="#f8fafc" letter-spacing="1">大模型的能力边界</text>
+  <text x="886" y="446" class="font-main" font-size="74" font-weight="600" fill="#f8fafc" letter-spacing="1">与为什么必须造 Agent</text>
+
+  <line x1="886" y1="504" x2="1006" y2="504" stroke="#2c3e55" stroke-width="2"/>
+  <text x="886" y="556" class="font-main" font-size="30" fill="#94a3b8">规模定律 · 锯齿状短板 · 工程四象限选型</text>
+</svg>

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" role="img" aria-labelledby="title desc">
+  <title id="title">3D / 4D 分布式多卡并行拓扑与工业级 Agent RL 训练架构</title>
+  <desc id="desc">上半部分按机内NVLink与跨机InfiniBand带宽边界展示TP、PP、ZeRO/FSDP、CP/EP四种并行方式与512卡典型立体拓扑；下半部分展示以微信GCore为例的工业级大规模后训练与Agent RL四项现场治理能力。</desc>
+  <defs>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Pure white canvas -->
+  <rect width="1600" height="880" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="64" y="68" class="font-main" font-size="30" font-weight="600" fill="#1b2736">3D / 4D 分布式多卡并行拓扑与工业级 Agent RL 架构</text>
+  <text x="64" y="102" class="font-main" font-size="18" fill="#64748b">按机内 NVLink 与跨机 InfiniBand 带宽边界切分计算，工业后训练现场进一步叠加分时复用、训推混布与动态容错</text>
+  <line x1="64" y1="126" x2="1536" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Top Left Group: Intra-node NVLink (x=64..416, w=352, h=288) -->
+  <rect x="64" y="152" width="352" height="288" rx="8" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+  <text x="88" y="186" class="font-main" font-size="15.5" font-weight="600" fill="#1d5494">机内高速互联 · NVLink（常 ≤ 8 卡）</text>
+
+  <!-- TP Card inside intra-node group -->
+  <rect x="84" y="202" width="312" height="218" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="106" y="236" class="font-main" font-size="19" font-weight="600" fill="#1d5494">TP · 张量并行</text>
+  <text x="374" y="236" text-anchor="end" class="font-mono" font-size="13" fill="#64748b">Tensor Parallel</text>
+  <line x1="106" y1="250" x2="374" y2="250" stroke="#dce9f8" stroke-width="1"/>
+  <!-- Minimal sliced matrix visual -->
+  <rect x="106" y="264" width="60" height="26" rx="3" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <rect x="172" y="264" width="60" height="26" rx="3" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <rect x="238" y="264" width="60" height="26" rx="3" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <rect x="304" y="264" width="70" height="26" rx="3" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="136" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#1d5494">GPU0</text>
+  <text x="202" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#1d5494">GPU1</text>
+  <text x="268" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#1d5494">GPU2</text>
+  <text x="339" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#1d5494">GPU3…</text>
+
+  <text x="106" y="324" class="font-main" font-size="15.5" fill="#3e4753">· 单层大矩阵按行或列切碎协作</text>
+  <text x="106" y="354" class="font-main" font-size="15.5" fill="#3e4753">· 每层前反向都需高频 AllReduce</text>
+  <text x="106" y="384" class="font-main" font-size="15.5" font-weight="500" fill="#c84b31">· 严禁出机：跨节点性能骤跌</text>
+
+  <!-- Top Right Group: Cross-node IB / RoCE (x=440..1536, w=1096, h=288) -->
+  <rect x="440" y="152" width="1096" height="288" rx="8" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="464" y="186" class="font-main" font-size="15.5" font-weight="600" fill="#3e4753">跨机互联层 · 400Gbps+ InfiniBand / RoCE</text>
+
+  <!-- PP Card (x=464..800, w=336) -->
+  <rect x="464" y="202" width="336" height="218" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="486" y="236" class="font-main" font-size="19" font-weight="600" fill="#1f2937">PP · 流水线并行</text>
+  <text x="778" y="236" text-anchor="end" class="font-mono" font-size="13" fill="#64748b">Pipeline</text>
+  <line x1="486" y1="250" x2="778" y2="250" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Minimal stage pipeline visual -->
+  <rect x="486" y="264" width="84" height="26" rx="3" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="528" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#3e4753">L1~L20</text>
+  <text x="582" y="282" text-anchor="middle" class="font-mono" font-size="13" fill="#3b82d6">→</text>
+  <rect x="594" y="264" width="84" height="26" rx="3" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="636" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#3e4753">L21~L40</text>
+  <text x="690" y="282" text-anchor="middle" class="font-mono" font-size="13" fill="#3b82d6">→</text>
+  <rect x="702" y="264" width="76" height="26" rx="3" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="740" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#3e4753">L41~</text>
+
+  <text x="486" y="324" class="font-main" font-size="15.5" fill="#3e4753">· 按层号跨机切分，点对点传激活</text>
+  <text x="486" y="354" class="font-main" font-size="15.5" fill="#3e4753">· 跨机通信极轻，首尾易出空闲气泡</text>
+  <text x="486" y="384" class="font-main" font-size="15.5" fill="#1d5494">· 靠 1F1B / DualPipe 双向压减气泡</text>
+
+  <!-- ZeRO / FSDP Card (x=820..1156, w=336) -->
+  <rect x="820" y="202" width="336" height="218" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="842" y="236" class="font-main" font-size="19" font-weight="600" fill="#1f2937">ZeRO / FSDP</text>
+  <text x="1134" y="236" text-anchor="end" class="font-mono" font-size="13" fill="#64748b">Sharded DP</text>
+  <line x1="842" y1="250" x2="1134" y2="250" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Minimal sharded state visual -->
+  <rect x="842" y="264" width="90" height="26" rx="3" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="887" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#1d5494">Opt 分片</text>
+  <rect x="942" y="264" width="90" height="26" rx="3" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="987" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#3e4753">Grad 分片</text>
+  <rect x="1042" y="264" width="92" height="26" rx="3" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1088" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#3e4753">Param 分片</text>
+
+  <text x="842" y="324" class="font-main" font-size="15.5" fill="#3e4753">· 优化器/梯度/参数分片散落各卡</text>
+  <text x="842" y="354" class="font-main" font-size="15.5" fill="#3e4753">· 按需 AllGather 拉取、用完即释放</text>
+  <text x="842" y="384" class="font-main" font-size="15.5" fill="#1d5494">· 显存直降 90%+，重叠通信 &lt;5%</text>
+
+  <!-- CP / EP Card (x=1176..1512, w=336) -->
+  <rect x="1176" y="202" width="336" height="218" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="1198" y="236" class="font-main" font-size="19" font-weight="600" fill="#1f2937">CP / EP 扩展并行</text>
+  <text x="1490" y="236" text-anchor="end" class="font-mono" font-size="13" fill="#64748b">Context / MoE</text>
+  <line x1="1198" y1="250" x2="1490" y2="250" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Minimal CP & EP visual -->
+  <rect x="1198" y="264" width="138" height="26" rx="3" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1267" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#3e4753">CP：切长序列</text>
+  <rect x="1348" y="264" width="142" height="26" rx="3" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1419" y="282" text-anchor="middle" class="font-mono" font-size="11.5" fill="#3e4753">EP：分散 MoE 专家</text>
+
+  <text x="1198" y="324" class="font-main" font-size="15.5" fill="#3e4753">· CP 沿长度切超长文，防激活爆卡</text>
+  <text x="1198" y="354" class="font-main" font-size="15.5" fill="#3e4753">· EP 将百位专家散落多卡协同计算</text>
+  <text x="1198" y="384" class="font-main" font-size="15.5" fill="#64748b">· EP 须防热门专家路由倾斜热点</text>
+
+  <!-- Middle topology & fallback strip (y=458..516) -->
+  <rect x="64" y="458" width="1472" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="90" y="493" class="font-main" font-size="16" fill="#1f2937">
+    <tspan font-weight="600" fill="#1d5494">典型 512 卡立体组合：</tspan>8 路机内 TP × 4 路跨机 PP × 16 路 DP（ZeRO/FSDP）
+  </text>
+  <line x1="744" y1="472" x2="744" y2="502" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="770" y="493" class="font-main" font-size="15.5" fill="#3e4753">
+    <tspan font-weight="600" fill="#1f2937">显存兜底：</tspan>激活重计算（+20%算力省 50%+显存） · CPU Offload（+5%耗时省 30%显存）
+  </text>
+
+  <!-- Bottom Section: Industrial Post-training & Agent RL Architecture (y=538..774) -->
+  <rect x="64" y="538" width="1472" height="236" rx="8" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="88" y="576" class="font-main" font-size="19" font-weight="600" fill="#1b2736">走出教科书：工业级大规模后训练与 Agent RL 现场治理（以微信 GCore 为例）</text>
+  <text x="1512" y="576" text-anchor="end" class="font-main" font-size="14.5" fill="#64748b">控制面与数据面分离 · 动态调度与容错</text>
+
+  <!-- 4 Industrial Cards (x starts 88, w=340, gap=21 -> 88 + 340*4 + 21*3 = 1511) -->
+  <!-- Card 1 -->
+  <rect x="88" y="596" width="340" height="156" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="108" y="614" width="30" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="123" y="631" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#1d5494">01</text>
+  <text x="148" y="632" class="font-main" font-size="17" font-weight="600" fill="#1f2937">多角色分时复用</text>
+  <text x="108" y="666" class="font-main" font-size="14.5" fill="#3e4753">生成、裁判、改写与梯度更新按阶段</text>
+  <text x="108" y="692" class="font-main" font-size="14.5" fill="#3e4753">“唤醒 / 休眠”复用同批 GPU，</text>
+  <text x="108" y="718" class="font-main" font-size="14.5" fill="#64748b">避免多模型全量常驻浪费显存。</text>
+
+  <!-- Card 2 -->
+  <rect x="449" y="596" width="340" height="156" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="469" y="614" width="30" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="484" y="631" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#1d5494">02</text>
+  <text x="509" y="632" class="font-main" font-size="17" font-weight="600" fill="#1f2937">训推混布弹性让卡</text>
+  <text x="469" y="666" class="font-main" font-size="14.5" fill="#3e4753">白天线上推理高峰自动让出算力，</text>
+  <text x="469" y="692" class="font-main" font-size="14.5" fill="#3e4753">深夜流量低峰弹性拉起续训，</text>
+  <text x="469" y="718" class="font-main" font-size="14.5" fill="#64748b">把集群闲时算力吃干榨净。</text>
+
+  <!-- Card 3 -->
+  <rect x="810" y="596" width="340" height="156" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="830" y="614" width="30" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="845" y="631" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#1d5494">03</text>
+  <text x="870" y="632" class="font-main" font-size="17" font-weight="600" fill="#1f2937">共享高速 SSD KV 池</text>
+  <text x="830" y="666" class="font-main" font-size="14.5" fill="#3e4753">Agent 多轮超长轨迹的 KV Cache</text>
+  <text x="830" y="692" class="font-main" font-size="14.5" fill="#3e4753">下沉至集群共享高速 SSD 池，</text>
+  <text x="830" y="718" class="font-main" font-size="14.5" fill="#64748b">跨轮直接复用，打破单卡显存绑定。</text>
+
+  <!-- Card 4 -->
+  <rect x="1171" y="596" width="340" height="156" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="1191" y="614" width="30" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="1206" y="631" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#1d5494">04</text>
+  <text x="1231" y="632" class="font-main" font-size="17" font-weight="600" fill="#1f2937">动态 CP 与自动容错</text>
+  <text x="1191" y="666" class="font-main" font-size="14.5" fill="#3e4753">长短轨迹按长度动态打包防短轨陪跑；</text>
+  <text x="1191" y="692" class="font-main" font-size="14.5" fill="#3e4753">掉卡与静默算错自动隔离换机续训，</text>
+  <text x="1191" y="718" class="font-main" font-size="14.5" fill="#64748b">将千卡单次故障损耗压在分钟级。</text>
+
+  <!-- Footer takeaway -->
+  <rect x="64" y="798" width="1472" height="58" rx="6" fill="#f7f9fc" stroke="#dce6f0" stroke-width="1"/>
+  <rect x="64" y="798" width="4" height="58" rx="2" fill="#3b82d6"/>
+  <text x="90" y="833" class="font-main" font-size="16.5" fill="#3e4753">
+    <tspan font-weight="600" fill="#1d5494">硬件铁三角底线：</tspan>HBM 显存带宽或跨机网络（≥400Gbps）跟不上，顶配芯片 MFU 会从 75% 骤降到不足 30%（行业常态 40%～60%）。
+  </text>
+</svg>

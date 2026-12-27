@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" role="img" aria-labelledby="title desc">
+  <title id="title">「从 LLM 到 Agent」六大篇全景路线图</title>
+  <desc id="desc">展示「从 LLM 到 Agent」系列六大篇十六章及进阶专题的学习路径，高亮当前所在的第一篇第 01 章大语言模型的基本原理。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Pure white canvas -->
+  <rect width="1600" height="850" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="64" y="68" class="font-main" font-size="30" font-weight="600" fill="#1b2736">「从 LLM 到 Agent」六大篇全景路线图</text>
+  <text x="64" y="102" class="font-main" font-size="18" fill="#64748b">先摸清底层大语言模型“大脑”的运行原理，再逐层接入工具、知识记忆、系统编排与安全护栏</text>
+  <line x1="64" y1="126" x2="1536" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Row 1 section label -->
+  <text x="64" y="164" class="font-main" font-size="15" font-weight="600" fill="#64748b">基础能力层 · 模型原理与外接扩展</text>
+
+  <!-- Row 1: Card 1 (Active / Highlighted) -->
+  <rect x="64" y="182" width="456" height="242" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="90" y="218" class="font-main" font-size="14.5" font-weight="600" fill="#1d5494">第一篇 · 01–02（大脑）</text>
+  <rect x="412" y="198" width="84" height="26" rx="4" fill="#3b82d6"/>
+  <text x="454" y="216" text-anchor="middle" class="font-main" font-size="13" font-weight="600" fill="#ffffff">本文所在</text>
+  <text x="90" y="258" class="font-main" font-size="22" font-weight="600" fill="#1b2736">大模型与智能体基础</text>
+  <line x1="90" y1="280" x2="494" y2="280" stroke="#bdd8f4" stroke-width="1.2"/>
+  <circle cx="97" cy="316" r="3.5" fill="#3b82d6"/>
+  <text x="112" y="322" class="font-main" font-size="16" font-weight="600" fill="#1d5494">01  大语言模型的基本原理</text>
+  <text x="90" y="362" class="font-main" font-size="16" fill="#3e4753">02  AI Agent 的原理与设计模式</text>
+  <text x="90" y="396" class="font-main" font-size="14" fill="#64748b">（含 Loop / ReAct / Planning / 编排模式）</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="526" y1="303" x2="564" y2="303" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Row 1: Card 2 -->
+  <rect x="572" y="182" width="456" height="242" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="598" y="218" class="font-main" font-size="14.5" font-weight="600" fill="#64748b">第二篇 · 03–05</text>
+  <text x="1002" y="218" text-anchor="end" class="font-main" font-size="14" fill="#64748b">外部连接 · 手脚</text>
+  <text x="598" y="258" class="font-main" font-size="22" font-weight="600" fill="#1f2937">工具调用与能力扩展</text>
+  <line x1="598" y1="280" x2="1002" y2="280" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="598" y="318" class="font-main" font-size="16" fill="#3e4753">03  Tool Use 与 Function Calling</text>
+  <text x="598" y="354" class="font-main" font-size="16" fill="#3e4753">04  MCP 模型上下文协议</text>
+  <text x="598" y="390" class="font-main" font-size="16" fill="#3e4753">05  Agent Skills 能力封装</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="1034" y1="303" x2="1072" y2="303" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+  <!-- Row 1: Card 3 -->
+  <rect x="1080" y="182" width="456" height="242" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1106" y="218" class="font-main" font-size="14.5" font-weight="600" fill="#64748b">第三篇 · 06–08</text>
+  <text x="1510" y="218" text-anchor="end" class="font-main" font-size="14" fill="#64748b">状态补足 · 知识库</text>
+  <text x="1106" y="258" class="font-main" font-size="22" font-weight="600" fill="#1f2937">知识、上下文与记忆</text>
+  <line x1="1106" y1="280" x2="1510" y2="280" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="1106" y="318" class="font-main" font-size="16" fill="#3e4753">06  RAG 与知识工程</text>
+  <text x="1106" y="354" class="font-main" font-size="16" fill="#3e4753">07  Context Engineering</text>
+  <text x="1106" y="390" class="font-main" font-size="16" fill="#3e4753">08  Agent Memory 记忆系统</text>
+
+  <!-- Mid-band progression bridge -->
+  <line x1="64" y1="460" x2="1536" y2="460" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="580" y="443" width="440" height="34" rx="4" fill="#ffffff"/>
+  <text x="800" y="466" text-anchor="middle" class="font-main" font-size="15" font-weight="500" fill="#64748b">↓  从基础模型能力延伸至系统架构与生产落地  ↓</text>
+
+  <!-- Row 2: Card 4 -->
+  <rect x="64" y="496" width="456" height="242" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="90" y="532" class="font-main" font-size="14.5" font-weight="600" fill="#64748b">第四篇 · 09–11</text>
+  <text x="494" y="532" text-anchor="end" class="font-main" font-size="14" fill="#64748b">复杂编排 · 组织</text>
+  <text x="90" y="572" class="font-main" font-size="22" font-weight="600" fill="#1f2937">Agent 系统架构与协作</text>
+  <line x1="90" y1="594" x2="494" y2="594" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="90" y="632" class="font-main" font-size="16" fill="#3e4753">09  Agent Harness Engineering</text>
+  <text x="90" y="668" class="font-main" font-size="16" fill="#3e4753">10  Multi-Agent 多智能体系统</text>
+  <text x="90" y="704" class="font-main" font-size="16" fill="#3e4753">11  Agent 通信与交互协议</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="526" y1="617" x2="564" y2="617" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+  <!-- Row 2: Card 5 -->
+  <rect x="572" y="496" width="456" height="242" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="598" y="532" class="font-main" font-size="14.5" font-weight="600" fill="#64748b">第五篇 · 12–14</text>
+  <text x="1002" y="532" text-anchor="end" class="font-main" font-size="14" fill="#64748b">闭环迭代 · 体检</text>
+  <text x="598" y="572" class="font-main" font-size="22" font-weight="600" fill="#1f2937">Agent 评测与持续优化</text>
+  <line x1="598" y1="594" x2="1002" y2="594" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="598" y="632" class="font-main" font-size="16" fill="#3e4753">12  Agent 可观测性</text>
+  <text x="598" y="668" class="font-main" font-size="16" fill="#3e4753">13  数据工程与反馈机制</text>
+  <text x="598" y="704" class="font-main" font-size="16" fill="#3e4753">14  Agent Evaluation 评测体系</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="1034" y1="617" x2="1072" y2="617" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+  <!-- Row 2: Card 6 -->
+  <rect x="1080" y="496" width="456" height="242" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1106" y="532" class="font-main" font-size="14.5" font-weight="600" fill="#64748b">第六篇 · 15–16 + 专题</text>
+  <text x="1510" y="532" text-anchor="end" class="font-main" font-size="14" fill="#64748b">稳定上线 · 护栏</text>
+  <text x="1106" y="572" class="font-main" font-size="22" font-weight="600" fill="#1f2937">Agent 安全与生产化</text>
+  <line x1="1106" y1="594" x2="1510" y2="594" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="1106" y="632" class="font-main" font-size="16" fill="#3e4753">15  Agent 安全与治理</text>
+  <text x="1106" y="668" class="font-main" font-size="16" fill="#3e4753">16  Agent 生产化与系统设计</text>
+  <text x="1106" y="704" class="font-main" font-size="15.5" fill="#64748b">专题  自进化 / Coding / Personal</text>
+
+  <!-- Footer takeaway -->
+  <rect x="64" y="764" width="1472" height="56" rx="6" fill="#f7f9fc" stroke="#dce6f0" stroke-width="1"/>
+  <rect x="64" y="764" width="4" height="56" rx="2" fill="#3b82d6"/>
+  <text x="90" y="798" class="font-main" font-size="16.5" fill="#3e4753">
+    <tspan font-weight="600" fill="#1d5494">学习主线：</tspan>先在第 01 章吃透大语言模型的概率预测与能力边界，后续的工具、RAG、记忆、Harness 与安全治理皆围绕这套底座展开。
+  </text>
+</svg>

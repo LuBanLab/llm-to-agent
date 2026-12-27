@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" role="img" aria-labelledby="title desc">
+  <title id="title">PagedAttention 显存分页与 RadixAttention 前缀树复用</title>
+  <desc id="desc">左侧展示 PagedAttention 如何通过逻辑块与页表映射非连续 GPU 物理显存将碎片压到 4% 以下，右侧展示 RadixAttention 前缀树复用公共树干及 HBM 到 DRAM 再到 SSD 的多级缓存池。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Pure white canvas -->
+  <rect width="1600" height="880" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="64" y="68" class="font-main" font-size="30" font-weight="600" fill="#1b2736">PagedAttention 消灭显存碎片，RadixAttention 复用公共树干</text>
+  <text x="64" y="102" class="font-main" font-size="18" fill="#64748b">把操作系统分页机制搬进 GPU 显存，再将系统提示词、工具清单与多轮历史织成前缀树全班共享</text>
+  <line x1="64" y1="126" x2="1536" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left Panel: PagedAttention -->
+  <rect x="64" y="152" width="724" height="602" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="92" y="192" class="font-main" font-size="20" font-weight="600" fill="#1b2736">① PagedAttention：显存浪费 60%～80% → &lt;4%</text>
+
+  <!-- Sub-box 1: Traditional Contiguous Reservation -->
+  <rect x="92" y="214" width="668" height="148" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="114" y="244" class="font-main" font-size="15.5" font-weight="600" fill="#c84b31">传统连续预留（按 max_seq_len = 4096 一次划死，碎片惊人）</text>
+
+  <!-- Memory bar -->
+  <rect x="114" y="262" width="126" height="48" rx="4" fill="#3b82d6"/>
+  <text x="177" y="292" text-anchor="middle" class="font-main" font-size="15" font-weight="600" fill="#ffffff">已用 200 词</text>
+
+  <rect x="246" y="262" width="492" height="48" rx="4" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="492" y="292" text-anchor="middle" class="font-main" font-size="15" fill="#c84b31">预留空槽 3,896 词（白白锁死，其他请求无法借用）</text>
+
+  <text x="114" y="340" class="font-main" font-size="14" fill="#64748b">实测 60%～80% 显存浪费在预留与不可拼接碎片（如 OPT-13B 单序列预占 1.6 GB）</text>
+
+  <!-- Sub-box 2: PagedAttention Mechanism -->
+  <rect x="92" y="382" width="668" height="348" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="114" y="414" class="font-main" font-size="15.5" font-weight="600" fill="#1d5494">PagedAttention 分页管理（离散物理块 + 页表按需申领）</text>
+
+  <!-- Column 1: Logical Blocks -->
+  <text x="197" y="448" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#64748b">逻辑块序列</text>
+  <rect x="114" y="464" width="166" height="48" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="197" y="493" text-anchor="middle" class="font-mono" font-size="14" font-weight="600" fill="#1d5494">Block 0 (1–16)</text>
+
+  <rect x="114" y="528" width="166" height="48" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="197" y="557" text-anchor="middle" class="font-mono" font-size="14" font-weight="600" fill="#1d5494">Block 1 (17–32)</text>
+
+  <rect x="114" y="592" width="166" height="40" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="197" y="617" text-anchor="middle" class="font-main" font-size="13.5" fill="#64748b">用满再申领下一块</text>
+
+  <!-- Arrows Logical -> Page Table -->
+  <line x1="280" y1="488" x2="326" y2="518" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="280" y1="552" x2="326" y2="564" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+  <!-- Column 2: Block Table -->
+  <text x="404" y="448" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#64748b">页表（Block Table）</text>
+  <rect x="332" y="464" width="144" height="168" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="404" y="494" text-anchor="middle" class="font-main" font-size="14.5" font-weight="600" fill="#1d5494">逻辑 → 物理</text>
+  <line x1="348" y1="506" x2="460" y2="506" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="404" y="538" text-anchor="middle" class="font-mono" font-size="15.5" font-weight="600" fill="#1f2937">0  →  P3</text>
+  <text x="404" y="576" text-anchor="middle" class="font-mono" font-size="15.5" font-weight="600" fill="#1f2937">1  →  P7</text>
+  <text x="404" y="612" text-anchor="middle" class="font-main" font-size="13" fill="#64748b">轻量映射表</text>
+
+  <!-- Arrows Page Table -> Physical Memory -->
+  <line x1="476" y1="534" x2="518" y2="500" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="476" y1="572" x2="518" y2="572" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+  <!-- Column 3: Non-contiguous Physical GPU Blocks -->
+  <text x="630" y="448" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#64748b">非连续 GPU 物理块</text>
+  <rect x="524" y="464" width="214" height="168" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Top Row P1..P4 -->
+  <rect x="536" y="478" width="42" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="557" y="504" text-anchor="middle" class="font-mono" font-size="14" fill="#64748b">P1</text>
+
+  <rect x="586" y="478" width="42" height="42" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="607" y="504" text-anchor="middle" class="font-mono" font-size="14" fill="#3e4753">P2</text>
+
+  <rect x="636" y="478" width="42" height="42" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="657" y="504" text-anchor="middle" class="font-mono" font-size="14" font-weight="700" fill="#1d5494">P3</text>
+
+  <rect x="686" y="478" width="42" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="707" y="504" text-anchor="middle" class="font-mono" font-size="14" fill="#64748b">P4</text>
+
+  <!-- Bottom Row P5..P8 -->
+  <rect x="536" y="532" width="42" height="42" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="557" y="558" text-anchor="middle" class="font-mono" font-size="14" fill="#3e4753">P5</text>
+
+  <rect x="586" y="532" width="42" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="607" y="558" text-anchor="middle" class="font-mono" font-size="14" fill="#64748b">P6</text>
+
+  <rect x="636" y="532" width="42" height="42" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="657" y="558" text-anchor="middle" class="font-mono" font-size="14" font-weight="700" fill="#1d5494">P7</text>
+
+  <rect x="686" y="532" width="42" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="707" y="558" text-anchor="middle" class="font-mono" font-size="14" fill="#64748b">P8</text>
+
+  <!-- Tiny legend inside GPU block box -->
+  <rect x="536" y="596" width="12" height="12" rx="2" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="553" y="607" class="font-main" font-size="12.5" fill="#1d5494">本请求</text>
+  <rect x="602" y="596" width="12" height="12" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="619" y="607" class="font-main" font-size="12.5" fill="#64748b">他请求</text>
+  <rect x="668" y="596" width="12" height="12" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="685" y="607" class="font-main" font-size="12.5" fill="#64748b">空闲</text>
+
+  <!-- Result bar -->
+  <rect x="114" y="662" width="624" height="44" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="426" y="690" text-anchor="middle" class="font-main" font-size="15.5" font-weight="600" fill="#1d5494">效果：碎片从 60%～80% 压至 &lt;4%，同等显卡并发吞吐直接提升 2～4 倍</text>
+
+  <!-- Right Panel: RadixAttention & Multi-tier Cache Pool -->
+  <rect x="812" y="152" width="724" height="602" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="840" y="192" class="font-main" font-size="20" font-weight="600" fill="#1b2736">② RadixAttention 前缀树与多级缓存池</text>
+
+  <!-- Upper Sub-box: Radix Tree -->
+  <rect x="840" y="214" width="668" height="332" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Root Trunk Node -->
+  <rect x="926" y="236" width="496" height="52" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="1174" y="268" text-anchor="middle" class="font-main" font-size="16" font-weight="600" fill="#1d5494">共享树干：System Prompt + 工具定义（只算 1 次）</text>
+
+  <!-- Level 1 Branches -->
+  <line x1="1120" y1="288" x2="1032" y2="338" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="1228" y1="288" x2="1340" y2="338" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+
+  <!-- Left Branch -->
+  <rect x="872" y="344" width="316" height="48" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="1030" y="374" text-anchor="middle" class="font-main" font-size="15.5" font-weight="600" fill="#1d5494">公共文档：《全唐诗》背景前缀</text>
+
+  <!-- Right Branch -->
+  <rect x="1224" y="344" width="256" height="48" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1352" y="374" text-anchor="middle" class="font-main" font-size="15" fill="#3e4753">分支 C：独立代码排查会话</text>
+
+  <!-- Level 2 Leaf Branches -->
+  <line x1="990" y1="392" x2="948" y2="438" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="1070" y1="392" x2="1112" y2="438" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="872" y="444" width="144" height="42" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="944" y="471" text-anchor="middle" class="font-main" font-size="14.5" font-weight="500" fill="#3e4753">追问 A1</text>
+
+  <rect x="1044" y="444" width="144" height="42" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="1116" y="471" text-anchor="middle" class="font-main" font-size="14.5" font-weight="500" fill="#3e4753">追问 A2</text>
+
+  <!-- LRU Eviction Box -->
+  <rect x="1224" y="444" width="256" height="42" rx="5" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="1352" y="470" text-anchor="middle" class="font-main" font-size="14" font-weight="500" fill="#c84b31">显存满时沿树叶按 LRU 剪枝</text>
+
+  <!-- Implementation footnote -->
+  <text x="864" y="522" class="font-main" font-size="13.5" fill="#64748b">vLLM APC 用链式块哈希查表复用；SGLang RadixAttention 调度优先把同前缀请求排在一起</text>
+
+  <!-- Lower Sub-box: Multi-tier Offload Cache Pool -->
+  <rect x="840" y="566" width="668" height="164" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="864" y="596" class="font-main" font-size="15.5" font-weight="600" fill="#1b2736">多级卸载缓存池（突破单机显存上限，拉长缓存寿命）</text>
+
+  <!-- Tier 1: GPU HBM -->
+  <rect x="864" y="614" width="176" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="952" y="638" text-anchor="middle" class="font-mono" font-size="15" font-weight="600" fill="#1d5494">GPU HBM</text>
+  <text x="952" y="658" text-anchor="middle" class="font-main" font-size="12.5" fill="#3e4753">极速热缓存</text>
+
+  <line x1="1044" y1="641" x2="1080" y2="641" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+  <!-- Tier 2: Host DRAM -->
+  <rect x="1086" y="614" width="176" height="54" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1174" y="638" text-anchor="middle" class="font-main" font-size="15" font-weight="600" fill="#1f2937">主机内存 DRAM</text>
+  <text x="1174" y="658" text-anchor="middle" class="font-main" font-size="12.5" fill="#64748b">大容量温缓存</text>
+
+  <line x1="1266" y1="641" x2="1302" y2="641" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+
+  <!-- Tier 3: Distributed SSD -->
+  <rect x="1308" y="614" width="176" height="54" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1396" y="638" text-anchor="middle" class="font-main" font-size="15" font-weight="600" fill="#1f2937">分布式 SSD 阵列</text>
+  <text x="1396" y="658" text-anchor="middle" class="font-main" font-size="12.5" fill="#64748b">小时～天级冷存</text>
+
+  <text x="864" y="704" class="font-main" font-size="14" fill="#3e4753">例：DeepSeek 凭 MLA 落盘 SSD，64 词即命中，128K 首字 13s → 0.5s</text>
+
+  <!-- Footer Takeaway -->
+  <rect x="64" y="782" width="1472" height="58" rx="6" fill="#f7f9fc" stroke="#dce6f0" stroke-width="1"/>
+  <rect x="64" y="782" width="4" height="58" rx="2" fill="#3b82d6"/>
+  <text x="90" y="817" class="font-main" font-size="17" fill="#3e4753">
+    <tspan font-weight="600" fill="#1d5494">前沿扩展：</tspan>针对 RAG 片段顺序多变的非严格前缀场景，Prompt Cache、CacheBlend 与 EPIC 正攻克块级位置无关复用（首字提速 2～3 倍）。
+  </text>
+</svg>

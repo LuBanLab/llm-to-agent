@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" role="img" aria-labelledby="title desc">
+  <title id="title">Agent 90% 缓存命中曲线与四大失效反模式避坑指南</title>
+  <desc id="desc">左侧绘制多轮 Agent 理论前缀缓存命中率公式 (T-1)/(T+1) 随轮数攀升曲线，右侧对照展示破坏前缀缓存的四大反模式与工程解法。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Pure white canvas -->
+  <rect width="1600" height="880" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="64" y="68" class="font-main" font-size="30" font-weight="600" fill="#1b2736">Agent 90% 缓存命中率怎么来的，又如何避免一脚踩碎？</text>
+  <text x="64" y="102" class="font-main" font-size="18" fill="#64748b">连续追加 T 轮理论命中率约 (T − 1) / (T + 1)，20 轮即破 90%；高命中不等于最省钱，守住不击穿才是真降本</text>
+  <line x1="64" y1="126" x2="1536" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left Panel: Theoretical Hit Rate Curve -->
+  <rect x="64" y="152" width="620" height="602" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="92" y="192" class="font-main" font-size="20" font-weight="600" fill="#1b2736">多轮 Agent 理论前缀缓存命中曲线</text>
+
+  <!-- Formula Strip -->
+  <rect x="92" y="210" width="564" height="38" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="374" y="235" text-anchor="middle" class="font-main" font-size="15.5" font-weight="600" fill="#1d5494">理论命中率 ≈ (T − 1) / (T + 1) · 每轮追加等量新内容 d</text>
+
+  <!-- Inner Chart Frame -->
+  <rect x="92" y="264" width="564" height="370" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Reference Gridlines (plot y: 100%=304, 90%=331, 50%=439, 0%=574; x: T=1 at 158, T=40 at 590) -->
+  <line x1="158" y1="304" x2="622" y2="304" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="158" y1="331" x2="622" y2="331" stroke="#3b82d6" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <line x1="158" y1="439" x2="622" y2="439" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Axes -->
+  <line x1="158" y1="292" x2="158" y2="574" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="158" y1="574" x2="626" y2="574" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- Y-axis Labels -->
+  <text x="148" y="308" text-anchor="end" class="font-mono" font-size="13" fill="#64748b">100%</text>
+  <text x="148" y="335" text-anchor="end" class="font-mono" font-size="13.5" font-weight="700" fill="#1d5494">90%</text>
+  <text x="148" y="443" text-anchor="end" class="font-mono" font-size="13" fill="#64748b">50%</text>
+  <text x="148" y="578" text-anchor="end" class="font-mono" font-size="13" fill="#64748b">0%</text>
+
+  <!-- X-axis Labels -->
+  <text x="158" y="596" text-anchor="middle" class="font-mono" font-size="13" fill="#64748b">1</text>
+  <text x="258" y="596" text-anchor="middle" class="font-mono" font-size="13" fill="#64748b">10</text>
+  <text x="368" y="596" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#1d5494">20</text>
+  <text x="479" y="596" text-anchor="middle" class="font-mono" font-size="13" fill="#64748b">30</text>
+  <text x="590" y="596" text-anchor="middle" class="font-mono" font-size="13" fill="#64748b">40</text>
+  <text x="624" y="622" text-anchor="end" class="font-main" font-size="13.5" fill="#64748b">连续交互轮数 T</text>
+
+  <!-- Exact Mathematical Curve: x(T)=158+(T-1)*11.077, y(T)=574-270*(T-1)/(T+1) -->
+  <polyline fill="none" stroke="#3b82d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+    points="158.0,574.0 169.1,484.0 180.2,439.0 191.2,412.0 202.3,394.0 213.4,381.1 224.5,371.5 235.5,364.0 246.6,358.0 257.7,353.1 279.8,345.5 302.0,340.0 324.2,335.8 346.3,332.4 368.5,329.7 412.8,325.5 457.1,322.5 501.4,320.2 545.7,318.5 590.0,317.2"/>
+
+  <!-- Highlighted Key Points + Clean Non-Overlapping Labels -->
+  <!-- T=3: (180.2, 439.0) -->
+  <circle cx="180.2" cy="439.0" r="5.5" fill="#ffffff" stroke="#3b82d6" stroke-width="2.5"/>
+  <text x="196" y="445" class="font-main" font-size="13.5" font-weight="600" fill="#3e4753">3 轮：50.0%</text>
+
+  <!-- T=10: (257.7, 353.1) -->
+  <circle cx="257.7" cy="353.1" r="5.5" fill="#ffffff" stroke="#3b82d6" stroke-width="2.5"/>
+  <line x1="257.7" y1="360" x2="257.7" y2="386" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="257.7" y="403" text-anchor="middle" class="font-main" font-size="13.5" font-weight="600" fill="#3e4753">10 轮：81.8%</text>
+
+  <!-- T=20: (368.5, 329.7) -->
+  <line x1="368.5" y1="336" x2="368.5" y2="574" stroke="#3b82d6" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <circle cx="368.5" cy="329.7" r="6.5" fill="#3b82d6" stroke="#ffffff" stroke-width="2"/>
+  <rect x="306" y="352" width="124" height="28" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="368" y="371" text-anchor="middle" class="font-main" font-size="13.5" font-weight="700" fill="#1d5494">20 轮：90.5%</text>
+
+  <!-- T=40: (590.0, 317.2) -->
+  <circle cx="590.0" cy="317.2" r="5.5" fill="#ffffff" stroke="#3b82d6" stroke-width="2.5"/>
+  <line x1="590.0" y1="324" x2="590.0" y2="346" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="616" y="364" text-anchor="end" class="font-main" font-size="13.5" font-weight="600" fill="#3e4753">40 轮：95.1%</text>
+
+  <!-- Bottom Notes inside Left Panel -->
+  <rect x="92" y="650" width="564" height="80" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="112" y="680" class="font-main" font-size="14.5" fill="#3e4753">• 5 分钟短 TTL 够用：持续交互每轮命中通常会免费刷新倒计时</text>
+  <text x="112" y="710" class="font-main" font-size="14.5" fill="#3e4753">• 命中读价：Claude / DeepSeek 约 0.1×，OpenAI 最高省 90%</text>
+
+  <!-- Right Panel: 4 Anti-Patterns vs Engineering Fixes -->
+  <rect x="708" y="152" width="828" height="602" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="736" y="192" class="font-main" font-size="20" font-weight="600" fill="#1b2736">Agent 开发四大缓存击穿反模式 vs 正确工程解法</text>
+
+  <!-- Sub-column labels -->
+  <text x="736" y="228" class="font-main" font-size="14.5" font-weight="600" fill="#c84b31">反模式（前缀任一字符变动，后续缓存全废）</text>
+  <text x="1144" y="228" class="font-main" font-size="14.5" font-weight="600" fill="#1d5494">正确工程解法</text>
+
+  <!-- Row 1 (y=244..352) -->
+  <rect x="736" y="244" width="350" height="108" rx="6" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.5"/>
+  <text x="758" y="276" class="font-main" font-size="16.5" font-weight="600" fill="#c84b31">× 01 卷头塞秒级时间戳 / 随机 ID</text>
+  <text x="758" y="304" class="font-main" font-size="14.5" fill="#3e4753">每条请求第 1 块哈希就完全不同，</text>
+  <text x="758" y="328" class="font-main" font-size="14.5" fill="#3e4753">整条前缀缓存命中率直接归零。</text>
+
+  <line x1="1092" y1="298" x2="1136" y2="298" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <rect x="1144" y="244" width="364" height="108" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="1166" y="276" class="font-main" font-size="16.5" font-weight="600" fill="#1d5494">✓ 低频稳定前置，高频易变后置</text>
+  <text x="1166" y="304" class="font-main" font-size="14.5" fill="#3e4753">把系统规则与工具定义放在最前面，</text>
+  <text x="1166" y="328" class="font-main" font-size="14.5" fill="#3e4753">时间与动态会话变量挪到末尾消息。</text>
+
+  <!-- Row 2 (y=370..478) -->
+  <rect x="736" y="370" width="350" height="108" rx="6" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.5"/>
+  <text x="758" y="402" class="font-main" font-size="16.5" font-weight="600" fill="#c84b31">× 02 原地改旧日志或中途改 System</text>
+  <text x="758" y="430" class="font-main" font-size="14.5" fill="#3e4753">修改点落在历史中间或最开头，</text>
+  <text x="758" y="454" class="font-main" font-size="14.5" fill="#3e4753">修改点之后全部 KV 链集体失效。</text>
+
+  <line x1="1092" y1="424" x2="1136" y2="424" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <rect x="1144" y="370" width="364" height="108" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="1166" y="402" class="font-main" font-size="16.5" font-weight="600" fill="#1d5494">✓ 严格 Append-Only（只追加）</text>
+  <text x="1166" y="430" class="font-main" font-size="14.5" fill="#3e4753">配置切换改成末尾追加提醒事件，</text>
+  <text x="1166" y="454" class="font-main" font-size="14.5" fill="#3e4753">上下文满 ~80% 压缩指令也追加末尾。</text>
+
+  <!-- Row 3 (y=496..604) -->
+  <rect x="736" y="496" width="350" height="108" rx="6" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.5"/>
+  <text x="758" y="528" class="font-main" font-size="16.5" font-weight="600" fill="#c84b31">× 03 会话中途频繁换模型 / 动工具</text>
+  <text x="758" y="556" class="font-main" font-size="14.5" fill="#3e4753">缓存按模型与计算节点严格隔离，</text>
+  <text x="758" y="580" class="font-main" font-size="14.5" fill="#3e4753">工具清单位置靠前，增删即全盘重算。</text>
+
+  <line x1="1092" y1="550" x2="1136" y2="550" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <rect x="1144" y="496" width="364" height="108" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="1166" y="528" class="font-main" font-size="16.5" font-weight="600" fill="#1d5494">✓ 会话级粘性路由 + 稳定工具集合</text>
+  <text x="1166" y="556" class="font-main" font-size="14.5" fill="#3e4753">同会话固定模型与同集群计算节点，</text>
+  <text x="1166" y="580" class="font-main" font-size="14.5" fill="#3e4753">工具集合在整次会话内尽量保持稳定。</text>
+
+  <!-- Row 4 (y=622..730) -->
+  <rect x="736" y="622" width="350" height="108" rx="6" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.5"/>
+  <text x="758" y="654" class="font-main" font-size="16.5" font-weight="600" fill="#c84b31">× 04 多子智能体同秒并发相同前缀</text>
+  <text x="758" y="682" class="font-main" font-size="14.5" fill="#3e4753">连续批处理打包进同一步 Prefill，</text>
+  <text x="758" y="706" class="font-main" font-size="14.5" fill="#3e4753">谁也等不及谁落盘，白算多份前缀。</text>
+
+  <line x1="1092" y1="676" x2="1136" y2="676" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <rect x="1144" y="622" width="364" height="108" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="1166" y="654" class="font-main" font-size="16.5" font-weight="600" fill="#1d5494">✓ 先单发预热缓存，再并发放行</text>
+  <text x="1166" y="682" class="font-main" font-size="14.5" fill="#3e4753">先发 1 条流式请求，一旦收到首字</text>
+  <text x="1166" y="706" class="font-main" font-size="14.5" fill="#3e4753">（确认已落盘）再并发放行其余子体。</text>
+
+  <!-- Footer Takeaway -->
+  <rect x="64" y="782" width="1472" height="58" rx="6" fill="#f7f9fc" stroke="#dce6f0" stroke-width="1"/>
+  <rect x="64" y="782" width="4" height="58" rx="2" fill="#3b82d6"/>
+  <text x="90" y="817" class="font-main" font-size="17" fill="#3e4753">
+    <tspan font-weight="600" fill="#1d5494">财务提醒：</tspan>别靠拖长轮数刷虚荣命中率；真正的降本杠杆，是揪出并修复因工程写法失误跌到 50% 甚至 0% 的缓存击穿流量。
+  </text>
+</svg>

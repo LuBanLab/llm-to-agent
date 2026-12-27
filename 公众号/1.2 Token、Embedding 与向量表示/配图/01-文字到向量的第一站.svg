@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">文字到向量的第一站：从自然语言到带位置信息的矩阵</title>
+  <desc id="desc">展示自然语言诗句「春风又绿江南岸」如何依次经过 BBPE 分词、Embedding 嵌入表查表和 RoPE 位置注入，转化为高维特征矩阵并进入 Transformer 主干。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Pure white canvas -->
+  <rect width="1600" height="820" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="64" y="68" class="font-main" font-size="30" font-weight="600" fill="#1b2736">文字到向量的第一站：从自然语言到带位置信息的矩阵</text>
+  <text x="64" y="102" class="font-main" font-size="18" fill="#64748b">一段诗句敲进对话框后，依次经过分词切块、查嵌入表映射与位置旋转，才交棒给 Transformer 主干</text>
+  <line x1="64" y1="126" x2="1536" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Stage 1: Raw Text (x=64..328, w=264) -->
+  <rect x="64" y="158" width="264" height="528" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="86" y="178" width="32" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="102" y="195" text-anchor="middle" class="font-mono" font-size="13.5" font-weight="600" fill="#1d5494">01</text>
+  <text x="130" y="197" class="font-main" font-size="19" font-weight="600" fill="#1f2937">原始文本</text>
+  <line x1="86" y1="218" x2="306" y2="218" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="86" y="324" width="220" height="106" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="196" y="385" text-anchor="middle" class="font-main" font-size="24" font-weight="600" fill="#1b2736">春风又绿江南岸</text>
+
+  <text x="196" y="472" text-anchor="middle" class="font-main" font-size="15.5" font-weight="500" fill="#3e4753">7 个汉字字符</text>
+  <text x="196" y="500" text-anchor="middle" class="font-main" font-size="14.5" fill="#64748b">神经网络无法直接计算</text>
+
+  <line x1="86" y1="628" x2="306" y2="628" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="196" y="660" text-anchor="middle" class="font-main" font-size="14.5" fill="#64748b">形态：自然语言字符串</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="334" y1="422" x2="362" y2="422" stroke="#3b82d6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Stage 2: BBPE Tokenization (x=368..696, w=328) -->
+  <rect x="368" y="158" width="328" height="528" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="390" y="178" width="32" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="406" y="195" text-anchor="middle" class="font-mono" font-size="13.5" font-weight="600" fill="#1d5494">02</text>
+  <text x="434" y="197" class="font-main" font-size="19" font-weight="600" fill="#1f2937">分词（BBPE）</text>
+  <line x1="390" y1="218" x2="674" y2="218" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 5 Token -> ID rows -->
+  <rect x="390" y="242" width="104" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="442" y="271" text-anchor="middle" class="font-main" font-size="18" font-weight="600" fill="#1f2937">春风</text>
+  <line x1="502" y1="265" x2="540" y2="265" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <rect x="548" y="242" width="126" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="611" y="271" text-anchor="middle" class="font-mono" font-size="16" font-weight="500" fill="#3e4753">18421</text>
+
+  <rect x="390" y="308" width="104" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="442" y="337" text-anchor="middle" class="font-main" font-size="18" font-weight="600" fill="#1f2937">又</text>
+  <line x1="502" y1="331" x2="540" y2="331" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <rect x="548" y="308" width="126" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="611" y="337" text-anchor="middle" class="font-mono" font-size="16" font-weight="500" fill="#3e4753">902</text>
+
+  <rect x="390" y="374" width="104" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="442" y="403" text-anchor="middle" class="font-main" font-size="18" font-weight="600" fill="#1f2937">绿</text>
+  <line x1="502" y1="397" x2="540" y2="397" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <rect x="548" y="374" width="126" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="611" y="403" text-anchor="middle" class="font-mono" font-size="16" font-weight="500" fill="#3e4753">5134</text>
+
+  <rect x="390" y="440" width="104" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="442" y="469" text-anchor="middle" class="font-main" font-size="18" font-weight="600" fill="#1f2937">江南</text>
+  <line x1="502" y1="463" x2="540" y2="463" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <rect x="548" y="440" width="126" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="611" y="469" text-anchor="middle" class="font-mono" font-size="16" font-weight="500" fill="#3e4753">24609</text>
+
+  <rect x="390" y="506" width="104" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="442" y="535" text-anchor="middle" class="font-main" font-size="18" font-weight="600" fill="#1f2937">岸</text>
+  <line x1="502" y1="529" x2="540" y2="529" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <rect x="548" y="506" width="126" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="611" y="535" text-anchor="middle" class="font-mono" font-size="16" font-weight="500" fill="#3e4753">3817</text>
+
+  <text x="532" y="596" text-anchor="middle" class="font-main" font-size="14.5" fill="#64748b">离散门牌号 ID（尚无语义）</text>
+  <line x1="390" y1="628" x2="674" y2="628" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="532" y="660" text-anchor="middle" class="font-mono" font-size="14.5" font-weight="600" fill="#3e4753">Shape: [seq_len] = [5]</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="702" y1="422" x2="730" y2="422" stroke="#3b82d6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Stage 3: Embedding Table Lookup (x=736..1152, w=416) - Primary Focus -->
+  <rect x="736" y="158" width="416" height="528" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.8"/>
+  <rect x="760" y="178" width="32" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="776" y="195" text-anchor="middle" class="font-mono" font-size="13.5" font-weight="600" fill="#1d5494">03</text>
+  <text x="804" y="197" class="font-main" font-size="19" font-weight="600" fill="#1d5494">查嵌入表（Embedding）</text>
+  <line x1="760" y1="218" x2="1128" y2="218" stroke="#dce6f0" stroke-width="1"/>
+
+  <!-- 5 Vector rows aligned with Stage 2 -->
+  <rect x="760" y="242" width="368" height="46" rx="5" fill="#eaf3fc" stroke="#b8d4f4" stroke-width="1.2"/>
+  <text x="944" y="271" text-anchor="middle" class="font-mono" font-size="15.5" fill="#1d5494">[  0.21, -0.48,  0.83, ... ]</text>
+
+  <rect x="760" y="308" width="368" height="46" rx="5" fill="#eaf3fc" stroke="#b8d4f4" stroke-width="1.2"/>
+  <text x="944" y="337" text-anchor="middle" class="font-mono" font-size="15.5" fill="#1d5494">[ -0.12,  0.34, -0.09, ... ]</text>
+
+  <rect x="760" y="374" width="368" height="46" rx="5" fill="#eaf3fc" stroke="#b8d4f4" stroke-width="1.2"/>
+  <text x="944" y="403" text-anchor="middle" class="font-mono" font-size="15.5" fill="#1d5494">[  0.67,  0.19,  0.52, ... ]</text>
+
+  <rect x="760" y="440" width="368" height="46" rx="5" fill="#eaf3fc" stroke="#b8d4f4" stroke-width="1.2"/>
+  <text x="944" y="469" text-anchor="middle" class="font-mono" font-size="15.5" fill="#1d5494">[  0.35, -0.22,  0.79, ... ]</text>
+
+  <rect x="760" y="506" width="368" height="46" rx="5" fill="#eaf3fc" stroke="#b8d4f4" stroke-width="1.2"/>
+  <text x="944" y="535" text-anchor="middle" class="font-mono" font-size="15.5" fill="#1d5494">[  0.14,  0.41, -0.33, ... ]</text>
+
+  <text x="944" y="596" text-anchor="middle" class="font-main" font-size="14.5" fill="#3e4753">按 ID 行号查表，映射为高维语义坐标</text>
+  <line x1="760" y1="628" x2="1128" y2="628" stroke="#dce6f0" stroke-width="1"/>
+  <text x="944" y="660" text-anchor="middle" class="font-mono" font-size="15" font-weight="600" fill="#1d5494">Shape: [5, 4096]（静态语义矩阵）</text>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="1158" y1="422" x2="1186" y2="422" stroke="#3b82d6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Stage 4: RoPE Position Injection & Transformer Handoff (x=1192..1536, w=344) -->
+  <rect x="1192" y="158" width="344" height="528" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1214" y="178" width="32" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="1230" y="195" text-anchor="middle" class="font-mono" font-size="13.5" font-weight="600" fill="#1d5494">04</text>
+  <text x="1258" y="197" class="font-main" font-size="19" font-weight="600" fill="#1f2937">位置注入与交棒</text>
+  <line x1="1214" y1="218" x2="1514" y2="218" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- RoPE sub-box -->
+  <rect x="1214" y="242" width="300" height="206" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1364" y="280" text-anchor="middle" class="font-main" font-size="17.5" font-weight="600" fill="#1f2937">记录位置顺序（RoPE）</text>
+
+  <!-- Position index chips 0..4 -->
+  <rect x="1245" y="302" width="38" height="36" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="1264" y="326" text-anchor="middle" class="font-mono" font-size="16" font-weight="600" fill="#1d5494">0</text>
+  <rect x="1295" y="302" width="38" height="36" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="1314" y="326" text-anchor="middle" class="font-mono" font-size="16" font-weight="600" fill="#1d5494">1</text>
+  <rect x="1345" y="302" width="38" height="36" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="1364" y="326" text-anchor="middle" class="font-mono" font-size="16" font-weight="600" fill="#1d5494">2</text>
+  <rect x="1395" y="302" width="38" height="36" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="1414" y="326" text-anchor="middle" class="font-mono" font-size="16" font-weight="600" fill="#1d5494">3</text>
+  <rect x="1445" y="302" width="38" height="36" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="1464" y="326" text-anchor="middle" class="font-mono" font-size="16" font-weight="600" fill="#1d5494">4</text>
+
+  <text x="1364" y="382" text-anchor="middle" class="font-main" font-size="14.5" fill="#3e4753">算注意力前按位置 m 旋转 Q / K</text>
+  <text x="1364" y="410" text-anchor="middle" class="font-main" font-size="14.5" fill="#64748b">精准编码两词相对距离 n − m</text>
+
+  <!-- Downward arrow to Transformer -->
+  <line x1="1364" y1="454" x2="1364" y2="498" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Transformer handoff box -->
+  <rect x="1214" y="508" width="300" height="98" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="1364" y="550" text-anchor="middle" class="font-main" font-size="19" font-weight="600" fill="#1d5494">进入 Transformer 主干</text>
+  <text x="1364" y="582" text-anchor="middle" class="font-main" font-size="14.5" fill="#3e4753">下一篇 1.3 自注意力与残差流接棒</text>
+
+  <line x1="1214" y1="628" x2="1514" y2="628" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1364" y="660" text-anchor="middle" class="font-mono" font-size="14.5" fill="#64748b">Shape: [5, 4096]（维度不变）</text>
+
+  <!-- Footer takeaway -->
+  <rect x="64" y="720" width="1472" height="62" rx="6" fill="#f7f9fc" stroke="#dce6f0" stroke-width="1"/>
+  <rect x="64" y="720" width="4" height="62" rx="2" fill="#3b82d6"/>
+  <text x="90" y="758" class="font-main" font-size="17" fill="#3e4753">
+    <tspan font-weight="600" fill="#1d5494">数据形态全链路：</tspan>自然语言文本 → 离散编号 Token ID [5] → 高维语义向量 [5, 4096] → 带位置信息的特征矩阵 → LM Head 与 Safe Softmax 输出预测
+  </text>
+</svg>

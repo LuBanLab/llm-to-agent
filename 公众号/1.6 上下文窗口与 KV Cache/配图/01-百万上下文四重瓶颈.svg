@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
+  <title id="title">纸面窗口不等于有效记忆：百万上下文的四重瓶颈</title>
+  <desc id="desc">左侧展示 Lost in the Middle 检索准确率 U 型曲线，右侧展示位置编码外推、Prefill 平方计算、KV Cache 线性容量与 Decode 独享带宽四重瓶颈。</desc>
+  <defs>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Pure white canvas -->
+  <rect width="1600" height="840" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="64" y="68" class="font-main" font-size="30" font-weight="600" fill="#1b2736">纸面窗口不等于有效记忆：百万上下文的四重瓶颈</text>
+  <text x="64" y="102" class="font-main" font-size="18" fill="#64748b">十万字以上长窗口常出现中段遗忘（Lost in the Middle），工程底层同时受外推、计算、容量与带宽四关制约</text>
+  <line x1="64" y1="126" x2="1536" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left Panel: Lost in the Middle U-curve -->
+  <rect x="64" y="156" width="580" height="552" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="92" y="196" class="font-main" font-size="20" font-weight="600" fill="#1b2736">有效记忆 U 型曲线（Lost in the Middle）</text>
+  <text x="92" y="222" class="font-main" font-size="15" fill="#64748b">关键信息埋在文档正中时，检索与综合推理准确率显著下陷</text>
+
+  <!-- Inner chart frame -->
+  <rect x="92" y="244" width="524" height="346" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Mid-document blind zone tint -->
+  <rect x="292" y="284" width="152" height="248" fill="#fdf2f0" fill-opacity="0.72"/>
+
+  <!-- Horizontal reference lines -->
+  <line x1="146" y1="318" x2="584" y2="318" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="580" y="308" text-anchor="end" class="font-main" font-size="13" fill="#64748b">纸面窗口标称期望</text>
+  <line x1="146" y1="424" x2="584" y2="424" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Axes -->
+  <line x1="146" y1="280" x2="146" y2="532" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="146" y1="532" x2="588" y2="532" stroke="#64748b" stroke-width="1.6"/>
+  <text x="146" y="270" text-anchor="middle" class="font-main" font-size="13.5" font-weight="500" fill="#64748b">检索准确率</text>
+  <text x="136" y="323" text-anchor="end" class="font-main" font-size="13" fill="#64748b">高</text>
+  <text x="136" y="528" text-anchor="end" class="font-main" font-size="13" fill="#64748b">低</text>
+
+  <!-- Smooth U-shaped curve -->
+  <path d="M 174 328 C 216 350, 286 486, 368 486 C 450 486, 520 350, 562 328" fill="none" stroke="#3b82d6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Exact sample points on curve -->
+  <circle cx="174" cy="328" r="5.5" fill="#ffffff" stroke="#3b82d6" stroke-width="2.5"/>
+  <circle cx="256" cy="415" r="5.5" fill="#ffffff" stroke="#3b82d6" stroke-width="2.5"/>
+  <circle cx="368" cy="486" r="6.5" fill="#c84b31" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="480" cy="415" r="5.5" fill="#ffffff" stroke="#3b82d6" stroke-width="2.5"/>
+  <circle cx="562" cy="328" r="5.5" fill="#ffffff" stroke="#3b82d6" stroke-width="2.5"/>
+
+  <!-- Dip callout positioned cleanly above curve with dashed leader -->
+  <line x1="368" y1="392" x2="368" y2="474" stroke="#c84b31" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <rect x="292" y="356" width="152" height="32" rx="4" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1"/>
+  <text x="368" y="377" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#c84b31">中段准确率明显下陷</text>
+
+  <!-- X-axis labels -->
+  <text x="174" y="562" text-anchor="start" class="font-main" font-size="14" font-weight="500" fill="#3e4753">文档开头</text>
+  <text x="368" y="562" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#c84b31">文档中段（易漏）</text>
+  <text x="562" y="562" text-anchor="end" class="font-main" font-size="14" font-weight="500" fill="#3e4753">文档末尾</text>
+
+  <!-- Bottom note inside left panel -->
+  <text x="92" y="628" class="font-main" font-size="15" fill="#3e4753">RULER 等多针聚合基准证明：无脑塞入无关材料，哪怕不超</text>
+  <text x="92" y="654" class="font-main" font-size="15" fill="#3e4753">窗口上限也会显著拖垮推理，有效长度往往远低于纸面标称。</text>
+
+  <!-- Right Panel: 2x2 Grid of Four Hardware/Algorithmic Bottlenecks -->
+  <!-- Card 01 -->
+  <rect x="668" y="156" width="422" height="264" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="692" y="182" width="34" height="26" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="709" y="200" text-anchor="middle" class="font-mono" font-size="14" font-weight="600" fill="#1d5494">01</text>
+  <text x="738" y="202" class="font-main" font-size="20" font-weight="600" fill="#1b2736">位置编码外推关</text>
+  <text x="692" y="232" class="font-main" font-size="14.5" fill="#64748b">超窗后相对位置旋转角度进入未训练盲区</text>
+  <line x1="692" y1="248" x2="1066" y2="248" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="692" y="280" class="font-main" font-size="15.5" fill="#3e4753">• 可学习绝对位置嵌入超窗直接查表越界</text>
+  <text x="692" y="312" class="font-main" font-size="15.5" fill="#3e4753">• RoPE 低频旋转齿轮越出训练角度区间</text>
+  <text x="692" y="344" class="font-main" font-size="15.5" fill="#3e4753">• 需调大旋转基数 ABF 并配合 YaRN 续训</text>
+  <text x="692" y="376" class="font-main" font-size="15.5" fill="#1d5494">• 实操常用「短训长推」提前预留百万级旋转基数</text>
+
+  <!-- Card 02 -->
+  <rect x="1114" y="156" width="422" height="264" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1138" y="182" width="34" height="26" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="1155" y="200" text-anchor="middle" class="font-mono" font-size="14" font-weight="600" fill="#1d5494">02</text>
+  <text x="1184" y="202" class="font-main" font-size="20" font-weight="600" fill="#1b2736">Prefill 平方计算关</text>
+  <text x="1138" y="232" class="font-main" font-size="14.5" fill="#64748b">读题阶段全序列两两算注意力，开销 O(N²)</text>
+  <line x1="1138" y1="248" x2="1512" y2="248" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1138" y="280" class="font-main" font-size="15.5" fill="#3e4753">• 序列长度拉长 10 倍，纯注意力算力 ×100</text>
+  <text x="1138" y="312" class="font-main" font-size="15.5" fill="#3e4753">• 长上下文读题耗时与首字延迟急剧飙升</text>
+  <text x="1138" y="344" class="font-main" font-size="15.5" fill="#3e4753">• 算法侧需靠稀疏索引（DSA）裁减计算</text>
+  <text x="1138" y="376" class="font-main" font-size="15.5" fill="#1d5494">• 系统侧用 Ring Attention 跨卡切分接力</text>
+
+  <!-- Card 03 -->
+  <rect x="668" y="444" width="422" height="264" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="692" y="470" width="34" height="26" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+  <text x="709" y="488" text-anchor="middle" class="font-mono" font-size="14" font-weight="600" fill="#1d5494">03</text>
+  <text x="738" y="490" class="font-main" font-size="20" font-weight="600" fill="#1b2736">KV Cache 容量关</text>
+  <text x="692" y="520" class="font-main" font-size="14.5" fill="#64748b">以显存换算力，空间随序列长度 O(N) 狂飙</text>
+  <line x1="692" y1="536" x2="1066" y2="536" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="692" y="568" class="font-main" font-size="15.5" fill="#3e4753">• 因果掩码确保历史 K / V 一经算出永不改变</text>
+  <text x="692" y="600" class="font-main" font-size="15.5" fill="#3e4753">• 缓存复用使 Decode 单步计算降至 O(N)</text>
+  <text x="692" y="632" class="font-main" font-size="15.5" fill="#3e4753">• 原生 MHA 单条 1M 请求显存高达 5 TiB</text>
+  <text x="692" y="664" class="font-main" font-size="15.5" fill="#1d5494">• 显存容量直接决定线上能同时服务多少人</text>
+
+  <!-- Card 04 (Highlight alert: hardest physical wall) -->
+  <rect x="1114" y="444" width="422" height="264" rx="6" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.5"/>
+  <rect x="1138" y="470" width="34" height="26" rx="4" fill="#ffffff" stroke="#c84b31" stroke-width="1.2"/>
+  <text x="1155" y="488" text-anchor="middle" class="font-mono" font-size="14" font-weight="600" fill="#c84b31">04</text>
+  <text x="1184" y="490" class="font-main" font-size="20" font-weight="600" fill="#c84b31">Decode 独享带宽关（最硬）</text>
+  <text x="1138" y="520" class="font-main" font-size="14.5" fill="#8c3d2d">批处理难以分摊，是最难绕开的物理内存墙</text>
+  <line x1="1138" y1="536" x2="1512" y2="536" stroke="#e8b4aa" stroke-width="1"/>
+  <text x="1138" y="568" class="font-main" font-size="15.5" fill="#3e4753">• 模型权重搬运可借大 Batch 跨 64 请求分摊</text>
+  <text x="1138" y="600" class="font-main" font-size="15.5" fill="#3e4753">• KV Cache 按每条长会话各自完全独占一份</text>
+  <text x="1138" y="632" class="font-main" font-size="15.5" fill="#3e4753">• 64 路十万字并发，每吐 1 字重读 64 份 KV</text>
+  <text x="1138" y="664" class="font-main" font-size="15.5" font-weight="600" fill="#c84b31">• 搬运带宽最终卡死长上下文高并发吞吐</text>
+
+  <!-- Footer Takeaway -->
+  <rect x="64" y="738" width="1472" height="58" rx="6" fill="#f7f9fc" stroke="#dce6f0" stroke-width="1"/>
+  <rect x="64" y="738" width="4" height="58" rx="2" fill="#3b82d6"/>
+  <text x="90" y="773" class="font-main" font-size="17" fill="#3e4753">
+    <tspan font-weight="600" fill="#1d5494">核心判断：</tspan>把窗口参数调大只是起点，真正跑通百万上下文必须同时跨过位置外推、平方算力、显存容量与独享带宽四道关。
+  </text>
+</svg>

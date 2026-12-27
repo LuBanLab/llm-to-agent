@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400">
+  <title>条件概率分布与自回归生成循环</title>
+  <desc>展示大语言模型接收前文，计算词表条件概率分布，经外层采样器选出单个 Token，再拼回上下文末尾循环生成。</desc>
+  <defs>
+    <style>
+      text {
+        font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      }
+      .title { font-size: 14px; font-weight: 600; fill: #1f2937; }
+      .title-blue { font-size: 14px; font-weight: 600; fill: #1d5494; }
+      .sub { font-size: 12px; fill: #64748b; }
+      .body { font-size: 12.5px; fill: #3e4753; }
+      .num { font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .num-blue { font-size: 12px; font-weight: 600; fill: #1d5494; }
+      .edge-label { font-size: 11.5px; fill: #64748b; }
+      .edge-label-blue { font-size: 11.5px; font-weight: 500; fill: #1d5494; }
+    </style>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="400" fill="#ffffff"/>
+
+  <!-- Box 1: 当前上下文 -->
+  <rect x="24" y="48" width="160" height="86" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="104" y="74" text-anchor="middle" class="title">当前上下文</text>
+  <text x="104" y="96" text-anchor="middle" class="body">“排查超时，我先看了”</text>
+  <text x="104" y="116" text-anchor="middle" class="sub">切分为一串 Token 编号</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="184" y1="91" x2="214" y2="91" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 2: 大语言模型 -->
+  <rect x="218" y="48" width="162" height="86" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="299" y="74" text-anchor="middle" class="title-blue">大语言模型（LLM）</text>
+  <text x="299" y="96" text-anchor="middle" class="body">前向计算一遍</text>
+  <text x="299" y="116" text-anchor="middle" class="sub">权重上线后完全固定</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="380" y1="91" x2="412" y2="91" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 3: 条件概率表 -->
+  <rect x="416" y="24" width="320" height="162" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="434" y="48" class="title">下一个 Token 的概率分布（示意）</text>
+
+  <!-- Bars -->
+  <text x="434" y="76" class="body">日志</text>
+  <rect x="498" y="64" width="144" height="14" rx="3" fill="#3b82d6"/>
+  <text x="652" y="76" class="num-blue">38%</text>
+
+  <text x="434" y="101" class="body">监控</text>
+  <rect x="498" y="89" width="92" height="14" rx="3" fill="#94a3b8"/>
+  <text x="600" y="101" class="num">24%</text>
+
+  <text x="434" y="126" class="body">报错</text>
+  <rect x="498" y="114" width="62" height="14" rx="3" fill="#94a3b8"/>
+  <text x="570" y="126" class="num">16%</text>
+
+  <text x="434" y="151" class="body">链路</text>
+  <rect x="498" y="139" width="38" height="14" rx="3" fill="#94a3b8"/>
+  <text x="546" y="151" class="num">10%</text>
+
+  <text x="434" y="174" class="sub">其余候选</text>
+  <rect x="498" y="163" width="46" height="12" rx="3" fill="#cbd5e1"/>
+  <text x="554" y="174" class="sub">12%（数万项合计）</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="576" y1="186" x2="576" y2="222" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 4: 外层解码采样器 -->
+  <rect x="462" y="226" width="228" height="74" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="576" y="253" text-anchor="middle" class="title">外层采样程序</text>
+  <text x="576" y="274" text-anchor="middle" class="body">Temperature + Top-p / Top-k</text>
+  <text x="576" y="291" text-anchor="middle" class="sub">按概率抽签，决定这一步选谁</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="462" y1="263" x2="416" y2="263" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Box 5: 选出 1 个 Token -->
+  <rect x="218" y="226" width="194" height="74" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="315" y="253" text-anchor="middle" class="title-blue">选出 1 个 Token</text>
+  <text x="315" y="274" text-anchor="middle" class="body">这遍抽中“日志”</text>
+  <text x="315" y="291" text-anchor="middle" class="sub">下遍抽中“监控”，下文即分叉</text>
+
+  <!-- Loop back Arrow 5 -> 1 -->
+  <path d="M 218 263 L 104 263 L 104 138" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <rect x="34" y="182" width="140" height="40" rx="4" fill="#ffffff"/>
+  <text x="104" y="199" text-anchor="middle" class="edge-label-blue">拼回上下文末尾</text>
+  <text x="104" y="216" text-anchor="middle" class="edge-label">进入下一轮前向计算</text>
+
+  <!-- Exit branch from Box 4 -->
+  <line x1="576" y1="300" x2="576" y2="334" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+  <rect x="442" y="338" width="268" height="38" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="576" y="362" text-anchor="middle" class="body">吐出停止符 &lt;EOS&gt; 或达长度上限 → 结束</text>
+
+  <!-- Bottom-left note on irreversibility -->
+  <rect x="24" y="338" width="388" height="38" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1"/>
+  <text x="218" y="362" text-anchor="middle" style="font-size:12px; fill:#c84b31;">字吐出去收不回来：后续每一步都基于已写出的前文算概率</text>
+</svg>

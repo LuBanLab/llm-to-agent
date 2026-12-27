@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 830" role="img" aria-labelledby="title desc">
+  <title id="title">大模型的底层输出：词表上的条件概率分布</title>
+  <desc id="desc">展示给定上下文“明月照”经分词器切分后输入 Transformer 模型，模型输出词表上全部候选 Token 的条件概率分布示意。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Pure white canvas -->
+  <rect width="1600" height="830" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="64" y="68" class="font-main" font-size="30" font-weight="600" fill="#1b2736">大模型的底层输出：词表上的条件概率分布</text>
+  <text x="64" y="102" class="font-main" font-size="18" fill="#64748b">模型并不直接拍板唯一答案，而是为词表内全部十几万个候选 Token 计算总和为 1 的条件概率</text>
+  <line x1="64" y1="126" x2="1536" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Step 01: Input Context & Tokenization -->
+  <rect x="64" y="164" width="328" height="520" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="90" y="202" class="font-main" font-size="16" font-weight="600" fill="#1f2937">01 · 已有上下文</text>
+  <line x1="90" y1="220" x2="366" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="90" y="244" width="276" height="84" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="228" y="295" text-anchor="middle" class="font-main" font-size="26" font-weight="600" fill="#1b2736">“明月照____”</text>
+
+  <line x1="228" y1="340" x2="228" y2="386" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-gray)"/>
+  <text x="228" y="416" text-anchor="middle" class="font-main" font-size="14.5" fill="#64748b">分词器切分为 Token 序列</text>
+
+  <rect x="106" y="438" width="118" height="60" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="165" y="476" text-anchor="middle" class="font-main" font-size="22" font-weight="600" fill="#1d5494">明月</text>
+  <text x="165" y="520" text-anchor="middle" class="font-mono" font-size="13" fill="#64748b">Token #1</text>
+
+  <rect x="242" y="438" width="108" height="60" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="296" y="476" text-anchor="middle" class="font-main" font-size="22" font-weight="600" fill="#1d5494">照</text>
+  <text x="296" y="520" text-anchor="middle" class="font-mono" font-size="13" fill="#64748b">Token #2</text>
+
+  <line x1="90" y1="566" x2="366" y2="566" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="228" y="602" text-anchor="middle" class="font-main" font-size="14" fill="#64748b">高频搭配“明月”合并为 1 个 Token</text>
+  <text x="228" y="628" text-anchor="middle" class="font-main" font-size="14" fill="#64748b">主流词表规模通常为 5 万～15 万</text>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="392" y1="424" x2="444" y2="424" stroke="#3b82d6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 02: LLM Core -->
+  <rect x="452" y="244" width="310" height="360" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="607" y="286" text-anchor="middle" class="font-main" font-size="16" font-weight="600" fill="#1d5494">02 · 大语言模型（LLM）</text>
+  <text x="607" y="344" text-anchor="middle" class="font-main" font-size="32" font-weight="600" fill="#1b2736">Transformer</text>
+  <text x="607" y="382" text-anchor="middle" class="font-main" font-size="16" fill="#3e4753">数十层自注意力网络</text>
+  <text x="607" y="410" text-anchor="middle" class="font-main" font-size="16" fill="#3e4753">+ 数百亿可调权重参数</text>
+
+  <rect x="478" y="446" width="258" height="64" rx="6" fill="#ffffff" stroke="#9ec3ee" stroke-width="1.2"/>
+  <text x="607" y="485" text-anchor="middle" class="font-main" font-size="16.5" font-weight="600" fill="#1d5494">P( 下个 Token | 上下文 )</text>
+
+  <text x="607" y="556" text-anchor="middle" class="font-main" font-size="14" fill="#64748b">输出词表打分并归一化为概率</text>
+
+  <!-- Arrow 02 -> 03 -->
+  <line x1="762" y1="424" x2="814" y2="424" stroke="#3b82d6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Step 03: Conditional Probability Table -->
+  <rect x="822" y="164" width="714" height="520" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="850" y="202" class="font-main" font-size="16" font-weight="600" fill="#1f2937">03 · 词表候选条件概率分布（教学示意）</text>
+  <text x="1508" y="202" text-anchor="end" class="font-mono" font-size="15" font-weight="600" fill="#1d5494">Σ P = 100%</text>
+  <line x1="850" y1="220" x2="1508" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Bar Row 1: 高楼 32% -->
+  <text x="996" y="271" text-anchor="end" class="font-main" font-size="17" font-weight="600" fill="#1d5494">高楼</text>
+  <rect x="1012" y="250" width="220" height="28" rx="4" fill="#f1f5f9"/>
+  <rect x="1012" y="250" width="196" height="28" rx="4" fill="#3b82d6"/>
+  <text x="1244" y="271" class="font-mono" font-size="16" font-weight="600" fill="#1d5494">32%</text>
+  <text x="1322" y="270" class="font-main" font-size="14.5" fill="#3e4753">经典起兴（1 Token）</text>
+
+  <!-- Bar Row 2: 松间 22% -->
+  <text x="996" y="335" text-anchor="end" class="font-main" font-size="17" font-weight="500" fill="#1f2937">松间</text>
+  <rect x="1012" y="314" width="220" height="28" rx="4" fill="#f1f5f9"/>
+  <rect x="1012" y="314" width="135" height="28" rx="4" fill="#6fa6e4"/>
+  <text x="1244" y="335" class="font-mono" font-size="16" font-weight="500" fill="#3e4753">22%</text>
+  <text x="1322" y="334" class="font-main" font-size="14.5" fill="#64748b">山水田园高频意象</text>
+
+  <!-- Bar Row 3: 大江 16% -->
+  <text x="996" y="399" text-anchor="end" class="font-main" font-size="17" font-weight="500" fill="#1f2937">大江</text>
+  <rect x="1012" y="378" width="220" height="28" rx="4" fill="#f1f5f9"/>
+  <rect x="1012" y="378" width="98" height="28" rx="4" fill="#92bce9"/>
+  <text x="1244" y="399" class="font-mono" font-size="16" font-weight="500" fill="#3e4753">16%</text>
+  <text x="1322" y="398" class="font-main" font-size="14.5" fill="#64748b">边塞与行旅诗意象</text>
+
+  <!-- Bar Row 4: 积雪 11% -->
+  <text x="996" y="463" text-anchor="end" class="font-main" font-size="17" font-weight="500" fill="#1f2937">积雪</text>
+  <rect x="1012" y="442" width="220" height="28" rx="4" fill="#f1f5f9"/>
+  <rect x="1012" y="442" width="68" height="28" rx="4" fill="#b3d1f0"/>
+  <text x="1244" y="463" class="font-mono" font-size="16" font-weight="500" fill="#3e4753">11%</text>
+  <text x="1322" y="462" class="font-main" font-size="14.5" fill="#64748b">清冷写景常见搭配</text>
+
+  <!-- Bar Row 5: 寒窗 / 归途… ~19% -->
+  <text x="996" y="527" text-anchor="end" class="font-main" font-size="15.5" fill="#64748b">寒窗 / 归途…</text>
+  <rect x="1012" y="506" width="220" height="28" rx="4" fill="#f1f5f9"/>
+  <rect x="1012" y="506" width="116" height="28" rx="4" fill="#cbd5e1"/>
+  <text x="1244" y="527" class="font-mono" font-size="15.5" fill="#64748b">~19%</text>
+  <text x="1322" y="526" class="font-main" font-size="14.5" fill="#64748b">其余合理次高频词</text>
+
+  <!-- Bar Row 6: 汽车 / 鼠标… ≈ 0% -->
+  <text x="996" y="591" text-anchor="end" class="font-main" font-size="15.5" fill="#94a3b8">汽车 / 鼠标…</text>
+  <rect x="1012" y="570" width="220" height="28" rx="4" fill="#f1f5f9"/>
+  <rect x="1012" y="570" width="4" height="28" rx="2" fill="#94a3b8"/>
+  <text x="1244" y="591" class="font-mono" font-size="15.5" fill="#94a3b8">≈ 0%</text>
+  <text x="1322" y="590" class="font-main" font-size="14.5" fill="#94a3b8">违背语境，截断过滤</text>
+
+  <!-- Sampling note inside Step 03 -->
+  <line x1="850" y1="628" x2="1508" y2="628" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="850" y="660" class="font-main" font-size="14" fill="#64748b">采样控制：Top-p / Top-k 裁去长尾离谱词，Temperature 调节集中度（低温更稳、高温发散）</text>
+
+  <!-- Footer takeaway -->
+  <rect x="64" y="716" width="1472" height="74" rx="6" fill="#f7f9fc" stroke="#dce6f0" stroke-width="1"/>
+  <rect x="64" y="716" width="4" height="74" rx="2" fill="#3b82d6"/>
+  <text x="90" y="746" class="font-main" font-size="16.5" fill="#3e4753">
+    <tspan font-weight="600" fill="#1d5494">同一道题问两遍为何答复不同？</tspan>外部解码程序按概率表“抽签”采样，抽中“高楼”或“松间”会让后续整条条件概率链随之分叉。
+  </text>
+  <text x="90" y="774" class="font-main" font-size="14.5" fill="#64748b">边界提示：采样旋钮只能在模型给出的概率分布中挑字；若底层分布本身出错，把 Temperature 调为 0 也无法补救。</text>
+</svg>

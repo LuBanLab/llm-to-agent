@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" role="img" aria-labelledby="title desc">
+  <title id="title">三代对齐算法演进与知识蒸馏“软标签暗知识”传递</title>
+  <desc id="desc">左侧对比RLHF(PPO)、DPO与GRPO+RLVR三代对齐路线的驻留模型数量与裁判机制演进；右侧以春风又绿江南岸为例对比传统硬标签与温度T软标签分布，并总结知识蒸馏的三条真实边界。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Pure white canvas -->
+  <rect width="1600" height="880" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="64" y="68" class="font-main" font-size="30" font-weight="600" fill="#1b2736">三代对齐算法演进与知识蒸馏“软标签暗知识”传递</text>
+  <text x="64" y="102" class="font-main" font-size="18" fill="#64748b">左：对齐一路做减法，从四模型 PPO 精简到两模型 DPO 与无 Critic 的 GRPO；右：蒸馏靠温度 T 暴露教师次优候选的语义层次</text>
+  <line x1="64" y1="126" x2="1536" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left panel: Alignment 3 generations (x=64..824, w=760, h=616) -->
+  <rect x="64" y="156" width="760" height="616" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="92" y="196" class="font-main" font-size="20" font-weight="600" fill="#1b2736">① 后训练对齐三代减负（驻留模型与裁判机制演进）</text>
+  <line x1="92" y1="214" x2="796" y2="214" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Gen 1: PPO (y=232..384) -->
+  <rect x="92" y="232" width="704" height="150" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="114" y="266" class="font-main" font-size="18.5" font-weight="600" fill="#1f2937">第一代 · RLHF（PPO）</text>
+  <!-- 4 resident model blocks -->
+  <rect x="380" y="246" width="84" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="422" y="265" text-anchor="middle" class="font-mono" font-size="13" fill="#3e4753">Actor</text>
+  <rect x="472" y="246" width="84" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="514" y="265" text-anchor="middle" class="font-mono" font-size="13" fill="#3e4753">Ref</text>
+  <rect x="564" y="246" width="102" height="28" rx="4" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.2"/>
+  <text x="615" y="265" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#c84b31">RM 裁判</text>
+  <rect x="674" y="246" width="100" height="28" rx="4" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.2"/>
+  <text x="724" y="265" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#c84b31">Critic</text>
+
+  <text x="114" y="306" class="font-main" font-size="15.5" fill="#3e4753">机制：Actor 现场生成，主观奖励模型 RM 打分，Critic 估价值，KL 散度防跑偏</text>
+  <text x="114" y="336" class="font-main" font-size="15.5" fill="#c84b31">痛点：4 模型同驻显存极重、超参脆弱，易诱发奖励黑客（写长空话注水刷分）</text>
+  <text x="114" y="364" class="font-main" font-size="14" fill="#64748b">适用：通用对话质感上限高，但工程调优门槛最高</text>
+
+  <!-- Down arrow 1 -> 2 -->
+  <line x1="444" y1="384" x2="444" y2="404" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Gen 2: DPO (y=410..552) -->
+  <rect x="92" y="410" width="704" height="142" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="114" y="444" class="font-main" font-size="18.5" font-weight="600" fill="#1f2937">第二代 · DPO 偏好优化</text>
+  <!-- 2 resident model blocks + crossed note -->
+  <rect x="380" y="424" width="84" height="28" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="422" y="443" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#1d5494">Actor</text>
+  <rect x="472" y="424" width="84" height="28" rx="4" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="514" y="443" text-anchor="middle" class="font-mono" font-size="13" fill="#3e4753">Ref</text>
+  <rect x="568" y="424" width="206" height="28" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="671" y="443" text-anchor="middle" class="font-main" font-size="13" fill="#64748b">省去 RM 裁判与在线采样</text>
+
+  <text x="114" y="484" class="font-main" font-size="15.5" fill="#3e4753">机制：直接拿“好回答 / 差回答”成对偏好数据离线训练，推高好答相对概率</text>
+  <text x="114" y="514" class="font-main" font-size="15.5" fill="#3e4753">边界：仅驻留 2 模型、稳如 SFT，但缺在线试错探索，难显著拉高硬核解题智商</text>
+  <text x="114" y="540" class="font-main" font-size="14" fill="#64748b">适用：中小开源团队调语气、守安全底线的轻量标配</text>
+
+  <!-- Down arrow 2 -> 3 -->
+  <line x1="444" y1="554" x2="444" y2="574" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Gen 3: GRPO + RLVR (y=580..748) - primary soft blue highlight -->
+  <rect x="92" y="580" width="704" height="168" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="114" y="614" class="font-main" font-size="18.5" font-weight="600" fill="#1d5494">第三代 · GRPO + RLVR</text>
+  <!-- Resident blocks -->
+  <rect x="458" y="594" width="74" height="28" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="495" y="613" text-anchor="middle" class="font-mono" font-size="13" font-weight="600" fill="#1d5494">Actor</text>
+  <rect x="540" y="594" width="60" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="570" y="613" text-anchor="middle" class="font-mono" font-size="13" fill="#3e4753">Ref</text>
+  <rect x="608" y="594" width="166" height="28" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="691" y="613" text-anchor="middle" class="font-main" font-size="13" font-weight="600" fill="#1d5494">单测 / 数学硬验收</text>
+
+  <text x="114" y="654" class="font-main" font-size="15.5" fill="#1f2937">机制：砍掉 Critic，同题采样一组（8～16 份）按“本份得分 − 组均值”算相对优势</text>
+  <text x="114" y="684" class="font-main" font-size="15.5" font-weight="600" fill="#1d5494">突破：堵死注水作弊；R1-Zero AIME 2024 从 15.6% 升至 71.0%，涌现自我反思</text>
+  <text x="114" y="714" class="font-main" font-size="15" fill="#3e4753">边界：强依赖客观可验标准（数学/代码/格律），难直接套开放创意写作；</text>
+  <text x="114" y="736" class="font-main" font-size="14" fill="#64748b">小模型配二元 0/1 奖励易全错致组方差归零（梯度消失），须配难度梯度或稠密分。</text>
+
+  <!-- Right panel: Knowledge Distillation (x=856..1536, w=680, h=616) -->
+  <rect x="856" y="156" width="680" height="616" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="884" y="196" class="font-main" font-size="20" font-weight="600" fill="#1b2736">② 知识蒸馏：硬标签 vs 温度 T 软标签（暗知识）</text>
+  <line x1="884" y1="214" x2="1508" y2="214" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="884" y="242" class="font-main" font-size="15" fill="#64748b">例句：“春风又____江南岸” — 教师模型传给小学生的监督信号差异</text>
+
+  <!-- Hard label card (x=884..1182, w=298, h=220) -->
+  <rect x="884" y="258" width="298" height="220" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="904" y="288" class="font-main" font-size="16" font-weight="600" fill="#1f2937">传统硬标签（One-hot）</text>
+
+  <!-- 5 bars inside hard label card (bar max width = 160px at x=946..1106) -->
+  <text x="916" y="324" class="font-main" font-size="15.5" font-weight="600" fill="#1f2937">绿</text>
+  <rect x="948" y="311" width="152" height="16" rx="3" fill="#64748b"/>
+  <text x="1112" y="324" class="font-mono" font-size="13.5" fill="#1f2937">1.00</text>
+
+  <text x="916" y="354" class="font-main" font-size="15.5" fill="#64748b">吹</text>
+  <rect x="948" y="341" width="3" height="16" rx="1" fill="#cbd5e1"/>
+  <text x="1112" y="354" class="font-mono" font-size="13.5" fill="#94a3b8">0.00</text>
+
+  <text x="916" y="384" class="font-main" font-size="15.5" fill="#64748b">过</text>
+  <rect x="948" y="371" width="3" height="16" rx="1" fill="#cbd5e1"/>
+  <text x="1112" y="384" class="font-mono" font-size="13.5" fill="#94a3b8">0.00</text>
+
+  <text x="916" y="414" class="font-main" font-size="15.5" fill="#64748b">满</text>
+  <rect x="948" y="401" width="3" height="16" rx="1" fill="#cbd5e1"/>
+  <text x="1112" y="414" class="font-mono" font-size="13.5" fill="#94a3b8">0.00</text>
+
+  <text x="916" y="444" class="font-main" font-size="15.5" fill="#64748b">石</text>
+  <rect x="948" y="431" width="3" height="16" rx="1" fill="#cbd5e1"/>
+  <text x="1112" y="444" class="font-mono" font-size="13.5" fill="#94a3b8">0.00</text>
+
+  <text x="904" y="468" class="font-main" font-size="13" fill="#64748b">只背唯一正解，看不出候选词语义远近</text>
+
+  <!-- Soft label card (x=1200..1508, w=308, h=220) -->
+  <rect x="1200" y="258" width="308" height="220" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="1220" y="288" class="font-main" font-size="16" font-weight="600" fill="#1d5494">软标签（温度 T &gt; 1 平滑）</text>
+
+  <!-- 5 bars inside soft label card (monochrome soft blue gradient by opacity) -->
+  <text x="1232" y="324" class="font-main" font-size="15.5" font-weight="600" fill="#1d5494">绿</text>
+  <rect x="1264" y="311" width="150" height="16" rx="3" fill="#3b82d6"/>
+  <text x="1426" y="324" class="font-mono" font-size="13.5" font-weight="600" fill="#1d5494">0.48</text>
+
+  <text x="1232" y="354" class="font-main" font-size="15.5" fill="#1f2937">吹</text>
+  <rect x="1264" y="341" width="76" height="16" rx="3" fill="#3b82d6" fill-opacity="0.72"/>
+  <text x="1426" y="354" class="font-mono" font-size="13.5" fill="#3e4753">0.22</text>
+
+  <text x="1232" y="384" class="font-main" font-size="15.5" fill="#1f2937">过</text>
+  <rect x="1264" y="371" width="52" height="16" rx="3" fill="#3b82d6" fill-opacity="0.50"/>
+  <text x="1426" y="384" class="font-mono" font-size="13.5" fill="#3e4753">0.14</text>
+
+  <text x="1232" y="414" class="font-main" font-size="15.5" fill="#1f2937">满</text>
+  <rect x="1264" y="401" width="34" height="16" rx="3" fill="#3b82d6" fill-opacity="0.32"/>
+  <text x="1426" y="414" class="font-mono" font-size="13.5" fill="#3e4753">0.09</text>
+
+  <text x="1232" y="444" class="font-main" font-size="15.5" fill="#64748b">石</text>
+  <rect x="1264" y="431" width="3" height="16" rx="1" fill="#cbd5e1"/>
+  <text x="1426" y="444" class="font-mono" font-size="13.5" fill="#94a3b8">0.0001</text>
+
+  <text x="1220" y="468" class="font-main" font-size="13" fill="#1d5494">次优排序传递“吹/过远胜石”的暗知识</text>
+
+  <!-- 3 distillation modes compact strip (y=494..544) -->
+  <rect x="884" y="494" width="198" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="983" y="516" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#1f2937">黑盒蒸馏</text>
+  <text x="983" y="535" text-anchor="middle" class="font-main" font-size="12.5" fill="#64748b">教师合成问答/CoT 做 SFT</text>
+
+  <rect x="1097" y="494" width="198" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1196" y="516" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#1f2937">白盒分布蒸馏</text>
+  <text x="1196" y="535" text-anchor="middle" class="font-main" font-size="12.5" fill="#64748b">KL 对齐软概率（× T² 补偿）</text>
+
+  <rect x="1310" y="494" width="198" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1409" y="516" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#1f2937">特征蒸馏</text>
+  <text x="1409" y="535" text-anchor="middle" class="font-main" font-size="12.5" fill="#64748b">对齐中间隐藏层表征</text>
+
+  <!-- 3 real boundaries of distillation (y=560..748) -->
+  <rect x="884" y="560" width="624" height="188" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="908" y="592" class="font-main" font-size="16.5" font-weight="600" fill="#1b2736">知识蒸馏的三条真实边界（小模型并非全面反超）</text>
+  <line x1="908" y1="606" x2="1484" y2="606" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="908" y="638" class="font-main" font-size="15" fill="#3e4753"><tspan font-weight="600" fill="#1f2937">1. 教师天花板与容量鸿沟：</tspan>全盘继承盲区；体量悬殊时需中等桥梁分段蒸馏</text>
+  <text x="908" y="676" class="font-main" font-size="15" fill="#3e4753"><tspan font-weight="600" fill="#1f2937">2. 窄域逆袭 ≠ 广域持平：</tspan>数学/代码可追平，广域冷门知识仍受容量限制</text>
+  <text x="908" y="714" class="font-main" font-size="15" fill="#3e4753"><tspan font-weight="600" fill="#c84b31">3. 隐性偏见穿透：</tspan>同源基座下即使只传中立纯数字，潜藏倾向仍可能穿透</text>
+
+  <!-- Footer takeaway -->
+  <rect x="64" y="796" width="1472" height="58" rx="6" fill="#f7f9fc" stroke="#dce6f0" stroke-width="1"/>
+  <rect x="64" y="796" width="4" height="58" rx="2" fill="#3b82d6"/>
+  <text x="90" y="831" class="font-main" font-size="16.5" fill="#3e4753">
+    <tspan font-weight="600" fill="#1d5494">口径辨析：</tspan>量化与剪枝是给同一个模型瘦身；知识蒸馏是重新训练独立小模型（线上生产常采用“先蒸馏骨架、上线前再量化”）。
+  </text>
+</svg>

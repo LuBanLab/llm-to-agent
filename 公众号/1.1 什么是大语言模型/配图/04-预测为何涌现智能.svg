@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" role="img" aria-labelledby="title desc">
+  <title id="title">从图灵测试到 Next Token Prediction：为什么预测逼出智能，却也伴生幻觉</title>
+  <desc id="desc">展示三道递进填空题（事实知识、逻辑推理、生活常识）如何指向“将预测下一个 Token 误差压到极致”的统一目标，并同时衍生出通用能力涌现与结构性幻觉。</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c84b31"/>
+    </marker>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Pure white canvas -->
+  <rect width="1600" height="850" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="64" y="68" class="font-main" font-size="30" font-weight="600" fill="#1b2736">为什么“猜下一个词”能逼出智能，却也伴生幻觉？</text>
+  <text x="64" y="102" class="font-main" font-size="18" fill="#64748b">人类文字折叠了知识、逻辑与常识；把语言预测误差压到极致，同时带来通用能力与结构性幻觉</text>
+  <line x1="64" y1="126" x2="1536" y2="126" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Left Column: Three Progressive Cloze Questions (x=64..576, w=512) -->
+  <!-- Card L1 (y=164..330) -->
+  <rect x="64" y="164" width="512" height="166" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="88" y="199" class="font-main" font-size="15" font-weight="600" fill="#1d5494">01 · 考事实知识</text>
+  <rect x="466" y="179" width="86" height="28" rx="4" fill="#eaf3fc" stroke="#bdd8f4" stroke-width="1"/>
+  <text x="509" y="198" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#1d5494">→ 苏轼</text>
+  <text x="88" y="244" class="font-main" font-size="16.5" font-weight="600" fill="#1f2937">写下“大江东去，浪淘尽……”的词人是 ____</text>
+  <line x1="88" y1="268" x2="552" y2="268" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88" y="302" class="font-main" font-size="14.5" fill="#64748b">光懂押韵猜不准，必须把历史与文学事实压进参数权重</text>
+
+  <!-- Card L2 (y=356..522) -->
+  <rect x="64" y="356" width="512" height="166" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="88" y="391" class="font-main" font-size="15" font-weight="600" fill="#1d5494">02 · 考逻辑推理</text>
+  <rect x="454" y="371" width="98" height="28" rx="4" fill="#eaf3fc" stroke="#bdd8f4" stroke-width="1"/>
+  <text x="503" y="390" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#1d5494">→ 白居易</text>
+  <text x="88" y="436" class="font-main" font-size="16.5" font-weight="600" fill="#1f2937">李白早于杜甫，杜甫早于白居易，最晚出生的是 ____</text>
+  <line x1="88" y1="460" x2="552" y2="460" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88" y="494" class="font-main" font-size="14.5" fill="#64748b">换生造人名仍成立，被迫习得先后关系的传递推理</text>
+
+  <!-- Card L3 (y=548..714) -->
+  <rect x="64" y="548" width="512" height="166" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="88" y="583" class="font-main" font-size="15" font-weight="600" fill="#1d5494">03 · 考生活常识</text>
+  <rect x="454" y="563" width="98" height="28" rx="4" fill="#eaf3fc" stroke="#bdd8f4" stroke-width="1"/>
+  <text x="503" y="582" text-anchor="middle" class="font-main" font-size="14" font-weight="600" fill="#1d5494">→ 茶 / 汤</text>
+  <text x="88" y="628" class="font-main" font-size="16.5" font-weight="600" fill="#1f2937">“柴门闻犬吠，风雪夜归人”，旅人急需一碗热 ____</text>
+  <line x1="88" y1="652" x2="552" y2="652" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="88" y="686" class="font-main" font-size="14.5" fill="#64748b">隐式掌握“风雪夜寒冷，归人需要驱寒”的生活常识</text>
+
+  <!-- Connectors: Left -> Center -->
+  <path d="M 576 247 L 612 247 L 612 346 L 640 346" fill="none" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="576" y1="439" x2="640" y2="439" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 576 631 L 612 631 L 612 532 L 640 532" fill="none" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Center Hub: Unified Objective (x=648..952, w=304, y=234..644, h=410) -->
+  <rect x="648" y="234" width="304" height="410" rx="8" fill="#eaf3fc" stroke="#3b82d6" stroke-width="2"/>
+  <text x="800" y="276" text-anchor="middle" class="font-main" font-size="15" font-weight="600" fill="#1d5494">统一底层训练目标</text>
+
+  <text x="800" y="324" text-anchor="middle" class="font-main" font-size="25" font-weight="600" fill="#1b2736">把预测下一个</text>
+  <text x="800" y="360" text-anchor="middle" class="font-main" font-size="25" font-weight="600" fill="#1b2736">Token 的误差</text>
+  <text x="800" y="396" text-anchor="middle" class="font-main" font-size="25" font-weight="600" fill="#1b2736">压到极致</text>
+
+  <rect x="672" y="432" width="256" height="184" rx="6" fill="#ffffff" stroke="#9ec3ee" stroke-width="1.2"/>
+  <text x="800" y="468" text-anchor="middle" class="font-main" font-size="16" font-weight="600" fill="#1d5494">1950 图灵测试等价性</text>
+  <line x1="696" y1="486" x2="904" y2="486" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="800" y="518" text-anchor="middle" class="font-main" font-size="14.5" fill="#3e4753">盲测中唯一可观测的是文字</text>
+  <text x="800" y="550" text-anchor="middle" class="font-main" font-size="14.5" fill="#3e4753">分布越逼近人类真实表达</text>
+  <text x="800" y="582" text-anchor="middle" class="font-main" font-size="14.5" fill="#3e4753">行为上越逼近通过图灵测试</text>
+
+  <!-- Connectors: Center -> Right -->
+  <path d="M 952 364 L 988 364 L 988 294 L 1016 294" fill="none" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 952 514 L 988 514 L 988 584 L 1016 584" fill="none" stroke="#c84b31" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- Right Top Card: Emergence (x=1024..1536, y=164..424) -->
+  <rect x="1024" y="164" width="512" height="260" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.6"/>
+  <text x="1050" y="202" class="font-main" font-size="15" font-weight="600" fill="#1d5494">正面效应 · 涌现通用能力</text>
+  <text x="1050" y="242" class="font-main" font-size="21" font-weight="600" fill="#1b2736">被迫习得文字背后的深层规律</text>
+  <line x1="1050" y1="262" x2="1510" y2="262" stroke="#e2e8f0" stroke-width="1"/>
+
+  <circle cx="1056" cy="296" r="3.5" fill="#3b82d6"/>
+  <text x="1070" y="302" class="font-main" font-size="15.5" fill="#3e4753">语法语义、代码结构与多步推理模式压入权重</text>
+  <circle cx="1056" cy="336" r="3.5" fill="#3b82d6"/>
+  <text x="1070" y="342" class="font-main" font-size="15.5" fill="#3e4753">翻译、总结、问答与编程共用同一套续写目标</text>
+  <circle cx="1056" cy="376" r="3.5" fill="#3b82d6"/>
+  <text x="1070" y="382" class="font-main" font-size="15.5" fill="#3e4753">规模放大后，跨任务泛化能力随训练自然涌现</text>
+
+  <!-- Right Bottom Card: Hallucination (x=1024..1536, y=454..714) -->
+  <rect x="1024" y="454" width="512" height="260" rx="6" fill="#fdf2f0" stroke="#e8b4aa" stroke-width="1.6"/>
+  <text x="1050" y="492" class="font-main" font-size="15" font-weight="600" fill="#c84b31">反面副作用 · 幻觉的结构性根源</text>
+  <text x="1050" y="532" class="font-main" font-size="21" font-weight="600" fill="#1b2736">流畅的语气 ≠ 经过核验的事实</text>
+  <line x1="1050" y1="552" x2="1510" y2="552" stroke="#ebd0ca" stroke-width="1"/>
+
+  <circle cx="1056" cy="586" r="3.5" fill="#c84b31"/>
+  <text x="1070" y="592" class="font-main" font-size="15.5" fill="#3e4753">训练目标求“像人写的”，内部并无事实库可查</text>
+  <circle cx="1056" cy="626" r="3.5" fill="#c84b31"/>
+  <text x="1070" y="632" class="font-main" font-size="15.5" fill="#3e4753">零散冷僻事实无规律可压缩，出现极少则难记牢</text>
+  <circle cx="1056" cy="666" r="3.5" fill="#c84b31"/>
+  <text x="1070" y="672" class="font-main" font-size="15.5" fill="#3e4753">评测偏向奖励硬猜 + 自回归落笔难改，顺着圆场</text>
+
+  <!-- Footer takeaway -->
+  <rect x="64" y="746" width="1472" height="64" rx="6" fill="#f7f9fc" stroke="#dce6f0" stroke-width="1"/>
+  <rect x="64" y="746" width="4" height="64" rx="2" fill="#3b82d6"/>
+  <text x="90" y="784" class="font-main" font-size="16.5" fill="#3e4753">
+    <tspan font-weight="600" fill="#1d5494">工程应对原则：</tspan>人名、日期、数字、引用与 URL 最易产生幻觉；应通过塞入可信资料限定范围、允许拒答与程序校验兜底。
+  </text>
+</svg>

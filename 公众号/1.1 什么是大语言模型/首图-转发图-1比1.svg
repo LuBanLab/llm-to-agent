@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="ctitle cdesc">
+  <title id="ctitle">01.1 什么是大语言模型：从猜下个词到通用智能（转发方图）</title>
+  <desc id="cdesc">极简平面编辑风 1:1 转发首图，上方为标题排版，下方为条件概率柱状分布与自回归 Next-Token 闭环几何示意。</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-cover" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7cb3f0"/>
+    </marker>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Flat calm deep slate background -->
+  <rect width="1000" height="1000" fill="#16202e"/>
+  <rect width="1000" height="1000" fill="url(#grid)"/>
+
+  <!-- Top subtle accent line -->
+  <rect x="0" y="0" width="1000" height="5" fill="#3b82d6"/>
+
+  <!-- Top editorial typography block -->
+  <rect x="76" y="94" width="34" height="4" rx="2" fill="#3b82d6"/>
+  <text x="126" y="104" class="font-mono" font-size="22" font-weight="500" fill="#94a3b8" letter-spacing="1">01.1 · 从 LLM 到 Agent</text>
+
+  <text x="76" y="198" class="font-main" font-size="62" font-weight="600" fill="#f8fafc" letter-spacing="1">什么是大语言模型</text>
+  <text x="76" y="276" class="font-main" font-size="62" font-weight="600" fill="#f8fafc" letter-spacing="1">从猜下个词到通用智能</text>
+
+  <line x1="76" y1="306" x2="176" y2="306" stroke="#2c3e55" stroke-width="2"/>
+  <text x="76" y="344" class="font-main" font-size="26" fill="#94a3b8">条件概率 · 自回归循环 · 幻觉与边界</text>
+
+  <!-- Bottom geometric engineering diagram (x=76..924, y=408..924, w=848, h=516) -->
+  <rect x="76" y="408" width="848" height="516" rx="10" fill="#1c293a" stroke="#2c3e55" stroke-width="1.5"/>
+
+  <!-- Context Token Chain -->
+  <text x="124" y="450" class="font-mono" font-size="14" fill="#94a3b8" letter-spacing="0.8">CONTEXT  x_&lt;t</text>
+
+  <rect x="124" y="464" width="104" height="44" rx="5" fill="#16202e" stroke="#475569" stroke-width="1.5"/>
+  <text x="176" y="493" text-anchor="middle" class="font-main" font-size="20" fill="#e2e8f0">明月</text>
+
+  <rect x="240" y="464" width="76" height="44" rx="5" fill="#16202e" stroke="#475569" stroke-width="1.5"/>
+  <text x="278" y="493" text-anchor="middle" class="font-main" font-size="20" fill="#e2e8f0">照</text>
+
+  <rect x="328" y="464" width="104" height="44" rx="5" fill="#162940" stroke="#3b82d6" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <text x="380" y="492" text-anchor="middle" class="font-mono" font-size="19" font-weight="600" fill="#7cb3f0">x_t</text>
+
+  <!-- Divider -->
+  <line x1="124" y1="530" x2="876" y2="530" stroke="#2c3e55" stroke-width="1"/>
+
+  <!-- Distribution label & Y-axis -->
+  <text x="224" y="560" class="font-mono" font-size="15" fill="#94a3b8">P( x_t | x_&lt;t )</text>
+  <line x1="224" y1="572" x2="224" y2="812" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Conditional probability bars -->
+  <!-- Row 1: 高楼 32% -->
+  <text x="208" y="606" text-anchor="end" class="font-main" font-size="19" font-weight="600" fill="#f8fafc">高楼</text>
+  <rect x="224" y="586" width="472" height="26" rx="4" fill="#3b82d6"/>
+  <text x="712" y="605" class="font-mono" font-size="18" font-weight="600" fill="#7cb3f0">32%</text>
+
+  <!-- Row 2: 松间 22% -->
+  <text x="208" y="654" text-anchor="end" class="font-main" font-size="18" fill="#94a3b8">松间</text>
+  <rect x="224" y="635" width="325" height="24" rx="4" fill="#3b82d6" fill-opacity="0.52"/>
+  <text x="565" y="653" class="font-mono" font-size="17" fill="#94a3b8">22%</text>
+
+  <!-- Row 3: 大江 16% -->
+  <text x="208" y="700" text-anchor="end" class="font-main" font-size="18" fill="#94a3b8">大江</text>
+  <rect x="224" y="681" width="236" height="24" rx="4" fill="#3b82d6" fill-opacity="0.34"/>
+  <text x="476" y="699" class="font-mono" font-size="17" fill="#94a3b8">16%</text>
+
+  <!-- Row 4: 积雪 11% -->
+  <text x="208" y="746" text-anchor="end" class="font-main" font-size="18" fill="#94a3b8">积雪</text>
+  <rect x="224" y="727" width="162" height="24" rx="4" fill="#3b82d6" fill-opacity="0.24"/>
+  <text x="402" y="745" class="font-mono" font-size="17" fill="#94a3b8">11%</text>
+
+  <!-- Row 5: 其他词 -->
+  <text x="208" y="790" text-anchor="end" class="font-main" font-size="16" fill="#64748b">其他词</text>
+  <rect x="224" y="773" width="96" height="20" rx="4" fill="#475569" fill-opacity="0.5"/>
+  <text x="336" y="789" class="font-mono" font-size="16" fill="#64748b">...</text>
+
+  <!-- Autoregressive feedback loop arrow: sampled top bar -> x_t slot -->
+  <path d="M 768 599 L 852 599 L 852 486 L 444 486" fill="none" stroke="#7cb3f0" stroke-width="2" marker-end="url(#arrow-cover)"/>
+  <text x="648" y="472" text-anchor="middle" class="font-mono" font-size="15" fill="#7cb3f0">sample &amp; append</text>
+
+  <!-- Bottom transition bar inside chart card -->
+  <line x1="124" y1="848" x2="876" y2="848" stroke="#2c3e55" stroke-width="1"/>
+  <text x="124" y="888" class="font-mono" font-size="18" fill="#94a3b8">Context</text>
+  <text x="232" y="888" class="font-mono" font-size="18" fill="#475569">→</text>
+  <text x="276" y="888" class="font-mono" font-size="18" fill="#94a3b8">P(next | ctx)</text>
+  <text x="458" y="888" class="font-mono" font-size="18" fill="#475569">→</text>
+  <text x="502" y="888" class="font-mono" font-size="18" fill="#94a3b8">Sample</text>
+  <text x="606" y="888" class="font-mono" font-size="18" fill="#475569">→</text>
+  <text x="650" y="888" class="font-mono" font-size="18" font-weight="600" fill="#7cb3f0">Append Loop</text>
+</svg>

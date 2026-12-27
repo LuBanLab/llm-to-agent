@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1880 800" role="img" aria-labelledby="title desc">
+  <title id="title">01.2 文字如何变成向量：分词、语义空间与 RoPE</title>
+  <desc id="desc">极简平面编辑风公众号主首图，左侧为 Token 切片、高维向量坐标空间与 RoPE 复平面旋转角几何示意，右侧为标题排版。</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b82d6"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7cb3f0"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Flat calm deep slate background -->
+  <rect width="1880" height="800" fill="#16202e"/>
+  <rect width="1880" height="800" fill="url(#grid)"/>
+
+  <!-- Top subtle accent line -->
+  <rect x="0" y="0" width="1880" height="5" fill="#3b82d6"/>
+
+  <!-- Left geometric engineering diagram card (x=110..790, y=138..662) -->
+  <rect x="110" y="138" width="680" height="524" rx="10" fill="#1c293a" stroke="#2c3e55" stroke-width="1.5"/>
+
+  <!-- Top strip: Token slices -->
+  <rect x="158" y="176" width="154" height="46" rx="6" fill="#16202e" stroke="#2c3e55" stroke-width="1.5"/>
+  <text x="200" y="206" text-anchor="middle" class="font-main" font-size="18" font-weight="600" fill="#e2e8f0">春风</text>
+  <line x1="234" y1="186" x2="234" y2="212" stroke="#2c3e55" stroke-width="1"/>
+  <text x="273" y="205" text-anchor="middle" class="font-mono" font-size="15" fill="#94a3b8">18421</text>
+
+  <rect x="372" y="176" width="154" height="46" rx="6" fill="#16202e" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="414" y="206" text-anchor="middle" class="font-main" font-size="18" font-weight="600" fill="#f8fafc">江南</text>
+  <line x1="448" y1="186" x2="448" y2="212" stroke="#2c3e55" stroke-width="1"/>
+  <text x="487" y="205" text-anchor="middle" class="font-mono" font-size="15" fill="#7cb3f0">24609</text>
+
+  <rect x="586" y="176" width="154" height="46" rx="6" fill="#16202e" stroke="#2c3e55" stroke-width="1.5"/>
+  <text x="628" y="206" text-anchor="middle" class="font-main" font-size="18" font-weight="600" fill="#e2e8f0">岸</text>
+  <line x1="662" y1="186" x2="662" y2="212" stroke="#2c3e55" stroke-width="1"/>
+  <text x="701" y="205" text-anchor="middle" class="font-mono" font-size="15" fill="#94a3b8">3817</text>
+
+  <line x1="158" y1="246" x2="740" y2="246" stroke="#2c3e55" stroke-width="1" stroke-dasharray="4 5"/>
+
+  <!-- Middle Left: Embedding Vector Space -->
+  <text x="164" y="286" class="font-mono" font-size="15" fill="#94a3b8">Embedding Space</text>
+  <line x1="186" y1="536" x2="424" y2="536" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="186" y1="536" x2="186" y2="316" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- Small cosine wedge between 10° and 34° (r=104) -->
+  <path d="M 186 536 L 288.4 517.9 A 104 104 0 0 0 272.2 477.8 Z" fill="#3b82d6" fill-opacity="0.18" stroke="#3b82d6" stroke-width="1.2"/>
+  <text x="298" y="490" class="font-mono" font-size="14" fill="#7cb3f0">cos θ</text>
+
+  <!-- 3 Vectors -->
+  <line x1="186" y1="536" x2="399" y2="498" stroke="#3b82d6" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <line x1="186" y1="536" x2="362" y2="418" stroke="#7cb3f0" stroke-width="2.5" marker-end="url(#arrow-light)"/>
+  <line x1="186" y1="536" x2="236" y2="342" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <circle cx="186" cy="536" r="4.5" fill="#7cb3f0"/>
+
+  <!-- Center divider -->
+  <line x1="454" y1="274" x2="454" y2="564" stroke="#2c3e55" stroke-width="1" stroke-dasharray="4 5"/>
+
+  <!-- Middle Right: RoPE Complex Plane Rotation -->
+  <text x="610" y="286" text-anchor="middle" class="font-mono" font-size="15" fill="#94a3b8">RoPE Rotation</text>
+  <circle cx="610" cy="434" r="106" fill="none" stroke="#3b506b" stroke-width="1.5"/>
+  <circle cx="610" cy="434" r="58" fill="none" stroke="#2c3e55" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="494" y1="434" x2="726" y2="434" stroke="#2c3e55" stroke-width="1"/>
+  <line x1="610" y1="318" x2="610" y2="550" stroke="#2c3e55" stroke-width="1"/>
+
+  <!-- Wedge between 25° and 62° (r=74) -->
+  <!-- 25°: (610 + 67.1, 434 - 31.3) = (677.1, 402.7) -->
+  <!-- 62°: (610 + 34.7, 434 - 65.3) = (644.7, 368.7) -->
+  <path d="M 610 434 L 677.1 402.7 A 74 74 0 0 0 644.7 368.7 Z" fill="#3b82d6" fill-opacity="0.22" stroke="#3b82d6" stroke-width="1.2"/>
+
+  <!-- Baseline 0° -->
+  <line x1="610" y1="434" x2="714" y2="434" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- Rotated mθ (25°) -->
+  <line x1="610" y1="434" x2="704" y2="390" stroke="#7cb3f0" stroke-width="2.6" marker-end="url(#arrow-light)"/>
+  <!-- Rotated nθ (62°) -->
+  <line x1="610" y1="434" x2="658" y2="342" stroke="#3b82d6" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <circle cx="610" cy="434" r="4.5" fill="#7cb3f0"/>
+  <text x="698" y="366" class="font-mono" font-size="16" font-weight="600" fill="#7cb3f0">Δθ</text>
+
+  <!-- Minimal bottom transition bar -->
+  <line x1="158" y1="600" x2="740" y2="600" stroke="#2c3e55" stroke-width="1"/>
+  <text x="158" y="636" class="font-mono" font-size="18" fill="#94a3b8">Token ID</text>
+  <text x="266" y="636" class="font-mono" font-size="18" fill="#475569">→</text>
+  <text x="298" y="636" class="font-mono" font-size="18" fill="#94a3b8">Embedding [seq, d]</text>
+  <text x="518" y="636" class="font-mono" font-size="18" fill="#475569">→</text>
+  <text x="550" y="636" class="font-mono" font-size="18" font-weight="600" fill="#7cb3f0">RoPE (n−m)θ</text>
+
+  <!-- Right editorial typography block -->
+  <rect x="886" y="220" width="38" height="4" rx="2" fill="#3b82d6"/>
+  <text x="940" y="230" class="font-mono" font-size="24" font-weight="500" fill="#94a3b8" letter-spacing="1">01.2 · 从 LLM 到 Agent</text>
+
+  <text x="886" y="346" class="font-main" font-size="74" font-weight="600" fill="#f8fafc" letter-spacing="1">文字如何变成向量</text>
+  <text x="886" y="446" class="font-main" font-size="74" font-weight="600" fill="#f8fafc" letter-spacing="1">分词、语义空间与 RoPE</text>
+
+  <line x1="886" y1="504" x2="1006" y2="504" stroke="#2c3e55" stroke-width="2"/>
+  <text x="886" y="556" class="font-main" font-size="30" fill="#94a3b8">BPE 切分 · 高维词向量 · Safe Softmax · RoPE</text>
+</svg>
