@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="408" viewBox="0 0 640 408" role="img" aria-labelledby="name text">
+<title id="name">译词能利用原句的哪些信息</title><desc id="text">整句宣城还见杜鹃花出现在译文前，最后的花字也可以帮助辨认杜鹃的意思。</desc>
+<style>text {font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="end" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker><marker id="blueEnd" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8" fill="#3b82d6"/></marker></defs>
+<rect x="0" y="0" width="640" height="408" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="31" y="46" font-size="23" text-anchor="start" fill="#1f2937" font-weight="600" letter-spacing="0">先输入完整诗句</text>
+<rect x="32" y="75" width="72" height="65" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="68.0" y="117.65" font-size="29" text-anchor="middle" fill="#1f2937" font-weight="500" letter-spacing="0">宣</text>
+<rect x="116" y="75" width="72" height="65" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="152.0" y="117.65" font-size="29" text-anchor="middle" fill="#1f2937" font-weight="500" letter-spacing="0">城</text>
+<rect x="200" y="75" width="72" height="65" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="236.0" y="117.65" font-size="29" text-anchor="middle" fill="#1f2937" font-weight="500" letter-spacing="0">还</text>
+<rect x="284" y="75" width="72" height="65" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="320.0" y="117.65" font-size="29" text-anchor="middle" fill="#1f2937" font-weight="500" letter-spacing="0">见</text>
+<rect x="368" y="75" width="72" height="65" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="404.0" y="117.65" font-size="29" text-anchor="middle" fill="#1d5494" font-weight="600" letter-spacing="0">杜</text>
+<rect x="452" y="75" width="72" height="65" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="488.0" y="117.65" font-size="29" text-anchor="middle" fill="#1d5494" font-weight="600" letter-spacing="0">鹃</text>
+<rect x="536" y="75" width="72" height="65" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="572.0" y="117.65" font-size="29" text-anchor="middle" fill="#1d5494" font-weight="600" letter-spacing="0">花</text>
+<path d="M572 144 V171 H370 V269" fill="none" stroke="#3b82d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#blueEnd)"/>
+<text x="32" y="181" font-size="22" text-anchor="start" fill="#1d5494" font-weight="500" letter-spacing="0">“花”也在译词之前</text>
+<text x="31" y="245" font-size="23" text-anchor="start" fill="#1f2937" font-weight="600" letter-spacing="0">再生成译文</text>
+<rect x="31" y="278" width="229" height="63" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="145.5" y="317.2" font-size="22" text-anchor="middle" fill="#1f2937" font-weight="500" letter-spacing="0">In Xuancheng I see</text>
+<rect x="292" y="278" width="154" height="63" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="369.0" y="318.25" font-size="25" text-anchor="middle" fill="#1d5494" font-weight="600" letter-spacing="0">azaleas</text>
+<rect x="479" y="278" width="130" height="63" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="544.0" y="317.2" font-size="22" text-anchor="middle" fill="#1f2937" font-weight="500" letter-spacing="0">again.</text>
+<text x="146" y="384" font-size="20" text-anchor="middle" fill="#64748b" font-weight="500" letter-spacing="0">已生成</text>
+<text x="369" y="384" font-size="20" text-anchor="middle" fill="#1d5494" font-weight="600" letter-spacing="0">当前译词</text>
+<text x="544" y="384" font-size="20" text-anchor="middle" fill="#64748b" font-weight="500" letter-spacing="0">后续片段</text>
+</svg>
