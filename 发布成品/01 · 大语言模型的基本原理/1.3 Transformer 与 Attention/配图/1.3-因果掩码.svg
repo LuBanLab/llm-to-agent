@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="484" viewBox="0 0 640 484" role="img" aria-labelledby="t d">
+<title id="t">因果掩码</title><desc id="d">每行是一个查询的位置，每列是一个键的位置。蓝点表示允许参与，留白处的权重为零。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="484" fill="white"/>
+<text x="369" y="46" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">键所在的位置</text>
+<text x="206" y="99" text-anchor="middle" font-size="24" font-weight="600" fill="#1f2937" letter-spacing="0">春风</text>
+<text x="98" y="161" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">春风</text>
+<rect x="167" y="125" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="206" cy="153" r="7" fill="#1d5494"/>
+<rect x="256" y="125" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="345" y="125" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="434" y="125" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="523" y="125" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="295" y="99" text-anchor="middle" font-size="24" font-weight="600" fill="#1f2937" letter-spacing="0">又</text>
+<text x="98" y="228" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">又</text>
+<rect x="167" y="192" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="206" cy="220" r="7" fill="#1d5494"/>
+<rect x="256" y="192" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="295" cy="220" r="7" fill="#1d5494"/>
+<rect x="345" y="192" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="434" y="192" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="523" y="192" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="384" y="99" text-anchor="middle" font-size="24" font-weight="600" fill="#1f2937" letter-spacing="0">绿</text>
+<text x="98" y="295" text-anchor="middle" font-size="25" font-weight="600" fill="#1d5494" letter-spacing="0">绿</text>
+<rect x="167" y="259" width="78" height="55" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<circle cx="206" cy="287" r="7" fill="#3b82d6"/>
+<rect x="256" y="259" width="78" height="55" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<circle cx="295" cy="287" r="7" fill="#3b82d6"/>
+<rect x="345" y="259" width="78" height="55" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<circle cx="384" cy="287" r="7" fill="#3b82d6"/>
+<rect x="434" y="259" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="523" y="259" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="473" y="99" text-anchor="middle" font-size="24" font-weight="600" fill="#1f2937" letter-spacing="0">江南</text>
+<text x="98" y="362" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">江南</text>
+<rect x="167" y="326" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="206" cy="354" r="7" fill="#1d5494"/>
+<rect x="256" y="326" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="295" cy="354" r="7" fill="#1d5494"/>
+<rect x="345" y="326" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="384" cy="354" r="7" fill="#1d5494"/>
+<rect x="434" y="326" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="473" cy="354" r="7" fill="#1d5494"/>
+<rect x="523" y="326" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="562" y="99" text-anchor="middle" font-size="24" font-weight="600" fill="#1f2937" letter-spacing="0">岸</text>
+<text x="98" y="429" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">岸</text>
+<rect x="167" y="393" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="206" cy="421" r="7" fill="#1d5494"/>
+<rect x="256" y="393" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="295" cy="421" r="7" fill="#1d5494"/>
+<rect x="345" y="393" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="384" cy="421" r="7" fill="#1d5494"/>
+<rect x="434" y="393" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="473" cy="421" r="7" fill="#1d5494"/>
+<rect x="523" y="393" width="78" height="55" rx="5" fill="white" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="562" cy="421" r="7" fill="#1d5494"/>
+<text x="96" y="99" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">查询</text>
+</svg>

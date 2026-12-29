@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="494" viewBox="0 0 640 494" role="img" aria-labelledby="t d">
+<title id="t">相邻的两个单位如何合并</title><desc id="d">四行古诗中，春风相邻三次，江南相邻两次。先合并春风，再合并江南。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="494" fill="white"/>
+<rect x="41" y="23" width="91" height="46" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<rect x="229" y="23" width="91" height="46" rx="5" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="63" y="56" text-anchor="middle" font-size="27" font-weight="500" fill="#1d5494" letter-spacing="0">春</text>
+<text x="110" y="56" text-anchor="middle" font-size="27" font-weight="500" fill="#1d5494" letter-spacing="0">风</text>
+<text x="157" y="56" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">又</text>
+<text x="204" y="56" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">绿</text>
+<text x="251" y="56" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">江</text>
+<text x="298" y="56" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">南</text>
+<text x="345" y="56" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">岸</text>
+<rect x="41" y="77" width="91" height="46" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="63" y="110" text-anchor="middle" font-size="27" font-weight="500" fill="#1d5494" letter-spacing="0">春</text>
+<text x="110" y="110" text-anchor="middle" font-size="27" font-weight="500" fill="#1d5494" letter-spacing="0">风</text>
+<text x="157" y="110" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">不</text>
+<text x="204" y="110" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">度</text>
+<text x="251" y="110" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">玉</text>
+<text x="298" y="110" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">门</text>
+<text x="345" y="110" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">关</text>
+<rect x="41" y="131" width="91" height="46" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="63" y="164" text-anchor="middle" font-size="27" font-weight="500" fill="#1d5494" letter-spacing="0">春</text>
+<text x="110" y="164" text-anchor="middle" font-size="27" font-weight="500" fill="#1d5494" letter-spacing="0">风</text>
+<text x="157" y="164" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">十</text>
+<text x="204" y="164" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">里</text>
+<text x="251" y="164" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">扬</text>
+<text x="298" y="164" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">州</text>
+<text x="345" y="164" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">路</text>
+<rect x="135" y="185" width="91" height="46" rx="5" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="63" y="218" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">正</text>
+<text x="110" y="218" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">是</text>
+<text x="157" y="218" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">江</text>
+<text x="204" y="218" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">南</text>
+<text x="251" y="218" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">好</text>
+<text x="298" y="218" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">风</text>
+<text x="345" y="218" text-anchor="middle" font-size="27" font-weight="500" fill="#1f2937" letter-spacing="0">景</text>
+<path d="M398 30L398 232" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="490" y="83" text-anchor="middle" font-size="26" font-weight="600" fill="#1d5494" letter-spacing="0">春风</text>
+<text x="561" y="83" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">3 次</text>
+<text x="490" y="174" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">江南</text>
+<text x="561" y="174" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">2 次</text>
+<path d="M32 261L608 261" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="36" y="309" text-anchor="start" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">逐字</text>
+<rect x="151" y="275" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="180.0" y="309" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">春</text>
+<rect x="216" y="275" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="245.0" y="309" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">风</text>
+<rect x="281" y="275" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="310.0" y="309" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">又</text>
+<rect x="346" y="275" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="375.0" y="309" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">绿</text>
+<rect x="411" y="275" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="440.0" y="309" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">江</text>
+<rect x="476" y="275" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="505.0" y="309" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">南</text>
+<rect x="541" y="275" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="570.0" y="309" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">岸</text>
+<text x="36" y="378" text-anchor="start" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">第一轮</text>
+<rect x="151" y="344" width="123" height="48" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="212.5" y="378" text-anchor="middle" font-size="25" font-weight="600" fill="#1d5494" letter-spacing="0">春风</text>
+<rect x="281" y="344" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="310.0" y="378" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">又</text>
+<rect x="346" y="344" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="375.0" y="378" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">绿</text>
+<rect x="411" y="344" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="440.0" y="378" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">江</text>
+<rect x="476" y="344" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="505.0" y="378" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">南</text>
+<rect x="541" y="344" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="570.0" y="378" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">岸</text>
+<text x="36" y="447" text-anchor="start" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">第二轮</text>
+<rect x="151" y="413" width="123" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="212.5" y="447" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">春风</text>
+<rect x="281" y="413" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="310.0" y="447" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">又</text>
+<rect x="346" y="413" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="375.0" y="447" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">绿</text>
+<rect x="411" y="413" width="123" height="48" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="472.5" y="447" text-anchor="middle" font-size="25" font-weight="600" fill="#1d5494" letter-spacing="0">江南</text>
+<rect x="541" y="413" width="58" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="570.0" y="447" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">岸</text>
+</svg>

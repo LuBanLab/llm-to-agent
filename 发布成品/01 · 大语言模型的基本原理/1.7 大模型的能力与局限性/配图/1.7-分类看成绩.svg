@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="437" viewBox="0 0 640 437" role="img" aria-labelledby="t d">
+<title id="t">分类看成绩</title><desc id="d">两种设置各答对 87 题。按题型比较，乙在前两类合计多对 5 题，在最后一类少对 5 题。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="437" fill="white"/>
+<text x="99" y="85" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">作者与篇名</text>
+<text x="198" y="63" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">甲</text>
+<rect x="226" y="46" width="265" height="20" rx="1" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="226" y="46" width="229.66666666666666" height="20" rx="1" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="552" y="64" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">52 / 60</text>
+<text x="198" y="105" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">乙</text>
+<rect x="226" y="88" width="265" height="20" rx="1" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="226" y="88" width="242.91666666666666" height="20" rx="1" fill="#3b82d6" stroke="none" stroke-width="1.5"/>
+<text x="552" y="106" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">55 / 60</text>
+<text x="99" y="204" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">逐字核对</text>
+<text x="198" y="182" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">甲</text>
+<rect x="226" y="165" width="265" height="20" rx="1" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="226" y="165" width="225.25" height="20" rx="1" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="552" y="183" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">17 / 20</text>
+<text x="198" y="224" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">乙</text>
+<rect x="226" y="207" width="265" height="20" rx="1" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="226" y="207" width="251.75" height="20" rx="1" fill="#3b82d6" stroke="none" stroke-width="1.5"/>
+<text x="552" y="225" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">19 / 20</text>
+<text x="99" y="323" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">线索不足</text>
+<text x="198" y="301" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">甲</text>
+<rect x="226" y="284" width="265" height="20" rx="1" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="226" y="284" width="238.5" height="20" rx="1" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="552" y="302" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">18 / 20</text>
+<text x="198" y="343" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">乙</text>
+<rect x="226" y="326" width="265" height="20" rx="1" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="226" y="326" width="172.25" height="20" rx="1" fill="#3b82d6" stroke="none" stroke-width="1.5"/>
+<text x="552" y="344" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">13 / 20</text>
+<text x="320" y="402" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">条形长度表示各题型的正确率</text>
+</svg>

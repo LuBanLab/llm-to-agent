@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="394" viewBox="0 0 640 394" role="img" aria-labelledby="t d">
+<title id="t">低秩适配</title><desc id="d">乘积和原矩阵一样大。训练时更新的是两个窄矩阵，图中只比较这一个位置的可训练参数。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="394" fill="white"/>
+<text x="111" y="59" text-anchor="middle" font-size="24" font-weight="600" fill="#1f2937" letter-spacing="0">原权重</text>
+<text x="409" y="59" text-anchor="middle" font-size="24" font-weight="600" fill="#1d5494" letter-spacing="0">可训练的改动</text>
+<rect x="32" y="100" width="160" height="160" rx="5" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="112" y="185" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">保持冻结</text>
+<text x="225" y="188" text-anchor="middle" font-size="32" font-weight="500" fill="#64748b" letter-spacing="0">+</text>
+<rect x="269" y="100" width="24" height="160" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="336" y="188" text-anchor="middle" font-size="31" font-weight="500" fill="#64748b" letter-spacing="0">×</text>
+<rect x="377" y="168" width="160" height="24" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="113" y="303" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">1,024 × 1,024</text>
+<text x="285" y="303" text-anchor="middle" font-size="22" font-weight="500" fill="#1d5494" letter-spacing="0">1,024 × 8</text>
+<text x="461" y="303" text-anchor="middle" font-size="22" font-weight="500" fill="#1d5494" letter-spacing="0">8 × 1,024</text>
+<text x="320" y="362" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">中间维度取 8，图形未按比例绘制</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="736" viewBox="0 0 640 736" role="img" aria-labelledby="t d">
+<title id="t">两句七言诗怎样变成两组向量</title><desc id="d">两句原文经过分词、编号与嵌入查表。春风都是 17 号，取出相同的首行向量。其余各行分别对应本句词元。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="736" fill="white"/>
+<text x="168" y="43" text-anchor="middle" font-size="28" font-weight="600" fill="#1f2937" letter-spacing="0">春风又绿江南岸</text>
+<path d="M168 58L168 112" fill="none" stroke="#3b82d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M163.91987483645718 101.78468900865839L168 112L172.08012516354282 101.78468900865839Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M168 188L168 240" fill="none" stroke="#3b82d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M163.91987483645718 229.78468900865838L168 240L172.08012516354282 229.78468900865838Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M168 308L168 372" fill="none" stroke="#3b82d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M163.91987483645718 361.7846890086584L168 372L172.08012516354282 361.7846890086584Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="24" y="122" width="288" height="56" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="24" y="248" width="288" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="36.0" y="129" width="48" height="42" rx="5" fill="#eaf3fc" stroke="#eaf3fc" stroke-width="1.5"/>
+<rect x="37.0" y="254" width="46" height="38" rx="5" fill="#eaf3fc" stroke="#eaf3fc" stroke-width="1.5"/>
+<text x="60.0" y="158" text-anchor="middle" font-size="22" font-weight="600" fill="#1d5494" letter-spacing="0">春风</text>
+<text x="60.0" y="282" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">17</text>
+<rect x="45" y="387" width="246" height="43" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="102" y="417" text-anchor="middle" font-size="22" font-weight="500" fill="#1d5494" letter-spacing="0">春风</text>
+<text x="207" y="417" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">[ 3, 4 ]</text>
+<text x="114.0" y="158" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">又</text>
+<text x="114.0" y="282" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">6</text>
+<rect x="45" y="434" width="246" height="43" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="102" y="464" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">又</text>
+<text x="207" y="464" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">[ 0, 1 ]</text>
+<text x="168.0" y="158" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">绿</text>
+<text x="168.0" y="282" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">31</text>
+<rect x="45" y="481" width="246" height="43" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="102" y="511" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">绿</text>
+<text x="207" y="511" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">[ −1, 2 ]</text>
+<text x="222.0" y="158" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">江南</text>
+<text x="222.0" y="282" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">18</text>
+<rect x="45" y="528" width="246" height="43" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="102" y="558" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">江南</text>
+<text x="207" y="558" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">[ 4, 3 ]</text>
+<text x="276.0" y="158" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">岸</text>
+<text x="276.0" y="282" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">52</text>
+<rect x="45" y="575" width="246" height="43" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="102" y="605" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">岸</text>
+<text x="207" y="605" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">[ 2, 0 ]</text>
+<text x="168" y="711" text-anchor="middle" font-size="25" font-weight="600" fill="#1d5494" letter-spacing="0">5 行 × 2 列</text>
+<text x="472" y="43" text-anchor="middle" font-size="28" font-weight="600" fill="#1f2937" letter-spacing="0">春风不度玉门关</text>
+<path d="M472 58L472 112" fill="none" stroke="#3b82d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M467.9198748364572 101.78468900865839L472 112L476.0801251635428 101.78468900865839Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M472 188L472 240" fill="none" stroke="#3b82d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M467.9198748364572 229.78468900865838L472 240L476.0801251635428 229.78468900865838Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M472 308L472 372" fill="none" stroke="#3b82d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M467.9198748364572 361.7846890086584L472 372L476.0801251635428 361.7846890086584Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="328" y="122" width="288" height="56" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="328" y="248" width="288" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="335.5" y="129" width="48" height="42" rx="5" fill="#eaf3fc" stroke="#eaf3fc" stroke-width="1.5"/>
+<rect x="336.5" y="254" width="46" height="38" rx="5" fill="#eaf3fc" stroke="#eaf3fc" stroke-width="1.5"/>
+<text x="359.5" y="158" text-anchor="middle" font-size="22" font-weight="600" fill="#1d5494" letter-spacing="0">春风</text>
+<text x="359.5" y="282" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">17</text>
+<rect x="349" y="387" width="246" height="43" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="406" y="417" text-anchor="middle" font-size="22" font-weight="500" fill="#1d5494" letter-spacing="0">春风</text>
+<text x="511" y="417" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">[ 3, 4 ]</text>
+<text x="404.5" y="158" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">不</text>
+<text x="404.5" y="282" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">27</text>
+<rect x="349" y="434" width="246" height="43" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="406" y="464" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">不</text>
+<text x="511" y="464" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">[ 1, 0 ]</text>
+<text x="449.5" y="158" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">度</text>
+<text x="449.5" y="282" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">35</text>
+<rect x="349" y="481" width="246" height="43" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="406" y="511" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">度</text>
+<text x="511" y="511" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">[ 2, 3 ]</text>
+<text x="494.5" y="158" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">玉</text>
+<text x="494.5" y="282" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">9</text>
+<rect x="349" y="528" width="246" height="43" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="406" y="558" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">玉</text>
+<text x="511" y="558" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">[ 0, 3 ]</text>
+<text x="539.5" y="158" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">门</text>
+<text x="539.5" y="282" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">44</text>
+<rect x="349" y="575" width="246" height="43" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="406" y="605" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">门</text>
+<text x="511" y="605" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">[ 2, 1 ]</text>
+<text x="584.5" y="158" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">关</text>
+<text x="584.5" y="282" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">20</text>
+<rect x="349" y="622" width="246" height="43" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="406" y="652" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">关</text>
+<text x="511" y="652" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">[ 1, 4 ]</text>
+<text x="472" y="711" text-anchor="middle" font-size="25" font-weight="600" fill="#1d5494" letter-spacing="0">6 行 × 2 列</text>
+<text x="320" y="94" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">切成词元</text>
+<text x="320" y="222" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">编号（ID）</text>
+<text x="320" y="347" text-anchor="middle" font-size="22" font-weight="500" fill="#64748b" letter-spacing="0">查嵌入表</text>
+</svg>

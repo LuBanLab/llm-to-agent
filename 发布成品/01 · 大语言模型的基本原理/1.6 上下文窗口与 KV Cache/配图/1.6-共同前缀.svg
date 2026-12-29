@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="322" viewBox="0 0 640 322" role="img" aria-labelledby="t d">
+<title id="t">共同前缀</title><desc id="d">两个问题共用开头的阅读要求与诗文。到提问处分开，两条请求分别继续计算。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="322" fill="white"/>
+<rect x="37.0" y="121.0" width="260" height="80" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="167" y="169.75" text-anchor="middle" font-size="25" font-weight="600" fill="#1d5494" letter-spacing="0">阅读要求与诗文</text>
+<path d="M297 161L330 161" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M330 83L330 239" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M330 83L366 83" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M355.7846890086584 87.0801251635428L366 83L355.7846890086584 78.9198748364572Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="371.0" y="48.0" width="236" height="70" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="489" y="90.7" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">瓜洲在哪里？</text>
+<path d="M330 239L366 239" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M355.7846890086584 243.08012516354282L366 239L355.7846890086584 234.91987483645718Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="371.0" y="204.0" width="236" height="70" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="489" y="246.7" text-anchor="middle" font-size="22" font-weight="500" fill="#1f2937" letter-spacing="0">“绿”是什么意思？</text>
+<text x="166" y="246" text-anchor="middle" font-size="21" font-weight="500" fill="#1d5494" letter-spacing="0">共同的前 3,000 个词元</text>
+</svg>

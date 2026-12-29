@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="344" viewBox="0 0 640 344" role="img" aria-labelledby="t d">
+<title id="t">请求时间线</title><desc id="d">从请求发出到首个词元是 0.70 秒。此后还有 100 个间隔，合计 4 秒。图中首段放大显示。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="344" fill="white"/>
+<text x="38" y="55" text-anchor="start" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">发送请求</text>
+<text x="277" y="55" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">首个词元</text>
+<text x="602" y="55" text-anchor="end" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">第 101 个</text>
+<path d="M40 83L40 151" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M277 83L277 151" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M598 83L598 151" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M40 116L277 116" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M277 116L598 116" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="40" cy="116" r="6" fill="#64748b"/>
+<circle cx="277" cy="116" r="6" fill="#3b82d6"/>
+<circle cx="598" cy="116" r="6" fill="#64748b"/>
+<circle cx="298.4" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="319.8" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="341.2" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="362.6" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="384.0" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="405.4" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="426.8" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="448.2" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="469.6" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="491.0" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="512.4" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="533.8" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="555.2" cy="116" r="2.5" fill="#94a3b8"/>
+<circle cx="576.6" cy="116" r="2.5" fill="#94a3b8"/>
+<text x="153" y="191" text-anchor="middle" font-size="25" font-weight="600" fill="#1d5494" letter-spacing="0">0.70 秒</text>
+<text x="443" y="191" text-anchor="middle" font-size="24" font-weight="600" fill="#1f2937" letter-spacing="0">100 × 40 毫秒</text>
+<path d="M32 230L608 230" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="320" y="289" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">合计  0.70 + 4.00 = 4.70 秒</text>
+</svg>

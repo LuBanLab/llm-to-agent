@@ -1,124 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="ctitle cdesc">
-  <title id="ctitle">01.5 大模型推理引擎揭秘：从采样调度到 PD 分离（1:1 转发图）</title>
-  <desc id="cdesc">极简平面编辑风 1:1 公众号转发首图，上方为期号、两行大标题与副标题，下方为 Prefill 到 TTFT 再到 Decode 逐 Token 带宽受限时间轴几何示意。</desc>
-  <defs>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
-    </pattern>
-    <marker id="arrow-light" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7cb3f0"/>
-    </marker>
-    <style>
-      .font-main { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
-      .font-mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
-    </style>
-  </defs>
-
-  <!-- Flat calm deep slate background -->
-  <rect width="1000" height="1000" fill="#16202e"/>
-  <rect width="1000" height="1000" fill="url(#grid)"/>
-
-  <!-- Top subtle accent line -->
-  <rect x="0" y="0" width="1000" height="5" fill="#3b82d6"/>
-
-  <!-- Top editorial typography block -->
-  <rect x="76" y="94" width="34" height="4" rx="2" fill="#3b82d6"/>
-  <text x="124" y="104" class="font-mono" font-size="22" font-weight="500" fill="#94a3b8" letter-spacing="1">01.5 · 从 LLM 到 Agent</text>
-
-  <text x="76" y="196" class="font-main" font-size="62" font-weight="600" fill="#f8fafc" letter-spacing="1">大模型推理引擎揭秘</text>
-  <text x="76" y="278" class="font-main" font-size="62" font-weight="600" fill="#f8fafc" letter-spacing="1">从采样调度到 PD 分离</text>
-
-  <text x="76" y="344" class="font-main" font-size="26" fill="#94a3b8">物理瓶颈 · 连续批处理 · 投机解码与量化</text>
-
-  <!-- Bottom geometric engineering diagram card (x=76..924, y=408..924) -->
-  <rect x="76" y="408" width="848" height="516" rx="10" fill="#1c293a" stroke="#2c3e55" stroke-width="1.5"/>
-
-  <!-- Axes -->
-  <line x1="138" y1="474" x2="138" y2="794" stroke="#64748b" stroke-width="1.8"/>
-  <line x1="138" y1="794" x2="862" y2="794" stroke="#64748b" stroke-width="1.8"/>
-  <text x="138" y="456" class="font-mono" font-size="16" fill="#94a3b8">GPU Compute / HBM</text>
-  <text x="862" y="826" text-anchor="end" class="font-mono" font-size="16" fill="#94a3b8">Time →</text>
-
-  <!-- Prefill phase: dense parallel compute matrix block (x=162..362, y=520..780) -->
-  <text x="262" y="502" text-anchor="middle" class="font-mono" font-size="17" font-weight="600" fill="#7cb3f0">Prefill · GEMM</text>
-  <rect x="162" y="520" width="200" height="260" rx="6" fill="#3b82d6" fill-opacity="0.16" stroke="#3b82d6" stroke-width="2.2"/>
-  <!-- Internal matrix grid lines (4 cols x 5 rows) -->
-  <line x1="212" y1="520" x2="212" y2="780" stroke="#3b82d6" stroke-opacity="0.4" stroke-width="1"/>
-  <line x1="262" y1="520" x2="262" y2="780" stroke="#3b82d6" stroke-opacity="0.4" stroke-width="1"/>
-  <line x1="312" y1="520" x2="312" y2="780" stroke="#3b82d6" stroke-opacity="0.4" stroke-width="1"/>
-  <line x1="162" y1="572" x2="362" y2="572" stroke="#3b82d6" stroke-opacity="0.4" stroke-width="1"/>
-  <line x1="162" y1="624" x2="362" y2="624" stroke="#3b82d6" stroke-opacity="0.4" stroke-width="1"/>
-  <line x1="162" y1="676" x2="362" y2="676" stroke="#3b82d6" stroke-opacity="0.4" stroke-width="1"/>
-  <line x1="162" y1="728" x2="362" y2="728" stroke="#3b82d6" stroke-opacity="0.4" stroke-width="1"/>
-  <text x="262" y="826" text-anchor="middle" class="font-mono" font-size="15" fill="#94a3b8">Compute-bound</text>
-
-  <!-- TTFT milestone vertical line -->
-  <line x1="394" y1="490" x2="394" y2="806" stroke="#7cb3f0" stroke-width="1.8" stroke-dasharray="6 6"/>
-  <circle cx="394" cy="794" r="6" fill="#3b82d6"/>
-  <rect x="360" y="456" width="68" height="28" rx="4" fill="#25364a" stroke="#3b82d6" stroke-width="1.2"/>
-  <text x="394" y="475" text-anchor="middle" class="font-mono" font-size="14.5" font-weight="600" fill="#f8fafc">TTFT</text>
-
-  <!-- Decode phase -->
-  <text x="640" y="502" text-anchor="middle" class="font-mono" font-size="17" font-weight="500" fill="#94a3b8">Decode · Token-by-Token</text>
-
-  <!-- HBM Bandwidth fetch ceiling -->
-  <line x1="426" y1="626" x2="854" y2="626" stroke="#64748b" stroke-width="1.6" stroke-dasharray="7 6"/>
-  <text x="854" y="608" text-anchor="end" class="font-mono" font-size="14.5" fill="#94a3b8">HBM Fetch · Memory-bound</text>
-
-  <!-- 6 serial token bars -->
-  <!-- Bar 1 (x=428..474) -->
-  <line x1="451" y1="630" x2="451" y2="704" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <rect x="428" y="710" width="46" height="70" rx="4" fill="#25364a" stroke="#3b82d6" stroke-width="1.8"/>
-  <text x="451" y="751" text-anchor="middle" class="font-mono" font-size="14" fill="#7cb3f0">t1</text>
-
-  <line x1="478" y1="745" x2="494" y2="745" stroke="#7cb3f0" stroke-width="1.4" marker-end="url(#arrow-light)"/>
-
-  <!-- Bar 2 (x=502..548) -->
-  <line x1="525" y1="630" x2="525" y2="704" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <rect x="502" y="710" width="46" height="70" rx="4" fill="#25364a" stroke="#3b82d6" stroke-width="1.8"/>
-  <text x="525" y="751" text-anchor="middle" class="font-mono" font-size="14" fill="#7cb3f0">t2</text>
-
-  <line x1="552" y1="745" x2="568" y2="745" stroke="#7cb3f0" stroke-width="1.4" marker-end="url(#arrow-light)"/>
-
-  <!-- Bar 3 (x=576..622) -->
-  <line x1="599" y1="630" x2="599" y2="704" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <rect x="576" y="710" width="46" height="70" rx="4" fill="#25364a" stroke="#3b82d6" stroke-width="1.8"/>
-  <text x="599" y="751" text-anchor="middle" class="font-mono" font-size="14" fill="#7cb3f0">t3</text>
-
-  <line x1="626" y1="745" x2="642" y2="745" stroke="#7cb3f0" stroke-width="1.4" marker-end="url(#arrow-light)"/>
-
-  <!-- Bar 4 (x=650..696) -->
-  <line x1="673" y1="630" x2="673" y2="704" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <rect x="650" y="710" width="46" height="70" rx="4" fill="#25364a" stroke="#3b82d6" stroke-width="1.8"/>
-  <text x="673" y="751" text-anchor="middle" class="font-mono" font-size="14" fill="#7cb3f0">t4</text>
-
-  <line x1="700" y1="745" x2="716" y2="745" stroke="#7cb3f0" stroke-width="1.4" marker-end="url(#arrow-light)"/>
-
-  <!-- Bar 5 (x=724..770) -->
-  <line x1="747" y1="630" x2="747" y2="704" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <rect x="724" y="710" width="46" height="70" rx="4" fill="#25364a" stroke="#3b82d6" stroke-width="1.8"/>
-  <text x="747" y="751" text-anchor="middle" class="font-mono" font-size="14" fill="#7cb3f0">t5</text>
-
-  <line x1="774" y1="745" x2="790" y2="745" stroke="#7cb3f0" stroke-width="1.4" marker-end="url(#arrow-light)"/>
-
-  <!-- Bar 6 (x=798..844) -->
-  <line x1="821" y1="630" x2="821" y2="704" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <rect x="798" y="710" width="46" height="70" rx="4" fill="#3b82d6" stroke="#7cb3f0" stroke-width="1.8"/>
-  <text x="821" y="751" text-anchor="middle" class="font-mono" font-size="14" font-weight="600" fill="#ffffff">t6</text>
-
-  <!-- TPOT interval marker -->
-  <line x1="451" y1="808" x2="525" y2="808" stroke="#7cb3f0" stroke-width="1.4"/>
-  <line x1="451" y1="803" x2="451" y2="813" stroke="#7cb3f0" stroke-width="1.4"/>
-  <line x1="525" y1="803" x2="525" y2="813" stroke="#7cb3f0" stroke-width="1.4"/>
-  <text x="488" y="832" text-anchor="middle" class="font-mono" font-size="14" fill="#7cb3f0">TPOT</text>
-
-  <!-- Minimal bottom transition nodes inside chart card -->
-  <line x1="138" y1="862" x2="862" y2="862" stroke="#2c3e55" stroke-width="1"/>
-  <text x="138" y="896" class="font-mono" font-size="18" fill="#94a3b8">Prefill</text>
-  <text x="236" y="896" class="font-mono" font-size="18" fill="#475569">→</text>
-  <text x="278" y="896" class="font-mono" font-size="18" fill="#94a3b8">KV Cache</text>
-  <text x="394" y="896" class="font-mono" font-size="18" fill="#475569">→</text>
-  <text x="436" y="896" class="font-mono" font-size="18" fill="#94a3b8">Decode</text>
-  <text x="530" y="896" class="font-mono" font-size="18" fill="#475569">→</text>
-  <text x="572" y="896" class="font-mono" font-size="18" font-weight="600" fill="#7cb3f0">Goodput</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
+<title id="t">大模型如何一步步生成回答？</title><desc id="d">从预测概率到采样解码</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="600" height="600" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="556" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">1.5</text>
+<path d="M44 83L556 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="300" y="158" text-anchor="middle" font-size="51" font-weight="600" fill="#1f2937" letter-spacing="0">大模型如何</text>
+<text x="300" y="246" text-anchor="middle" font-size="60" font-weight="700" fill="#1f2937" letter-spacing="0">一步步生成回答？</text>
+<text x="300" y="311" text-anchor="middle" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="0">从预测概率到采样解码</text>
+<g transform="translate(124,365) scale(.92)">
+<rect x="4.0" y="61.0" width="126" height="76" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="67" y="110.2" text-anchor="middle" font-size="32" font-weight="500" fill="#1f2937" letter-spacing="0">明月</text>
+<path d="M130 99L177 99" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M177 30L177 168" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M177 30L217 30" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M206.78468900865838 34.08012516354281L217 30L206.78468900865838 25.91987483645719Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="224.0" y="3.0" width="70" height="54" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="259" y="39.8" text-anchor="middle" font-size="28" font-weight="500" fill="#1f2937" letter-spacing="0">照</text>
+<text x="347" y="39" text-anchor="middle" font-size="24" font-weight="500" fill="#64748b" letter-spacing="0">50%</text>
+<path d="M177 99L217 99" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M206.78468900865838 103.0801251635428L217 99L206.78468900865838 94.9198748364572Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="224.0" y="72.0" width="70" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="259" y="108.8" text-anchor="middle" font-size="28" font-weight="600" fill="#1d5494" letter-spacing="0">松</text>
+<text x="347" y="108" text-anchor="middle" font-size="24" font-weight="500" fill="#1d5494" letter-spacing="0">30%</text>
+<path d="M177 168L217 168" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M206.78468900865838 172.08012516354282L217 168L206.78468900865838 163.91987483645718Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="224.0" y="141.0" width="70" height="54" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="259" y="177.8" text-anchor="middle" font-size="28" font-weight="500" fill="#1f2937" letter-spacing="0">几</text>
+<text x="347" y="177" text-anchor="middle" font-size="24" font-weight="500" fill="#64748b" letter-spacing="0">10%</text>
+</g>
 </svg>

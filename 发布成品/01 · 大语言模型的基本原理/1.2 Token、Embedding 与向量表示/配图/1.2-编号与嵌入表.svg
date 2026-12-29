@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="476" viewBox="0 0 640 476" role="img" aria-labelledby="t d">
+<title id="t">凭编号查嵌入表</title><desc id="d">依次读取春风、又、绿、江南、岸的编号，按输入顺序各取一个二维向量。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="476" fill="white"/>
+<text x="64" y="55" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">位置</text>
+<text x="182" y="55" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">词元</text>
+<text x="335" y="55" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">编号</text>
+<text x="514" y="55" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">取出的向量</text>
+<path d="M32 80L608 80" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="64" y="132" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">0</text>
+<text x="182" y="131" text-anchor="middle" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="0">春风</text>
+<rect x="289" y="95" width="92" height="51" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="335" y="131" text-anchor="middle" font-size="26" font-weight="600" fill="#1d5494" letter-spacing="0">17</text>
+<path d="M400 121L443 121" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M432.7846890086584 125.0801251635428L443 121L432.7846890086584 116.9198748364572Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="521" y="131" text-anchor="middle" font-size="26" font-weight="600" fill="#1d5494" letter-spacing="0">[ 3, 4 ]</text>
+<path d="M32 156L608 156" fill="none" stroke="#e6edf5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="64" y="203" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">1</text>
+<text x="182" y="202" text-anchor="middle" font-size="27" font-weight="600" fill="#1f2937" letter-spacing="0">又</text>
+<rect x="289" y="166" width="92" height="51" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="335" y="202" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">6</text>
+<path d="M400 192L443 192" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M432.7846890086584 196.08012516354282L443 192L432.7846890086584 187.91987483645718Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="521" y="202" text-anchor="middle" font-size="26" font-weight="500" fill="#1f2937" letter-spacing="0">[ 0, 1 ]</text>
+<path d="M32 227L608 227" fill="none" stroke="#e6edf5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="64" y="274" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">2</text>
+<text x="182" y="273" text-anchor="middle" font-size="27" font-weight="600" fill="#1f2937" letter-spacing="0">绿</text>
+<rect x="289" y="237" width="92" height="51" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="335" y="273" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">31</text>
+<path d="M400 263L443 263" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M432.7846890086584 267.0801251635428L443 263L432.7846890086584 258.9198748364572Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="521" y="273" text-anchor="middle" font-size="26" font-weight="500" fill="#1f2937" letter-spacing="0">[ −1, 2 ]</text>
+<path d="M32 298L608 298" fill="none" stroke="#e6edf5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="64" y="345" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">3</text>
+<text x="182" y="344" text-anchor="middle" font-size="27" font-weight="600" fill="#1f2937" letter-spacing="0">江南</text>
+<rect x="289" y="308" width="92" height="51" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="335" y="344" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">18</text>
+<path d="M400 334L443 334" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M432.7846890086584 338.0801251635428L443 334L432.7846890086584 329.9198748364572Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="521" y="344" text-anchor="middle" font-size="26" font-weight="500" fill="#1f2937" letter-spacing="0">[ 4, 3 ]</text>
+<path d="M32 369L608 369" fill="none" stroke="#e6edf5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="64" y="416" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">4</text>
+<text x="182" y="415" text-anchor="middle" font-size="27" font-weight="600" fill="#1f2937" letter-spacing="0">岸</text>
+<rect x="289" y="379" width="92" height="51" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="335" y="415" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">52</text>
+<path d="M400 405L443 405" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M432.7846890086584 409.0801251635428L443 405L432.7846890086584 400.9198748364572Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="521" y="415" text-anchor="middle" font-size="26" font-weight="500" fill="#1f2937" letter-spacing="0">[ 2, 0 ]</text>
+</svg>

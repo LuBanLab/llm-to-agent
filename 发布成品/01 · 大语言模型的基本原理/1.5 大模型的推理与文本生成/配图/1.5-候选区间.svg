@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="336" viewBox="0 0 640 336" role="img" aria-labelledby="t d">
+<title id="t">候选区间</title><desc id="d">把长度为 1 的区间按概率分给五个候选。抽到的数落在哪一段，就选中哪一个词元。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="336" fill="white"/>
+<rect x="36" y="122" width="282.0" height="61" rx="0" fill="#eaf3fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="154" y="84" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">照</text>
+<path d="M154 97L177.0 117" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="318.0" y="122" width="169.2" height="61" rx="0" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="401" y="84" text-anchor="middle" font-size="26" font-weight="600" fill="#1d5494" letter-spacing="0">松</text>
+<path d="M401 97L402.6 117" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="487.2" y="122" width="56.400000000000006" height="61" rx="0" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="511" y="84" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">几</text>
+<path d="M511 97L515.4 117" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="543.6" y="122" width="33.839999999999996" height="61" rx="0" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="557" y="84" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">出</text>
+<path d="M557 97L560.52 117" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="577.44" y="122" width="22.56" height="61" rx="0" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="604" y="84" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">何</text>
+<path d="M604 97L588.72 117" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="36" y="218" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">0</text>
+<text x="318.0" y="218" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">0.5</text>
+<text x="487.20000000000005" y="218" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">0.8</text>
+<text x="600" y="218" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">1</text>
+<path d="M137.51999999999998 260L137.51999999999998 187" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M141.6001251635428 197.21531099134162L137.51999999999998 187L133.43987483645716 197.21531099134162Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="137.51999999999998" y="294" text-anchor="middle" font-size="22" font-weight="600" fill="#1d5494" letter-spacing="0">0.18 → 照</text>
+<path d="M436.44 260L436.44 187" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M440.5201251635428 197.21531099134162L436.44 187L432.3598748364572 197.21531099134162Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="436.44" y="294" text-anchor="middle" font-size="22" font-weight="600" fill="#1d5494" letter-spacing="0">0.71 → 松</text>
+<path d="M560.52 260L560.52 187" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M564.6001251635428 197.21531099134162L560.52 187L556.4398748364572 197.21531099134162Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="560.52" y="294" text-anchor="middle" font-size="22" font-weight="600" fill="#1d5494" letter-spacing="0">0.93 → 出</text>
+</svg>

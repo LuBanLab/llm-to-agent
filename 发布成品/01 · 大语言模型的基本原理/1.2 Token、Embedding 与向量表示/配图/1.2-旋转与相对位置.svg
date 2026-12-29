@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="407" viewBox="0 0 640 407" role="img" aria-labelledby="t d">
+<title id="t">同时平移，转角差不变</title><desc id="d">只看一组二维分量，初始方向相同。两个位置分别由零和二移到三和五，转角差仍是三十度。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="407" fill="white"/>
+<path d="M320 36L320 376" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="162" y="54" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">位置 0 和 2</text>
+<path d="M60 266L144.0 266.0A84 84 0 0 0 132.75 224.0Z" fill="#eaf3fc" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M144.0 266.0A84 84 0 0 0 132.75 224.0" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M60 266L236.0 266.0" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M225.78468900865838 270.0801251635428L236.0 266.0L225.78468900865838 261.9198748364572Z" fill="#64748b" stroke="#64748b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M60 266L212.42 178.0" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M205.61335531981035 186.64115664697997L212.42 178.0L201.53322069881645 179.57417802275393Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="60" cy="266" r="4" fill="#1f2937"/>
+<text x="175.91" y="241.94" text-anchor="middle" font-size="22" font-weight="600" fill="#1d5494" letter-spacing="0">30°</text>
+<text x="162" y="330" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">键转 0°</text>
+<text x="162" y="372" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">查询转 30°</text>
+<text x="477" y="54" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">位置 3 和 5</text>
+<path d="M369 266L573 266" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M369 266L428.4 206.6A84 84 0 0 0 390.74 184.86Z" fill="#eaf3fc" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M428.4 206.6A84 84 0 0 0 390.74 184.86" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M369 266L493.45 141.55" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M489.11176849732385 151.65839984513812L493.45 141.55L483.34160015486185 145.88823150267615Z" fill="#64748b" stroke="#64748b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M369 266L414.55 96.0" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M415.8472629287674 106.92323710690405L414.55 96.0L407.9650505931963 104.81126786052016Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="369" cy="266" r="4" fill="#1f2937"/>
+<text x="429.0" y="169.08" text-anchor="middle" font-size="22" font-weight="600" fill="#1d5494" letter-spacing="0">30°</text>
+<text x="477" y="330" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">键转 45°</text>
+<text x="477" y="372" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">查询转 75°</text>
+</svg>

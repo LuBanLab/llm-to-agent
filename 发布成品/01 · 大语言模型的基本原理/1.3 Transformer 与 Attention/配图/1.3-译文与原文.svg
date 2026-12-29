@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="338" viewBox="0 0 640 338" role="img" aria-labelledby="t d">
+<title id="t">译文与原文</title><desc id="d">翻译地名和花名时，原文五个位置的权重不同。两行各自加起来都是 1。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="338" fill="white"/>
+<text x="184" y="55" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">宣城</text>
+<text x="280" y="55" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">还</text>
+<text x="376" y="55" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">见</text>
+<text x="472" y="55" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">杜鹃</text>
+<text x="568" y="55" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2937" letter-spacing="0">花</text>
+<path d="M32 79L608 79" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="75" y="138" text-anchor="middle" font-size="24" font-weight="500" fill="#64748b" letter-spacing="0">译地名</text>
+<text x="184" y="137" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">0.70</text>
+<rect x="146" y="156" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="146" y="156" width="53.199999999999996" height="11" rx="2" fill="#3b82d6" stroke="none" stroke-width="1.5"/>
+<text x="280" y="137" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">0.05</text>
+<rect x="242" y="156" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="242" y="156" width="3.8000000000000003" height="11" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="376" y="137" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">0.10</text>
+<rect x="338" y="156" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="338" y="156" width="7.6000000000000005" height="11" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="472" y="137" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">0.10</text>
+<rect x="434" y="156" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="434" y="156" width="7.6000000000000005" height="11" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="568" y="137" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">0.05</text>
+<rect x="530" y="156" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="530" y="156" width="3.8000000000000003" height="11" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="75" y="255" text-anchor="middle" font-size="24" font-weight="500" fill="#64748b" letter-spacing="0">译花名</text>
+<text x="184" y="254" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">0.05</text>
+<rect x="146" y="273" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="146" y="273" width="3.8000000000000003" height="11" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="280" y="254" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">0.05</text>
+<rect x="242" y="273" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="242" y="273" width="3.8000000000000003" height="11" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="376" y="254" text-anchor="middle" font-size="23" font-weight="600" fill="#1f2937" letter-spacing="0">0.05</text>
+<rect x="338" y="273" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="338" y="273" width="3.8000000000000003" height="11" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="472" y="254" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">0.45</text>
+<rect x="434" y="273" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="434" y="273" width="34.2" height="11" rx="2" fill="#3b82d6" stroke="none" stroke-width="1.5"/>
+<text x="568" y="254" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">0.40</text>
+<rect x="530" y="273" width="76" height="11" rx="2" fill="#f7f9fc" stroke="none" stroke-width="1.5"/>
+<rect x="530" y="273" width="30.400000000000002" height="11" rx="2" fill="#3b82d6" stroke="none" stroke-width="1.5"/>
+</svg>

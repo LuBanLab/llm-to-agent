@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="414" viewBox="0 0 640 414" role="img" aria-labelledby="t d">
+<title id="t">出处核验</title><desc id="d">在资料、检索、模型输入和最终回答中分别核对篇名。示意里只有最后一处把“洲”写成了“州”。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="414" fill="white"/>
+<text x="107" y="65" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">诗集目录</text>
+<rect x="184.0" y="29.5" width="416" height="57" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="392" y="66.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">王安石《泊船瓜洲》</text>
+<path d="M392 90L392 124" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M387.9198748364572 113.78468900865839L392 124L396.0801251635428 113.78468900865839Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="107" y="165" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">检索结果</text>
+<rect x="184.0" y="129.5" width="416" height="57" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="392" y="166.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">王安石《泊船瓜洲》</text>
+<path d="M392 190L392 224" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M387.9198748364572 213.78468900865838L392 224L396.0801251635428 213.78468900865838Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="107" y="265" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">实际输入</text>
+<rect x="184.0" y="229.5" width="416" height="57" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="392" y="266.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">王安石《泊船瓜洲》</text>
+<path d="M392 290L392 324" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M387.9198748364572 313.7846890086584L392 324L396.0801251635428 313.7846890086584Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="107" y="365" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">生成回答</text>
+<rect x="184.0" y="329.5" width="416" height="57" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="392" y="366.4" text-anchor="middle" font-size="24" font-weight="600" fill="#1d5494" letter-spacing="0">王安石《泊船瓜州》</text>
+</svg>

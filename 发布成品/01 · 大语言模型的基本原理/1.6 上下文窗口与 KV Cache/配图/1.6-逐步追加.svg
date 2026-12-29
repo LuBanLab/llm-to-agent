@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="t d">
+<title id="t">逐步追加</title><desc id="d">每次处理新词元，在已有缓存末尾追加它的键和值。图中只画一层、一组键值，省略提示部分。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="420" fill="white"/>
+<text x="229" y="61" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">明月</text>
+<text x="375" y="61" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">松</text>
+<text x="521" y="61" text-anchor="middle" font-size="26" font-weight="600" fill="#1f2937" letter-spacing="0">间</text>
+<path d="M32 85L608 85" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="89" y="150" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">第 1 步</text>
+<rect x="168.0" y="114.0" width="122" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="229" y="151.4" text-anchor="middle" font-size="24" font-weight="600" fill="#1d5494" letter-spacing="0">K    V</text>
+<text x="89" y="240" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">第 2 步</text>
+<rect x="168.0" y="204.0" width="122" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="229" y="241.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">K    V</text>
+<rect x="314.0" y="204.0" width="122" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="375" y="241.4" text-anchor="middle" font-size="24" font-weight="600" fill="#1d5494" letter-spacing="0">K    V</text>
+<text x="89" y="330" text-anchor="middle" font-size="23" font-weight="500" fill="#64748b" letter-spacing="0">第 3 步</text>
+<rect x="168.0" y="294.0" width="122" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="229" y="331.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">K    V</text>
+<rect x="314.0" y="294.0" width="122" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="375" y="331.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">K    V</text>
+<rect x="460.0" y="294.0" width="122" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="521" y="331.4" text-anchor="middle" font-size="24" font-weight="600" fill="#1d5494" letter-spacing="0">K    V</text>
+<text x="320" y="394" text-anchor="middle" font-size="21" font-weight="500" fill="#64748b" letter-spacing="0">蓝色为新追加，灰色为复用</text>
+</svg>

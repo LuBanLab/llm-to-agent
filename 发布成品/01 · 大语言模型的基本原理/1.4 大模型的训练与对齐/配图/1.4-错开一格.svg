@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">错开一格</title><desc id="d">每列下方是要预测的词元。上方从开头到当前列的所有词元，才是这个位置可用的前文。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="330" fill="white"/>
+<text x="76" y="92" text-anchor="middle" font-size="24" font-weight="500" fill="#64748b" letter-spacing="0">输入</text>
+<rect x="137.0" y="55.0" width="104" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="189" y="92.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">春风</text>
+<rect x="254.0" y="55.0" width="104" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="306" y="92.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">又</text>
+<rect x="371.0" y="55.0" width="104" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="423" y="92.4" text-anchor="middle" font-size="24" font-weight="600" fill="#1d5494" letter-spacing="0">绿</text>
+<rect x="488.0" y="55.0" width="104" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="540" y="92.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">江南</text>
+<text x="76" y="254" text-anchor="middle" font-size="24" font-weight="500" fill="#64748b" letter-spacing="0">目标</text>
+<rect x="137.0" y="217.0" width="104" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="189" y="254.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">又</text>
+<rect x="254.0" y="217.0" width="104" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="306" y="254.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">绿</text>
+<rect x="371.0" y="217.0" width="104" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="423" y="254.4" text-anchor="middle" font-size="24" font-weight="600" fill="#1d5494" letter-spacing="0">江南</text>
+<rect x="488.0" y="217.0" width="104" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="540" y="254.4" text-anchor="middle" font-size="24" font-weight="500" fill="#1f2937" letter-spacing="0">岸</text>
+<path d="M189 123L189 207" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M184.91987483645718 196.78468900865838L189 207L193.08012516354282 196.78468900865838Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M306 123L306 207" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M301.9198748364572 196.78468900865838L306 207L310.0801251635428 196.78468900865838Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M423 123L423 207" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M418.9198748364572 196.78468900865838L423 207L427.0801251635428 196.78468900865838Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M540 123L540 207" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M535.9198748364572 196.78468900865838L540 207L544.0801251635428 196.78468900865838Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+</svg>

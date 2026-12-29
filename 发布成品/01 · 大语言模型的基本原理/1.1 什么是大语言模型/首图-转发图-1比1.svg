@@ -1,28 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="name text">
-<title id="name">什么是大语言模型</title><desc id="text">从 LLM 到 Agent 第一章第一节。一个词元序列和下一位置的候选分布。</desc>
-<style>text {font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
-<defs><marker id="end" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker><marker id="blueEnd" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8" fill="#3b82d6"/></marker></defs>
-<rect x="0" y="0" width="600" height="600" rx="0" fill="white" stroke="none" stroke-width="1.4"/>
-<rect x="0" y="0" width="600" height="600" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1.4"/>
-<text x="46" y="64" font-size="23" text-anchor="start" fill="#1d5494" font-weight="600" letter-spacing="1.2">从 LLM 到 Agent</text>
-<text x="554" y="64" font-size="27" text-anchor="end" fill="#1d5494" font-weight="600" letter-spacing="1">1.1</text>
-<path d="M46 88H554" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
-<text x="46" y="159" font-size="51" text-anchor="start" fill="#1f2937" font-weight="600" letter-spacing="1">什么是</text>
-<text x="44" y="255" font-size="76" text-anchor="start" fill="#1f2937" font-weight="700" letter-spacing="1">大语言模型</text>
-<text x="46" y="316" font-size="26" text-anchor="start" fill="#1d5494" font-weight="500" letter-spacing="2">从下一个词元到一段回答</text>
-<g transform="translate(300 467) scale(1.11)">
-<rect x="-165" y="-30" width="60" height="60" rx="4" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
-<text x="-135" y="12" font-size="32" text-anchor="middle" fill="#1f2937" font-weight="600" letter-spacing="0">明</text>
-<rect x="-93" y="-30" width="60" height="60" rx="4" fill="white" stroke="#cbd5e1" stroke-width="1.4"/>
-<text x="-63" y="12" font-size="32" text-anchor="middle" fill="#1f2937" font-weight="600" letter-spacing="0">月</text>
-<path d="M5 0H34V-83H64" fill="none" stroke="#3b82d6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#blueEnd)"/>
-<text x="94" y="-71" font-size="32" text-anchor="middle" fill="#1d5494" font-weight="600" letter-spacing="0">照</text>
-<rect x="127" y="-91" width="76" height="16" rx="2" fill="#3b82d6" stroke="none" stroke-width="1.4"/>
-<path d="M5 0H34V0H64" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#end)"/>
-<text x="94" y="12" font-size="32" text-anchor="middle" fill="#64748b" font-weight="600" letter-spacing="0">松</text>
-<rect x="127" y="-8" width="46" height="16" rx="2" fill="#cbd5e1" stroke="none" stroke-width="1.4"/>
-<path d="M5 0H34V83H64" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#end)"/>
-<text x="94" y="95" font-size="32" text-anchor="middle" fill="#64748b" font-weight="600" letter-spacing="0">几</text>
-<rect x="127" y="75" width="24" height="16" rx="2" fill="#cbd5e1" stroke="none" stroke-width="1.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
+<title id="t">大模型靠续写，怎么会翻译？</title><desc id="d">从预测下一个词元到完成任务</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="600" height="600" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="556" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">1.1</text>
+<path d="M44 83L556 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="300" y="158" text-anchor="middle" font-size="51" font-weight="600" fill="#1f2937" letter-spacing="0">大模型靠续写</text>
+<text x="300" y="246" text-anchor="middle" font-size="60" font-weight="700" fill="#1f2937" letter-spacing="0">怎么会翻译？</text>
+<text x="300" y="311" text-anchor="middle" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="0">从预测下一个词元到完成任务</text>
+<g transform="translate(124,365) scale(.92)">
+<rect x="2.0" y="62.0" width="112" height="74" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="58" y="110.2" text-anchor="middle" font-size="32" font-weight="600" fill="#1d5494" letter-spacing="0">明月</text>
+<path d="M114 99L153 99" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M153 40L153 159" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M153 40L185 40" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M174.78468900865838 44.08012516354281L185 40L174.78468900865838 35.91987483645719Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="216" y="50" text-anchor="middle" font-size="29" font-weight="500" fill="#1f2937" letter-spacing="0">照</text>
+<rect x="249" y="30" width="126" height="20" rx="2" fill="#3b82d6" stroke="none" stroke-width="1.5"/>
+<path d="M153 100L185 100" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M174.78468900865838 104.0801251635428L185 100L174.78468900865838 95.9198748364572Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="216" y="110" text-anchor="middle" font-size="29" font-weight="500" fill="#1f2937" letter-spacing="0">松</text>
+<rect x="249" y="90" width="76" height="20" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<path d="M153 160L185 160" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M174.78468900865838 164.08012516354282L185 160L174.78468900865838 155.91987483645718Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="216" y="170" text-anchor="middle" font-size="29" font-weight="500" fill="#1f2937" letter-spacing="0">几</text>
+<rect x="249" y="150" width="25" height="20" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
 </g>
 </svg>
