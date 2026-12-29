@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="456" viewBox="0 0 640 456" role="img" aria-labelledby="t d">
+<title id="t">五类经典智能体的能力递进</title>
+<desc id="d">五类经典智能体从即时条件反射逐步引入内部状态、目标规划、效用权衡与反馈学习。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="456" fill="#ffffff"/>
+
+<!-- Vertical spine -->
+<path d="M52 54 L52 402" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+<!-- Row 1 -->
+<circle cx="52" cy="54" r="14" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="52" y="59" text-anchor="middle" font-size="14" font-weight="600" fill="#3e4753">1</text>
+<rect x="82" y="22" width="522" height="64" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="100" y="48" text-anchor="start" font-size="16.5" font-weight="600" fill="#1f2937">简单反射智能体</text>
+<text x="278" y="48" text-anchor="start" font-size="13.5" font-weight="500" fill="#64748b">仅看当前输入 · 条件-动作规则</text>
+<text x="100" y="72" text-anchor="start" font-size="14" fill="#3e4753">例：目录中出现“瓜州”即标红，无记忆，易误伤边塞诗地名</text>
+
+<!-- Row 2 -->
+<circle cx="52" cy="141" r="14" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="52" y="146" text-anchor="middle" font-size="14" font-weight="600" fill="#3e4753">2</text>
+<rect x="82" y="109" width="522" height="64" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="100" y="135" text-anchor="start" font-size="16.5" font-weight="600" fill="#1f2937">基于模型的反射智能体</text>
+<text x="278" y="135" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d5494">+ 内部状态模型</text>
+<text x="100" y="159" text-anchor="start" font-size="14" fill="#3e4753">例：记下前序查到的作者王安石与原句，区分出篇名误录</text>
+
+<!-- Row 3 -->
+<circle cx="52" cy="228" r="14" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="52" y="233" text-anchor="middle" font-size="14" font-weight="600" fill="#1d5494">3</text>
+<rect x="82" y="196" width="522" height="64" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="100" y="222" text-anchor="start" font-size="16.5" font-weight="600" fill="#1f2937">基于目标的智能体</text>
+<text x="278" y="222" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d5494">+ 目标与路径规划</text>
+<text x="100" y="246" text-anchor="start" font-size="14" fill="#3e4753">例：按“补全核验篇名”目标，先查题、未果改查原句再比对</text>
+
+<!-- Row 4 -->
+<circle cx="52" cy="315" r="14" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="52" y="320" text-anchor="middle" font-size="14" font-weight="600" fill="#1d5494">4</text>
+<rect x="82" y="283" width="522" height="64" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="100" y="309" text-anchor="start" font-size="16.5" font-weight="600" fill="#1f2937">基于效用的智能体</text>
+<text x="278" y="309" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d5494">+ 效用函数多目标权衡</text>
+<text x="100" y="333" text-anchor="start" font-size="14" fill="#3e4753">例：在准确度、耗时和调用成本间打分，优先查低成本本地索引</text>
+
+<!-- Row 5 -->
+<circle cx="52" cy="402" r="14" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="52" y="407" text-anchor="middle" font-size="14" font-weight="600" fill="#1d5494">5</text>
+<rect x="82" y="370" width="522" height="64" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="100" y="396" text-anchor="start" font-size="16.5" font-weight="600" fill="#1d5494">学习智能体</text>
+<text x="278" y="396" text-anchor="start" font-size="13.5" font-weight="600" fill="#1d5494">+ 评判反馈与持续改进</text>
+<text x="100" y="420" text-anchor="start" font-size="14" fill="#3e4753">例：依据历次人工复核与执行结果，持续优化后续核验策略</text>
+</svg>

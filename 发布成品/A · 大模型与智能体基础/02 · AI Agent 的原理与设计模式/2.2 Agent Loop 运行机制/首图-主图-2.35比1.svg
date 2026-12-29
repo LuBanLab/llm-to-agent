@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
+<title id="t">Agent Loop 是怎样运转并停下来的？</title><desc id="d">感知、执行、状态机与终止边界</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="940" height="400" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">2.2</text>
+<path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="44" y="168" text-anchor="start" font-size="48" font-weight="600" fill="#1f2937" letter-spacing="0.5">Agent Loop 是怎样</text>
+<text x="43" y="256" text-anchor="start" font-size="46" font-weight="700" fill="#1f2937" letter-spacing="0.5">运转并停下来的？</text>
+<text x="46" y="336" text-anchor="start" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="0.8">感知、执行、状态机与终止边界</text>
+
+<g transform="translate(535,118)">
+  <rect x="0" y="0" width="128" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="64" y="32" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Prepare</text>
+
+  <path d="M128 26 L180 26" fill="none" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="174,21 183,26 174,31" fill="#3b82d6"/>
+
+  <rect x="186" y="0" width="144" height="52" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="258" y="32" text-anchor="middle" font-size="18" font-weight="600" fill="#1d5494">Model 决策</text>
+
+  <path d="M258 52 L258 92" fill="none" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="253,86 258,95 263,86" fill="#3b82d6"/>
+
+  <rect x="186" y="98" width="144" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="258" y="130" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Act 执行</text>
+
+  <path d="M186 124 L134 124" fill="none" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="140,119 131,124 140,129" fill="#3b82d6"/>
+
+  <rect x="0" y="98" width="128" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="64" y="130" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">Observe</text>
+
+  <path d="M64 98 L64 58" fill="none" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="59,64 64,55 69,64" fill="#3b82d6"/>
+
+  <!-- Exit gate Verify -> Done -->
+  <rect x="44" y="186" width="242" height="50" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+  <text x="165" y="217" text-anchor="middle" font-size="17" font-weight="600" fill="#1d5494">Verify 验收 · 预算终止边界</text>
+  <path d="M165 150 L165 182" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="160,176 165,185 170,176" fill="#94a3b8"/>
+</g>
+</svg>

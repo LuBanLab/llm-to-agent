@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="t d">
+<title id="t">五阶段任务循环与终止分支</title>
+<desc id="d">五阶段任务循环把准备上下文、模型判断、受控行动、结果观察和事实验收串成闭环，并由外部预算兜底。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="420" fill="#ffffff"/>
+
+<!-- Top row: Prepare -> Model -> Act -->
+<rect x="30" y="34" width="152" height="64" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="106" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2937">1 Prepare</text>
+<text x="106" y="84" text-anchor="middle" font-size="12.5" fill="#64748b">读权威状态 · 组装上下文</text>
+
+<path d="M182 66 L220 66" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="214,61 223,66 214,71" fill="#3b82d6"/>
+
+<rect x="224" y="34" width="172" height="64" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="310" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1d5494">2 Model</text>
+<text x="310" y="84" text-anchor="middle" font-size="12.5" fill="#3e4753">决定行动 · 等待 · 申请完成</text>
+
+<path d="M396 66 L446 66" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="440,61 449,66 440,71" fill="#3b82d6"/>
+<text x="421" y="56" text-anchor="middle" font-size="12" fill="#1d5494">调工具</text>
+
+<rect x="450" y="34" width="160" height="64" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="530" y="61" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2937">3 Act</text>
+<text x="530" y="84" text-anchor="middle" font-size="12.5" fill="#64748b">权限校验 · 执行工具</text>
+
+<!-- Act -> Observe -->
+<path d="M530 98 L530 144" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="525,138 530,147 535,138" fill="#3b82d6"/>
+
+<rect x="450" y="148" width="160" height="64" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="530" y="175" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2937">4 Observe</text>
+<text x="530" y="198" text-anchor="middle" font-size="12.5" fill="#64748b">结构化反馈 · 更新事实</text>
+
+<!-- Observe -> Prepare loop back -->
+<path d="M450 180 L106 180 L106 102" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="101,108 106,99 111,108" fill="#3b82d6"/>
+<text x="275" y="172" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1d5494">带着新观察进入下一圈</text>
+
+<!-- Model -> Waiting branch (left-middle) -->
+<path d="M270 98 L270 234" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="265,228 270,237 275,228" fill="#94a3b8"/>
+<text x="262" y="218" text-anchor="end" font-size="12" fill="#64748b">需审批/输入</text>
+
+<rect x="30" y="238" width="268" height="58" rx="6" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="164" y="263" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Waiting（挂起等待）</text>
+<text x="164" y="284" text-anchor="middle" font-size="12.5" fill="#64748b">保存检查点 · 收到回复或审批后回 Prepare</text>
+<path d="M62 238 L62 102" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<polygon points="57,108 62,99 67,108" fill="#94a3b8"/>
+
+<!-- Model -> Verify branch (right-middle) -->
+<path d="M350 98 L350 234" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="345,228 350,237 355,228" fill="#3b82d6"/>
+<text x="358" y="218" text-anchor="start" font-size="12" fill="#1d5494">申请完成</text>
+
+<rect x="320" y="238" width="152" height="58" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="396" y="263" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1d5494">5 Verify</text>
+<text x="396" y="284" text-anchor="middle" font-size="12.5" fill="#3e4753">规则与事实验收</text>
+
+<!-- Verify -> Completed -->
+<path d="M472 267 L508 267" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="502,262 511,267 502,272" fill="#3b82d6"/>
+<rect x="512" y="241" width="98" height="52" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="561" y="265" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1d5494">Completed</text>
+<text x="561" y="284" text-anchor="middle" font-size="12" fill="#3e4753">验收通过</text>
+
+<!-- Verify fail -> loop back note -->
+<text x="396" y="314" text-anchor="middle" font-size="12" fill="#64748b">未通过 → 生成新缺口，返回 Prepare 继续修复</text>
+
+<!-- Bottom budget rail -->
+<rect x="30" y="338" width="580" height="60" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="320" y="364" text-anchor="middle" font-size="14.5" font-weight="600" fill="#c84b31">外部预算与强制终止边界（最大步数 · 时长 · 费用 · 策略拒绝）</text>
+<text x="320" y="386" text-anchor="middle" font-size="12.5" fill="#3e4753">触发上限或不可恢复错误 → 转入 Failed / Cancelled，输出明确未完成清单</text>
+</svg>

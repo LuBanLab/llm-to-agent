@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="t d">
+<title id="t">提示工程技术演进阶梯</title>
+<desc id="d">提示工程技术按任务复杂度逐级演进：从零样本与少样本对齐格式，到思维链、提示链拆解推理，再到元提示与定向刺激抽象解法。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="390" fill="#ffffff"/>
+
+<!-- Axes labels -->
+<path d="M44 344 L610 344" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="604,339 614,344 604,349" fill="#94a3b8"/>
+<text x="596" y="366" text-anchor="end" font-size="12" fill="#64748b">任务复杂度与推理步数 →</text>
+
+<path d="M44 344 L44 26" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="39,32 44,22 49,32" fill="#94a3b8"/>
+<text x="54" y="34" text-anchor="start" font-size="12" fill="#64748b">↑ 结构化控制与复用程度</text>
+
+<!-- Step 1 -->
+<rect x="64" y="256" width="122" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="125" y="280" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">1 零样本 / 单样本</text>
+<text x="125" y="299" text-anchor="middle" font-size="11" fill="#3e4753">直接指令与判定标准</text>
+<text x="125" y="317" text-anchor="middle" font-size="10.5" fill="#64748b">分类、摘要、单轮问答</text>
+
+<!-- Step 2 -->
+<rect x="196" y="198" width="132" height="76" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="262" y="222" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">2 少样本 + 动态检索</text>
+<text x="262" y="241" text-anchor="middle" font-size="11" fill="#3e4753">3–5 个多样边界示例</text>
+<text x="262" y="259" text-anchor="middle" font-size="10.5" fill="#64748b">向量库按问召回样例</text>
+
+<!-- Step 3 -->
+<rect x="338" y="128" width="136" height="84" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="406" y="151" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">3 推理拆解与提示链</text>
+<text x="406" y="170" text-anchor="middle" font-size="11" fill="#3e4753">CoT / ToT / 自洽性</text>
+<text x="406" y="187" text-anchor="middle" font-size="11" fill="#3e4753">自适应思考 + 多步流水线</text>
+<text x="406" y="203" text-anchor="middle" font-size="10.5" fill="#1d5494">复杂考据与长程校验</text>
+
+<!-- Step 4 -->
+<rect x="484" y="48" width="136" height="92" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="552" y="71" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5494">4 元提示与定向刺激</text>
+<text x="552" y="91" text-anchor="middle" font-size="11" fill="#3e4753">任务类别 T → 模板 P</text>
+<text x="552" y="109" text-anchor="middle" font-size="11" fill="#3e4753">DSP 小策略模型引导</text>
+<text x="552" y="127" text-anchor="middle" font-size="10.5" fill="#1d5494">跨题型复用与黑盒纠偏</text>
+
+<!-- Connecting dashed step arrows -->
+<path d="M186 276 L216 276 L216 274" stroke="#3b82d6" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<path d="M150 256 L194 234" stroke="#3b82d6" stroke-width="1.5" fill="none"/>
+<polygon points="187,232 196,233 191,240" fill="#3b82d6"/>
+
+<path d="M296 198 L336 172" stroke="#3b82d6" stroke-width="1.5" fill="none"/>
+<polygon points="329,171 338,170 334,178" fill="#3b82d6"/>
+
+<path d="M442 128 L482 98" stroke="#3b82d6" stroke-width="1.5" fill="none"/>
+<polygon points="475,97 484,96 480,104" fill="#3b82d6"/>
+
+<!-- Bottom right callout: multi-window state -->
+<rect x="338" y="246" width="282" height="78" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="479" y="270" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">跨多窗口长周期配合项</text>
+<text x="479" y="291" text-anchor="middle" font-size="11.5" fill="#3e4753">结构化清单（tests.json）+ 进度笔记（progress.txt）</text>
+<text x="479" y="311" text-anchor="middle" font-size="11" fill="#64748b">Git 检查点 + 仅追加历史（保护保留思考前缀校验）</text>
+</svg>

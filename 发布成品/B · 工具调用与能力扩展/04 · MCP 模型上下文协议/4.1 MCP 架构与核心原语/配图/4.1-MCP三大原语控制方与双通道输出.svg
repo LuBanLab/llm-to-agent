@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="t d">
+<title id="t">MCP 三大原语控制方与双通道结构化输出</title>
+<desc id="d">对比 Tools、Resources、Prompts 三大原语的触发控制方、协议方法以及 Tools 的双通道结果分发</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="390" fill="#ffffff"/>
+
+<!-- 三列原语卡片 -->
+<!-- 列 1: Tools -->
+<rect x="20" y="18" width="192" height="196" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="116" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d5494">Tools（工具）</text>
+<line x1="34" y1="53" x2="198" y2="53" stroke="#cbd5e1" stroke-width="1"/>
+<text x="34" y="73" font-size="11.5" font-weight="600" fill="#1f2937">控制方：模型自主决定</text>
+<text x="34" y="94" font-size="11" fill="#3e4753">• 主动执行动作与计算</text>
+<text x="34" y="113" font-size="11" fill="#3e4753">• 可产生外部写入副作用</text>
+<text x="34" y="132" font-size="11" fill="#3e4753">• JSON Schema 2020-12</text>
+<text x="34" y="151" font-size="11" fill="#3e4753">• tools/list → tools/call</text>
+<rect x="34" y="166" width="164" height="36" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="116" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">示意：search_poem_variants</text>
+<text x="116" y="196" text-anchor="middle" font-size="10.5" fill="#64748b">查《泊船瓜洲》刻本异文</text>
+
+<!-- 列 2: Resources -->
+<rect x="224" y="18" width="192" height="196" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="320" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2937">Resources（资源）</text>
+<line x1="238" y1="53" x2="402" y2="53" stroke="#cbd5e1" stroke-width="1"/>
+<text x="238" y="73" font-size="11.5" font-weight="600" fill="#1f2937">控制方：应用程序按需读</text>
+<text x="238" y="94" font-size="11" fill="#3e4753">• 被动只读，无副作用</text>
+<text x="238" y="113" font-size="11" fill="#3e4753">• 静态 URI / RFC 6570 模板</text>
+<text x="238" y="132" font-size="11" fill="#3e4753">• 文本 / JSON / Base64</text>
+<text x="238" y="151" font-size="11" fill="#3e4753">• resources/read 才执行</text>
+<rect x="238" y="166" width="164" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="320" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">示意：poem://{id}/text</text>
+<text x="320" y="196" text-anchor="middle" font-size="10.5" fill="#64748b">只读底本正文与校勘凡例</text>
+
+<!-- 列 3: Prompts -->
+<rect x="428" y="18" width="192" height="196" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="524" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2937">Prompts（提示词）</text>
+<line x1="442" y1="53" x2="606" y2="53" stroke="#cbd5e1" stroke-width="1"/>
+<text x="442" y="73" font-size="11.5" font-weight="600" fill="#1f2937">控制方：用户主动选用</text>
+<text x="442" y="94" font-size="11" fill="#3e4753">• 菜单 / 斜杠命令模板</text>
+<text x="442" y="113" font-size="11" fill="#3e4753">• 扁平具名字符串参数</text>
+<text x="442" y="132" font-size="11" fill="#3e4753">• 支持多轮与图文附件</text>
+<text x="442" y="151" font-size="11" fill="#3e4753">• prompts/get 渲染进对话</text>
+<rect x="442" y="166" width="164" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="524" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">示意：古诗异文校勘模板</text>
+<text x="524" y="196" text-anchor="middle" font-size="10.5" fill="#64748b">嵌入凡例与首轮助手引导</text>
+
+<!-- 下半部分：Tools 双通道结构化输出 -->
+<rect x="20" y="236" width="600" height="136" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="34" y="259" font-size="12.5" font-weight="700" fill="#1f2937">Tools 返回值的双通道机制（由函数返回类型自动生成 outputSchema 并在出口校验）</text>
+
+<!-- 左侧函数返回 -->
+<rect x="34" y="276" width="166" height="78" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="117" y="298" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">工具函数返回对象</text>
+<text x="117" y="317" text-anchor="middle" font-size="11" fill="#3e4753">BaseModel / TypedDict</text>
+<text x="117" y="335" text-anchor="middle" font-size="11" fill="#64748b">或标量/列表包装为 result</text>
+
+<!-- 校验失败警示支路 -->
+<line x1="200" y1="315" x2="252" y2="315" stroke="#3b82d6" stroke-width="1.5"/>
+<line x1="252" y1="292" x2="252" y2="340" stroke="#3b82d6" stroke-width="1.5"/>
+<line x1="252" y1="292" x2="282" y2="292" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="280,288 288,292 280,296" fill="#3b82d6"/>
+<line x1="252" y1="340" x2="282" y2="340" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="280,336 288,340 280,344" fill="#3b82d6"/>
+
+<!-- 通道 1 -->
+<rect x="290" y="273" width="316" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="304" y="290" font-size="11.5" font-weight="600" fill="#1f2937">通道 1 · content（序列化文本块）</text>
+<text x="304" y="305" font-size="10.5" fill="#64748b">供大模型阅读；列表按元素拆分为多个 TextContent</text>
+
+<!-- 通道 2 -->
+<rect x="290" y="321" width="316" height="38" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="304" y="338" font-size="11.5" font-weight="600" fill="#1d5494">通道 2 · structured_content（强类型 JSON）</text>
+<text x="304" y="353" font-size="10.5" fill="#3e4753">供宿主代码直接消费；校验不通过返回 is_error=True</text>
+</svg>

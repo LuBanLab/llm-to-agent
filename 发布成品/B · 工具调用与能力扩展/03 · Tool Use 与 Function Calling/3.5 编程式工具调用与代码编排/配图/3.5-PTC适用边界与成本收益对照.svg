@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-labelledby="t d">
+<title id="t">编程式工具调用的适用边界与成本收益对照</title>
+<desc id="d">高扇出并发与大明细过滤场景下 PTC 收益显著，强顺序小结果场景则因容器与脚本固定开销反而增加成本。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="320" fill="#ffffff"/>
+
+<!-- Left card: High-ROI PTC workloads -->
+<rect x="20" y="20" width="290" height="226" rx="7" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="165" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#1d5494">高收益场景：优先启用 PTC</text>
+<line x1="38" y1="60" x2="292" y2="60" stroke="#93c5fd" stroke-width="1"/>
+
+<text x="38" y="86" font-size="12" font-weight="600" fill="#1f2937">典型形态</text>
+<text x="38" y="106" font-size="11.2" fill="#3e4753">· 扇出并发：批量查 20 条记录 / 50 节点</text>
+<text x="38" y="126" font-size="11.2" fill="#3e4753">· 大明细需在入上下文前过滤与聚合</text>
+<text x="38" y="146" font-size="11.2" fill="#3e4753">· 多步智能体搜索与动态筛选</text>
+
+<line x1="38" y1="162" x2="292" y2="162" stroke="#cbd5e1" stroke-width="1"/>
+<text x="38" y="184" font-size="12" font-weight="600" fill="#1d5494">实测收益参考</text>
+<text x="38" y="205" font-size="11.2" fill="#1d5494">· 差旅审计实测：词元降 87%–99%</text>
+<text x="38" y="224" font-size="11.2" fill="#1d5494">· 10–49 工具生产流量：省 20%–40%</text>
+<text x="38" y="240" font-size="10.5" fill="#64748b">  BrowseComp/DeepSearchQA 提效 11%</text>
+
+<!-- Right card: Low-ROI direct call workloads -->
+<rect x="330" y="20" width="290" height="226" rx="7" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="475" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#c84b31">负收益场景：保留常规直调</text>
+<line x1="348" y1="60" x2="602" y2="60" stroke="#f3c6bc" stroke-width="1"/>
+
+<text x="348" y="86" font-size="12" font-weight="600" fill="#1f2937">典型形态</text>
+<text x="348" y="106" font-size="11.2" fill="#3e4753">· 强顺序依赖：每步均需模型语义推理</text>
+<text x="348" y="126" font-size="11.2" fill="#3e4753">· 调用很少且返回很短（尤其首轮）</text>
+<text x="348" y="146" font-size="11.2" fill="#3e4753">· 需调用间即时人工确认的高危动作</text>
+
+<line x1="348" y1="162" x2="602" y2="162" stroke="#cbd5e1" stroke-width="1"/>
+<text x="348" y="184" font-size="12" font-weight="600" fill="#c84b31">反例代价参考</text>
+<text x="348" y="205" font-size="11.2" fill="#c84b31">· τ²-bench 顺序调用：成本反增约 8%</text>
+<text x="348" y="224" font-size="11.2" fill="#3e4753">· 容器启动与脚本生成开销大于节省</text>
+<text x="348" y="240" font-size="10.5" fill="#64748b">  不兼容 strict、递归 $ref 与 MCP 连接器</text>
+
+<!-- Bottom decision bar -->
+<rect x="20" y="262" width="600" height="42" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="320" y="288" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">落地准绳：先在代表性样本流量上对比开/关 allowed_callers 的计费输入词元与准确率，再全量切换</text>
+</svg>

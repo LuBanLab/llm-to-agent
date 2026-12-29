@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
+<title id="t">六级作用域隔离与资产变更反退化闭环</title>
+<desc id="d">六级作用域先鉴权后召回阻断跨租户污染，所有资产变更按六步反退化闭环完成验证、灰度与回滚。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="400" fill="#ffffff"/>
+
+<!-- Top section: 6-level Scope Hierarchy -->
+<text x="320" y="24" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">六级作用域隔离模型（先确认身份与作用域，再执行检索召回）</text>
+
+<rect x="20" y="38" width="94" height="62" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="67" y="61" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">Global</text>
+<text x="67" y="82" text-anchor="middle" font-size="10.5" fill="#3e4753">平台策略只读</text>
+
+<rect x="122" y="38" width="94" height="62" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="169" y="61" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">Tenant</text>
+<text x="169" y="82" text-anchor="middle" font-size="10.5" fill="#64748b">单企业制度知识</text>
+
+<rect x="224" y="38" width="94" height="62" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="271" y="61" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">Project</text>
+<text x="271" y="82" text-anchor="middle" font-size="10.5" fill="#64748b">项目规则与记忆</text>
+
+<rect x="326" y="38" width="94" height="62" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="373" y="61" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">User</text>
+<text x="373" y="82" text-anchor="middle" font-size="10.5" fill="#64748b">个人偏好与经验</text>
+
+<rect x="428" y="38" width="94" height="62" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="475" y="61" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">Session</text>
+<text x="475" y="82" text-anchor="middle" font-size="10.5" fill="#64748b">当前连续交互</text>
+
+<rect x="530" y="38" width="90" height="62" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="575" y="61" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">Task</text>
+<text x="575" y="82" text-anchor="middle" font-size="10.5" fill="#64748b">计划产物与证据</text>
+
+<!-- Middle: 3 Pollutions & Full Deletion -->
+<rect x="20" y="118" width="292" height="72" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="166" y="140" text-anchor="middle" font-size="12.5" font-weight="600" fill="#c84b31">读写双端拦截三类污染</text>
+<text x="166" y="160" text-anchor="middle" font-size="11.5" fill="#3e4753">记忆污染 · 指令污染 · 跨租户污染</text>
+<text x="166" y="178" text-anchor="middle" font-size="10.5" fill="#64748b">高风险记忆先入候选区经验证再发布</text>
+
+<rect x="328" y="118" width="292" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="474" y="140" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">区分“权重衰减”与“彻底删除”</text>
+<text x="474" y="160" text-anchor="middle" font-size="11.5" fill="#3e4753">按资产 ID 追踪派生链：禁读→删原件→清索引</text>
+<text x="474" y="178" text-anchor="middle" font-size="10.5" fill="#64748b">更新清单与技能 · 保留最小审计 · 复核受影响版本</text>
+
+<!-- Bottom: 6-step Anti-Regression Pipeline -->
+<rect x="20" y="210" width="600" height="170" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="320" y="236" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d5494">资产变更反退化闭环（与业务代码同链路发布）</text>
+
+<!-- Row 1 of pipeline -->
+<rect x="36" y="252" width="170" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="121" y="278" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">1 资产变更与权限校验</text>
+
+<path d="M206 274 L230 274" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="224,269 233,274 224,279" fill="#3b82d6"/>
+
+<rect x="235" y="252" width="170" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="320" y="278" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">2 受影响用例分析</text>
+
+<path d="M405 274 L429 274" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="423,269 432,274 423,279" fill="#3b82d6"/>
+
+<rect x="434" y="252" width="170" height="44" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="519" y="278" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">3 离线回放与安全评估</text>
+
+<!-- Turn down -->
+<path d="M519 296 L519 316" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="514,310 519,319 524,310" fill="#3b82d6"/>
+
+<!-- Row 2 of pipeline (right to left) -->
+<rect x="434" y="320" width="170" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="519" y="346" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">4 灰度进入新版本</text>
+
+<path d="M434 342 L410 342" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="416,337 407,342 416,347" fill="#3b82d6"/>
+
+<rect x="235" y="320" width="170" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="320" y="346" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">5 Trace 与结果分层监测</text>
+
+<path d="M235 342 L211 342" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="217,337 208,342 217,347" fill="#3b82d6"/>
+
+<rect x="36" y="320" width="170" height="44" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="121" y="346" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">6 保留、修订或回滚</text>
+</svg>

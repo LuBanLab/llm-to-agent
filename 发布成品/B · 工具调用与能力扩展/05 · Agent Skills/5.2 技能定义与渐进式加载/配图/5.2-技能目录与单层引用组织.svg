@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">技能目录组织与单层引用对照</title>
+<desc id="d">左侧展示规范的 poem-collation 技能目录与单层扁平引用，右侧警示多跳嵌套引用导致模型截断预览的反模式。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="380" fill="#ffffff"/>
+
+<!-- Left Panel: Good Flat 1-Hop Structure -->
+<rect x="20" y="20" width="346" height="340" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="36" y="46" font-size="13.5" font-weight="600" fill="#1d5494">规范做法：单层扁平引用（仅距 SKILL.md 一跳）</text>
+
+<!-- Root SKILL.md -->
+<rect x="36" y="64" width="314" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="50" y="86" font-size="13" font-weight="600" fill="#1d5494">poem-collation/SKILL.md（≤ 500 行）</text>
+<text x="50" y="108" font-size="11.5" fill="#3e4753">frontmatter 触发词 + 核心步骤 + 直接子文件链接</text>
+
+<!-- Vertical trunk + branches -->
+<path d="M62 122 L62 322" stroke="#3b82d6" stroke-width="1.5"/>
+<path d="M62 158 L84 158" stroke="#3b82d6" stroke-width="1.5"/>
+<path d="M62 214 L84 214" stroke="#3b82d6" stroke-width="1.5"/>
+<path d="M62 270 L84 270" stroke="#3b82d6" stroke-width="1.5"/>
+<path d="M62 322 L84 322" stroke="#94a3b8" stroke-width="1.4"/>
+
+<rect x="86" y="136" width="264" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="98" y="155" font-size="12" font-weight="600" fill="#1f2937">references/editions.md</text>
+<text x="98" y="172" font-size="11" fill="#64748b">刻本优先级（超 100 行顶部加 TOC 目录）</text>
+
+<rect x="86" y="192" width="264" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="98" y="211" font-size="12" font-weight="600" fill="#1f2937">references/allusions.md</text>
+<text x="98" y="228" font-size="11" fill="#64748b">典故核查表（按需直连读取，不互相嵌套）</text>
+
+<rect x="86" y="248" width="264" height="44" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="98" y="267" font-size="12" font-weight="600" fill="#1d5494">scripts/validate_variants.py</text>
+<text x="98" y="284" font-size="11" fill="#3e4753">确定性格式校验（直接执行，不读入源码）</text>
+
+<rect x="86" y="302" width="264" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="98" y="320" font-size="11.8" font-weight="600" fill="#3e4753">assets/ &amp; agents/openai.yaml</text>
+<text x="98" y="336" font-size="11" fill="#64748b">成稿校记模板 + 界面展示名片（统一正斜杠）</text>
+
+<!-- Right Panel: Anti-pattern Deep Nesting -->
+<rect x="384" y="20" width="236" height="340" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+<text x="400" y="46" font-size="13.5" font-weight="600" fill="#c84b31">反例：多跳嵌套与层错位</text>
+
+<rect x="406" y="66" width="192" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="502" y="92" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">SKILL.md</text>
+
+<path d="M502 108 L502 132" stroke="#c84b31" stroke-width="1.5"/>
+<polygon points="497,126 502,135 507,126" fill="#c84b31"/>
+
+<rect x="406" y="136" width="192" height="42" rx="4" fill="#ffffff" stroke="#e8c3ba" stroke-width="1.3"/>
+<text x="502" y="162" text-anchor="middle" font-size="12.5" fill="#3e4753">advanced.md（第 2 跳）</text>
+
+<path d="M502 178 L502 202" stroke="#c84b31" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="497,196 502,205 507,196" fill="#c84b31"/>
+
+<rect x="406" y="206" width="192" height="46" rx="4" fill="#ffffff" stroke="#c84b31" stroke-width="1.4"/>
+<text x="502" y="226" text-anchor="middle" font-size="12.5" font-weight="600" fill="#c84b31">details.md（第 3 跳）</text>
+<text x="502" y="244" text-anchor="middle" font-size="11" fill="#64748b">模型易仅 head -100 截断</text>
+
+<rect x="400" y="268" width="204" height="76" rx="4" fill="#ffffff" stroke="#e8c3ba" stroke-width="1.2"/>
+<text x="412" y="288" font-size="11.5" font-weight="600" fill="#c84b31">高频层错位清单</text>
+<text x="412" y="306" font-size="11" fill="#3e4753">· 触发条件误写进 body</text>
+<text x="412" y="322" font-size="11" fill="#3e4753">· 正文与参考重复写两遍</text>
+<text x="412" y="338" font-size="11" fill="#3e4753">· 塞入 README / 更新日志</text>
+</svg>

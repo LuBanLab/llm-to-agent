@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
+<title id="t">《从LLM到Agent》3.2 转发图</title>
+<desc id="d">怎样让模型稳定输出合法的工具参数？函数契约、Strict 模式与结构化输出。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="600" height="600" fill="#f5f7fa"/>
+
+<!-- Top bar -->
+<text x="44" y="54" font-size="22" font-weight="700" fill="#1d5494" letter-spacing="1.2">从 LLM 到 Agent</text>
+<text x="556" y="54" text-anchor="end" font-size="22" font-weight="700" fill="#1d5494">3.2</text>
+<line x1="44" y1="83" x2="556" y2="83" stroke="#cbd5e1" stroke-width="1.2"/>
+
+<!-- Center title -->
+<text x="300" y="156" text-anchor="middle" font-size="40" font-weight="700" fill="#1f2937">怎样让模型稳定输出</text>
+<text x="300" y="214" text-anchor="middle" font-size="40" font-weight="700" fill="#1f2937">合法的工具参数？</text>
+<text x="300" y="270" text-anchor="middle" font-size="21" font-weight="600" fill="#1d5494">函数契约、Strict 模式与结构化输出</text>
+
+<!-- Bottom minimalist schematic -->
+<rect x="96" y="316" width="408" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="300" y="351" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">描述 · JSON Schema · @tool</text>
+
+<path d="M300 374 L300 408" stroke="#3b82d6" stroke-width="2"/>
+<polygon points="294,402 300,412 306,402" fill="#3b82d6"/>
+
+<rect x="96" y="412" width="408" height="58" rx="8" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+<text x="300" y="447" text-anchor="middle" font-size="18" font-weight="700" fill="#1d5494">strict: true  +  output_config.format</text>
+
+<path d="M300 470 L300 502" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="294,496 300,506 306,496" fill="#94a3b8"/>
+
+<rect x="96" y="506" width="408" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="300" y="538" text-anchor="middle" font-size="16" font-weight="600" fill="#3e4753">增量累积 · stop_reason · 应用层校验</text>
+</svg>

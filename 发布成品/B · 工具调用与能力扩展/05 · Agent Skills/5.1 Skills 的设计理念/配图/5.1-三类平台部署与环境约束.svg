@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="370" viewBox="0 0 640 370" role="img" aria-labelledby="t d">
+<title id="t">三类平台部署与运行时环境约束</title>
+<desc id="d">对比 Claude API、Claude Code 与 claude.ai 在技能加载、共享范围、网络权限及运行期装包能力上的差异。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="370" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14" font-weight="600" fill="#1f2937">三类平台部署形态与运行时硬约束（自定义 Skills 互不自动同步）</text>
+
+<!-- Card 1: Claude API -->
+<rect x="24" y="48" width="186" height="252" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="117" y="74" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1d5494">Claude API</text>
+<line x1="38" y1="86" x2="196" y2="86" stroke="#b6d4f4" stroke-width="1.2"/>
+<text x="38" y="108" font-size="11.5" font-weight="600" fill="#1f2937">支持与入口</text>
+<text x="38" y="126" font-size="11.5" fill="#3e4753">预构建 + 自定义 /v1/skills</text>
+<text x="38" y="143" font-size="11" fill="#64748b">container.skills + 代码执行</text>
+
+<text x="38" y="168" font-size="11.5" font-weight="600" fill="#1f2937">共享范围</text>
+<text x="38" y="186" font-size="11.5" fill="#3e4753">工作区全成员可访问</text>
+<text x="38" y="202" font-size="11" fill="#64748b">GCP 同项目须分项目隔离</text>
+
+<text x="38" y="228" font-size="11.5" font-weight="600" fill="#c84b31">运行时硬约束</text>
+<text x="38" y="247" font-size="11.5" fill="#c84b31">· 沙盒彻底无网络访问</text>
+<text x="38" y="266" font-size="11.5" fill="#c84b31">· 禁止运行时安装新包</text>
+<text x="38" y="285" font-size="11.5" fill="#3e4753">· 仅限容器预配置依赖</text>
+
+<!-- Card 2: Claude Code -->
+<rect x="227" y="48" width="186" height="252" rx="6" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="320" y="74" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2937">Claude Code</text>
+<line x1="241" y1="86" x2="399" y2="86" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="241" y="108" font-size="11.5" font-weight="600" fill="#1f2937">支持与入口</text>
+<text x="241" y="126" font-size="11.5" fill="#3e4753">自定义 + 随附开源技能</text>
+<text x="241" y="143" font-size="11" fill="#64748b">本地文件系统自动发现</text>
+
+<text x="241" y="168" font-size="11.5" font-weight="600" fill="#1f2937">共享范围</text>
+<text x="241" y="186" font-size="11.5" fill="#3e4753">个人 ~/.claude/skills/</text>
+<text x="241" y="202" font-size="11.5" fill="#3e4753">项目 .claude/skills/ 或插件</text>
+
+<text x="241" y="228" font-size="11.5" font-weight="600" fill="#1f2937">运行时约束</text>
+<text x="241" y="247" font-size="11.5" fill="#3e4753">· 同本机程序完全联网</text>
+<text x="241" y="266" font-size="11.5" fill="#3e4753">· 仅限项目内本地装包</text>
+<text x="241" y="285" font-size="11.5" fill="#64748b">· 避免全局安装污染主机</text>
+
+<!-- Card 3: claude.ai -->
+<rect x="430" y="48" width="186" height="252" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="523" y="74" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2937">claude.ai</text>
+<line x1="444" y1="86" x2="602" y2="86" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="444" y="108" font-size="11.5" font-weight="600" fill="#1f2937">支持与入口</text>
+<text x="444" y="126" font-size="11.5" fill="#3e4753">预构建文档 + zip 上传</text>
+<text x="444" y="143" font-size="11" fill="#64748b">须启用代码执行与订阅</text>
+
+<text x="444" y="168" font-size="11.5" font-weight="600" fill="#1f2937">共享与管控</text>
+<text x="444" y="186" font-size="11.5" fill="#3e4753">个人账户或组织配置</text>
+<text x="444" y="202" font-size="11" fill="#64748b">企业版可开内容扫描</text>
+
+<text x="444" y="228" font-size="11.5" font-weight="600" fill="#1f2937">运行时约束</text>
+<text x="444" y="247" font-size="11.5" fill="#3e4753">· 网络权限随设置变化</text>
+<text x="444" y="266" font-size="11.5" fill="#3e4753">· 支持完全 / 部分 / 无网</text>
+<text x="444" y="285" font-size="11.5" fill="#64748b">· 依赖管理员策略放行</text>
+
+<!-- Bottom strip: Cross-platform note -->
+<rect x="24" y="314" width="592" height="38" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="320" y="338" text-anchor="middle" font-size="12" fill="#3e4753">跨平台边界：传至 claude.ai、API 与本地目录的自定义技能各自独立，需按目标平台分别上传与维护</text>
+</svg>

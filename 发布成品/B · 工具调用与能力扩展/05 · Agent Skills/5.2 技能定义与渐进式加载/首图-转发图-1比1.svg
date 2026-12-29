@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
+<title id="t">SKILL.md 怎么写，三层加载怎么省词元？</title><desc id="d">技能定义、渐进式披露与自由度控制</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="600" height="600" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="556" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">5.2</text>
+<path d="M44 83L556 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="300" y="156" text-anchor="middle" font-size="44" font-weight="600" fill="#1f2937">SKILL.md 怎么写，</text>
+<text x="300" y="236" text-anchor="middle" font-size="46" font-weight="700" fill="#1f2937">三层加载怎么省词元？</text>
+<text x="300" y="296" text-anchor="middle" font-size="24" font-weight="500" fill="#1d5494">渐进式披露、自由度光谱与脚本保障</text>
+
+<g transform="translate(116,334)">
+  <rect x="0" y="0" width="368" height="56" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="184" y="25" text-anchor="middle" font-size="17.5" font-weight="600" fill="#1d5494">L1 元数据 · 始终加载</text>
+  <text x="184" y="45" text-anchor="middle" font-size="13" fill="#3e4753">name + description（约 100 词元）</text>
+
+  <path d="M184 56 L184 82" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="179,76 184,85 189,76" fill="#3b82d6"/>
+
+  <rect x="0" y="86" width="368" height="56" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.6"/>
+  <text x="184" y="111" text-anchor="middle" font-size="17.5" font-weight="600" fill="#1f2937">L2 SKILL.md 主体 · 触发加载</text>
+  <text x="184" y="131" text-anchor="middle" font-size="13" fill="#64748b">操作手册 ≤ 500 行（&lt; 5k 词元）</text>
+
+  <path d="M184 142 L184 168" stroke="#94a3b8" stroke-width="1.6"/>
+  <polygon points="179,162 184,171 189,162" fill="#94a3b8"/>
+
+  <rect x="0" y="172" width="368" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="184" y="197" text-anchor="middle" font-size="17" font-weight="600" fill="#3e4753">L3 脚本与资源 · 按需零前置</text>
+  <text x="184" y="216" text-anchor="middle" font-size="13" fill="#64748b">scripts 执行不读源码 · references 按需读</text>
+</g>
+</svg>

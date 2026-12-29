@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
+<title id="t">MCP传输、工具发现与双向交互怎么跑通？</title><desc id="d">Streamable HTTP、多轮往返与三类错误分流</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="940" height="400" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">4.2</text>
+<path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="44" y="168" text-anchor="start" font-size="45" font-weight="600" fill="#1f2937">MCP传输、工具发现与</text>
+<text x="43" y="256" text-anchor="start" font-size="48" font-weight="700" fill="#1f2937">双向交互怎么跑通？</text>
+<text x="46" y="336" text-anchor="start" font-size="24" font-weight="500" fill="#1d5494" letter-spacing="0.8">Streamable HTTP、多轮往返与错误分流</text>
+
+<g transform="translate(534,118)">
+  <rect x="0" y="0" width="356" height="54" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="178" y="34" text-anchor="middle" font-size="18.5" font-weight="600" fill="#1d5494">Streamable HTTP / stdio</text>
+
+  <line x1="112" y1="54" x2="112" y2="90" stroke="#3b82d6" stroke-width="1.7"/>
+  <polygon points="107,84 112,93 117,84" fill="#3b82d6"/>
+  <text x="100" y="79" text-anchor="end" font-size="13.5" fill="#1d5494">JSON-RPC</text>
+
+  <line x1="244" y1="93" x2="244" y2="57" stroke="#3b82d6" stroke-width="1.7"/>
+  <polygon points="239,63 244,54 249,63" fill="#3b82d6"/>
+  <text x="256" y="79" text-anchor="start" font-size="13.5" fill="#1d5494">多轮往返</text>
+
+  <rect x="0" y="94" width="356" height="54" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="178" y="128" text-anchor="middle" font-size="17.5" font-weight="600" fill="#1f2937">动静态筛选 · Elicitation 征询</text>
+
+  <line x1="178" y1="148" x2="178" y2="180" stroke="#94a3b8" stroke-width="1.6"/>
+  <polygon points="173,174 178,183 183,174" fill="#94a3b8"/>
+
+  <rect x="0" y="184" width="356" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="178" y="218" text-anchor="middle" font-size="17" font-weight="500" fill="#3e4753">ToolError · MCPError · 崩溃脱敏</text>
+</g>
+</svg>

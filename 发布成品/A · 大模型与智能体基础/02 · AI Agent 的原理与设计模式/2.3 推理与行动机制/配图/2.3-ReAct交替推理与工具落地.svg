@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
+<title id="t">ReAct 交替推理与外部工具落地示意</title>
+<desc id="d">ReAct 在辨析两句含“杜鹃”的诗时，把每一步推理都锚定到外部诗库查询返回的真实观察上。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="400" fill="#ffffff"/>
+
+<!-- Column headers -->
+<text x="122" y="32" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1d5494">Thought（思考）</text>
+<text x="332" y="32" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2937">Action（行动）</text>
+<text x="526" y="32" text-anchor="middle" font-size="14.5" font-weight="600" fill="#3e4753">Observation（观察）</text>
+<path d="M24 44 L616 44" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+
+<!-- Turn 1 -->
+<text x="26" y="72" text-anchor="start" font-size="12.5" font-weight="600" fill="#64748b">第 1 轮</text>
+<rect x="26" y="80" width="184" height="68" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="118" y="106" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1d5494">先查第一句典故来源</text>
+<text x="118" y="128" text-anchor="middle" font-size="12" fill="#3e4753">核实“望帝”指鸟还是花</text>
+
+<path d="M210 114 L238 114" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="232,109 240,114 232,119" fill="#3b82d6"/>
+
+<rect x="242" y="80" width="176" height="68" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="330" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">search_allusion</text>
+<text x="330" y="128" text-anchor="middle" font-size="12" fill="#64748b">“望帝春心托杜鹃”</text>
+
+<path d="M418 114 L446 114" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="440,109 448,114 440,119" fill="#94a3b8"/>
+
+<rect x="450" y="80" width="166" height="68" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="533" y="106" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">李商隐《锦瑟》</text>
+<text x="533" y="128" text-anchor="middle" font-size="12" fill="#64748b">望帝化鹃典，指杜鹃鸟</text>
+
+<!-- Feed Obs 1 -> Thought 2 -->
+<path d="M533 148 L533 166 L118 166 L118 184" fill="none" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 3"/>
+<polygon points="113,178 118,186 123,178" fill="#3b82d6"/>
+
+<!-- Turn 2 -->
+<text x="26" y="180" text-anchor="start" font-size="12.5" font-weight="600" fill="#64748b">第 2 轮</text>
+<rect x="26" y="188" width="184" height="68" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="118" y="214" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1d5494">首句已锚定，再查次句</text>
+<text x="118" y="236" text-anchor="middle" font-size="12" fill="#3e4753">核对篇名与所咏对象</text>
+
+<path d="M210 222 L238 222" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="232,217 240,222 232,227" fill="#3b82d6"/>
+
+<rect x="242" y="188" width="176" height="68" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="330" y="214" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">search_poem</text>
+<text x="330" y="236" text-anchor="middle" font-size="12" fill="#64748b">“宣城还见杜鹃花”</text>
+
+<path d="M418 222 L446 222" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="440,217 448,222 440,227" fill="#94a3b8"/>
+
+<rect x="450" y="188" width="166" height="68" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="533" y="214" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">李白《宣城见杜鹃花》</text>
+<text x="533" y="236" text-anchor="middle" font-size="12" fill="#64748b">直写映山红，指杜鹃花</text>
+
+<!-- Feed Obs 2 -> Thought 3 -->
+<path d="M533 256 L533 276 L118 276 L118 294" fill="none" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 3"/>
+<polygon points="113,288 118,296 123,288" fill="#3b82d6"/>
+
+<!-- Turn 3: Finish -->
+<text x="26" y="290" text-anchor="start" font-size="12.5" font-weight="600" fill="#64748b">第 3 轮</text>
+<rect x="26" y="298" width="184" height="68" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="118" y="324" text-anchor="middle" font-size="13.5" font-weight="500" fill="#1d5494">两处证据齐备</text>
+<text x="118" y="346" text-anchor="middle" font-size="12" fill="#3e4753">结束循环并整理辨析</text>
+
+<path d="M210 332 L238 332" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="232,327 240,332 232,337" fill="#3b82d6"/>
+
+<rect x="242" y="298" width="374" height="68" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+<text x="429" y="324" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1d5494">Finish：输出带出处依据的辨析答案</text>
+<text x="429" y="348" text-anchor="middle" font-size="12.5" fill="#3e4753">前句用典指鸟（《锦瑟》），后句直写指花（《宣城见杜鹃花》）</text>
+</svg>

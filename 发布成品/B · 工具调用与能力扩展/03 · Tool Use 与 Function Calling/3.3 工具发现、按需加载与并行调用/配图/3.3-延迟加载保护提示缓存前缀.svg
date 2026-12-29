@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="310" viewBox="0 0 640 310" role="img" aria-labelledby="t d">
+<title id="t">延迟加载如何保护提示缓存前缀</title>
+<desc id="d">直接改动顶层工具清单会打穿提示缓存，而延迟加载把新增定义追加在历史尾部，前面缓存前缀完整保留。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="310" fill="#ffffff"/>
+
+<!-- Top row: Mutating top-level tools breaks cache -->
+<rect x="20" y="18" width="600" height="126" rx="7" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="38" y="44" font-size="13.5" font-weight="700" fill="#c84b31">反例：每轮手动增删顶层 tools 数组（前缀变动 → 缓存整体失效）</text>
+
+<rect x="38" y="62" width="176" height="58" rx="5" fill="#ffffff" stroke="#c84b31" stroke-width="1.3"/>
+<text x="126" y="87" text-anchor="middle" font-size="12" font-weight="600" fill="#c84b31">System + 变动 tools</text>
+<text x="126" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">开头内容改变</text>
+
+<path d="M214 91 L234 91" stroke="#c84b31" stroke-width="1.4"/>
+<polygon points="229,87 237,91 229,95" fill="#c84b31"/>
+
+<rect x="238" y="62" width="184" height="58" rx="5" fill="#ffffff" stroke="#c84b31" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="330" y="87" text-anchor="middle" font-size="12" font-weight="600" fill="#c84b31">多轮历史消息（失效）</text>
+<text x="330" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">缓存未命中，全量重算</text>
+
+<path d="M422 91 L442 91" stroke="#c84b31" stroke-width="1.4"/>
+<polygon points="437,87 445,91 437,95" fill="#c84b31"/>
+
+<rect x="446" y="62" width="156" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="524" y="87" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">本轮新消息</text>
+<text x="524" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">新增输入词元</text>
+
+<!-- Bottom row: Defer loading preserves prefix -->
+<rect x="20" y="162" width="600" height="130" rx="7" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="38" y="188" font-size="13.5" font-weight="700" fill="#1d5494">推荐：defer_loading 延迟加载（前缀固定 → 新工具追加到尾部）</text>
+
+<rect x="38" y="206" width="176" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="126" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5494">System + 常驻 tools</text>
+<text x="126" y="252" text-anchor="middle" font-size="10.5" fill="#1d5494">稳定不变 · 缓存命中</text>
+
+<path d="M214 237 L234 237" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="229,233 237,237 229,241" fill="#3b82d6"/>
+
+<rect x="238" y="206" width="184" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="330" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5494">已有对话历史</text>
+<text x="330" y="252" text-anchor="middle" font-size="10.5" fill="#1d5494">落盘前缀继续命中</text>
+
+<path d="M422 237 L442 237" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="437,233 445,237 437,241" fill="#3b82d6"/>
+
+<rect x="446" y="206" width="156" height="62" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="524" y="232" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">展开的新工具定义</text>
+<text x="524" y="252" text-anchor="middle" font-size="10.5" fill="#64748b">仅尾部少量未命中</text>
+</svg>

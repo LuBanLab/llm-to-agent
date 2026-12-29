@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
+<title id="t">复杂任务怎么拆解、反思和验收？</title><desc id="d">外部计划、动态重规划与事实验收</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="940" height="400" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">2.4</text>
+<path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="44" y="168" text-anchor="start" font-size="48" font-weight="600" fill="#1f2937">复杂任务怎么拆解、</text>
+<text x="43" y="256" text-anchor="start" font-size="48" font-weight="700" fill="#1f2937">反思和验收？</text>
+<text x="46" y="336" text-anchor="start" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="0.8">外部计划、动态重规划与事实验收</text>
+
+<!-- Minimalist 3-pillar pipeline -->
+<g transform="translate(536,120)">
+  <rect x="0" y="0" width="356" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="14" y="14" width="76" height="30" rx="4" fill="#eaf3fc"/>
+  <text x="52" y="35" text-anchor="middle" font-size="15" font-weight="600" fill="#1d5494">Plan</text>
+  <text x="108" y="35" text-anchor="start" font-size="17" font-weight="500" fill="#1f2937">目标拆解 · 外部计划与门禁</text>
+
+  <path d="M178 58 L178 86" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="173,80 178,89 183,80" fill="#3b82d6"/>
+
+  <rect x="0" y="90" width="356" height="58" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.8"/>
+  <rect x="14" y="104" width="76" height="30" rx="4" fill="#eaf3fc"/>
+  <text x="52" y="125" text-anchor="middle" font-size="15" font-weight="600" fill="#1d5494">Reflect</text>
+  <text x="108" y="125" text-anchor="start" font-size="17" font-weight="500" fill="#1f2937">动态重规划 · 反思纠错迭代</text>
+
+  <path d="M178 148 L178 176" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="173,170 178,179 183,170" fill="#3b82d6"/>
+
+  <rect x="0" y="180" width="356" height="58" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <rect x="14" y="194" width="76" height="30" rx="4" fill="#ffffff"/>
+  <text x="52" y="215" text-anchor="middle" font-size="15" font-weight="600" fill="#1d5494">Verify</text>
+  <text x="108" y="215" text-anchor="start" font-size="17" font-weight="600" fill="#1d5494">客观证据 · 五级完成验收</text>
+</g>
+</svg>

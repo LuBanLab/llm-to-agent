@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
+<title id="t">《从LLM到Agent》3.2 主图</title>
+<desc id="d">怎样让模型稳定输出合法的工具参数？函数契约、Strict 模式与结构化输出。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="940" height="400" fill="#f5f7fa"/>
+
+<!-- Top bar -->
+<text x="46" y="54" font-size="22" font-weight="700" fill="#1d5494" letter-spacing="1.2">从 LLM 到 Agent</text>
+<text x="894" y="54" text-anchor="end" font-size="22" font-weight="700" fill="#1d5494">3.2</text>
+<line x1="46" y1="83" x2="894" y2="83" stroke="#cbd5e1" stroke-width="1.2"/>
+
+<!-- Left title block -->
+<text x="46" y="166" font-size="44" font-weight="700" fill="#1f2937">怎样让模型稳定输出</text>
+<text x="46" y="232" font-size="44" font-weight="700" fill="#1f2937">合法的工具参数？</text>
+<text x="46" y="302" font-size="22" font-weight="600" fill="#1d5494">函数契约、Strict 模式与结构化输出</text>
+
+<!-- Right minimalist schematic -->
+<rect x="536" y="118" width="356" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="714" y="153" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">描述 · JSON Schema · @tool</text>
+
+<path d="M714 176 L714 208" stroke="#3b82d6" stroke-width="2"/>
+<polygon points="708,202 714,212 720,202" fill="#3b82d6"/>
+
+<rect x="536" y="212" width="356" height="58" rx="8" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+<text x="714" y="247" text-anchor="middle" font-size="18" font-weight="700" fill="#1d5494">strict: true  +  output_config.format</text>
+
+<path d="M714 270 L714 302" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="708,296 714,306 720,296" fill="#94a3b8"/>
+
+<rect x="536" y="306" width="356" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="714" y="338" text-anchor="middle" font-size="16" font-weight="600" fill="#3e4753">增量累积 · stop_reason · 应用层校验</text>
+</svg>

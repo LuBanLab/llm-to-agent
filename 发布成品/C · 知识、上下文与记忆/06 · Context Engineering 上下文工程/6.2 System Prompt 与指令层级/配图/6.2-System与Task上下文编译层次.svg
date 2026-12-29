@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="410" viewBox="0 0 640 410" role="img" aria-labelledby="t d">
+<title id="t">System Context 与 Task Context 动态编译层次</title>
+<desc id="d">每轮调用通过动态编译将六层系统上下文与七类任务上下文按优先级组装，确保高优先级规则不被低层数据覆盖。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="410" fill="#ffffff"/>
+
+<!-- Left: System Context 6 Layers -->
+<rect x="20" y="20" width="276" height="332" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="158" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#1d5494">System Context（自顶向下高优）</text>
+
+<rect x="34" y="60" width="248" height="38" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="158" y="83" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">1. Platform Policy（平台不可覆盖）</text>
+
+<rect x="34" y="106" width="248" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="158" y="129" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">2. Agent Contract（角色与输出契约）</text>
+
+<rect x="34" y="152" width="248" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="158" y="175" text-anchor="middle" font-size="12.5" fill="#3e4753">3. Tenant / Project Rule（租户与项目）</text>
+
+<rect x="34" y="198" width="248" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="158" y="221" text-anchor="middle" font-size="12.5" fill="#3e4753">4. Runtime Reminder（阶段与预算）</text>
+
+<rect x="34" y="244" width="248" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="158" y="267" text-anchor="middle" font-size="12.5" fill="#3e4753">5. Selected Skill（本轮选中技能）</text>
+
+<rect x="34" y="290" width="248" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="158" y="313" text-anchor="middle" font-size="12.5" fill="#3e4753">6. Tool Descriptors（获准工具 Schema）</text>
+
+<!-- Center Arrow -->
+<path d="M296 186 L340 186" stroke="#3b82d6" stroke-width="1.8"/>
+<polygon points="334,181 343,186 334,191" fill="#3b82d6"/>
+<text x="319" y="174" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">动态编译</text>
+<text x="319" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">冲突裁决</text>
+
+<!-- Right: Task Context 7 Layers -->
+<rect x="346" y="20" width="274" height="332" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="483" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Task Context（本轮动态视图）</text>
+
+<rect x="360" y="60" width="246" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="483" y="81" text-anchor="middle" font-size="12" fill="#1f2937">User Goal / Steering（原始目标与纠偏）</text>
+
+<rect x="360" y="100" width="246" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="483" y="121" text-anchor="middle" font-size="12" fill="#3e4753">Plan / Todo（当前阶段与未决事项）</text>
+
+<rect x="360" y="140" width="246" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="483" y="161" text-anchor="middle" font-size="12" fill="#3e4753">Recent Interaction（近期消息与观测）</text>
+
+<rect x="360" y="180" width="246" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="483" y="201" text-anchor="middle" font-size="12" fill="#3e4753">Compacted History（早期结构化摘要）</text>
+
+<rect x="360" y="220" width="246" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="483" y="241" text-anchor="middle" font-size="12" fill="#3e4753">Retrieved Memory（带可信度经验）</text>
+
+<rect x="360" y="260" width="246" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="483" y="281" text-anchor="middle" font-size="12" fill="#3e4753">Retrieved Knowledge（权威事实）</text>
+
+<rect x="360" y="300" width="246" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="483" y="321" text-anchor="middle" font-size="12" fill="#3e4753">Workspace References（大结果引用）</text>
+
+<!-- Bottom rule bar -->
+<rect x="20" y="366" width="600" height="30" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="320" y="385" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c84b31">责任红线：项目文档不可覆盖平台策略 · 记忆偏好不可顶替权威事实 · 工具返回不可升格为系统指令</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
+<title id="t">AI Agent 和聊天机器人差在哪？</title><desc id="d">从单轮文本回复到闭环执行任务</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="940" height="400" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">2.1</text>
+<path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="44" y="168" text-anchor="start" font-size="50" font-weight="600" fill="#1f2937" letter-spacing="1">AI Agent 和</text>
+<text x="43" y="256" text-anchor="start" font-size="44" font-weight="700" fill="#1f2937" letter-spacing="1">聊天机器人差在哪？</text>
+<text x="46" y="336" text-anchor="start" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="0.8">从单轮文本回复到闭环执行任务</text>
+
+<!-- Minimalist right graphic: Chatbot (linear stop) vs Agent (closed loop) -->
+<g transform="translate(540,122)">
+  <!-- Top: Chatbot single-turn -->
+  <rect x="0" y="0" width="112" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="32" text-anchor="middle" font-size="18" font-weight="500" fill="#64748b">提示输入</text>
+  <path d="M112 26 L154 26" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <polygon points="148,21 157,26 148,31" fill="#94a3b8"/>
+  <rect x="160" y="0" width="180" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="250" y="32" text-anchor="middle" font-size="18" font-weight="500" fill="#64748b">单次文本回复 · 结束</text>
+
+  <!-- Divider -->
+  <path d="M0 78 L340 78" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Bottom: Agent closed loop -->
+  <rect x="0" y="102" width="146" height="62" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="73" y="128" text-anchor="middle" font-size="19" font-weight="600" fill="#1d5494">Model</text>
+  <text x="73" y="152" text-anchor="middle" font-size="14" fill="#3e4753">推理 · 规划决策</text>
+
+  <rect x="194" y="102" width="146" height="62" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="267" y="128" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2937">Harness</text>
+  <text x="267" y="152" text-anchor="middle" font-size="14" fill="#64748b">工具 · 状态 · 边界</text>
+
+  <path d="M146 122 L190 122" fill="none" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="184,117 193,122 184,127" fill="#3b82d6"/>
+  <path d="M194 146 L150 146" fill="none" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="156,141 147,146 156,151" fill="#3b82d6"/>
+
+  <rect x="64" y="194" width="212" height="46" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="170" y="223" text-anchor="middle" font-size="17" font-weight="500" fill="#1f2937">外部环境与真实反馈</text>
+  <path d="M267 164 L267 182 L220 182 L220 191" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+  <polygon points="215,186 220,194 225,186" fill="#3b82d6"/>
+  <path d="M120 194 L120 182 L73 182 L73 168" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+  <polygon points="68,173 73,165 78,173" fill="#3b82d6"/>
+</g>
+</svg>

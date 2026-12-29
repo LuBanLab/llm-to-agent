@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">上下文工程组件与四动作</title>
+<desc id="d">上下文工程统筹指令、知识与工具三类来源，经写、选、压、隔四个动作动态组装进有限上下文窗口。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="380" fill="#ffffff"/>
+
+<!-- Left column: 3 Context Types -->
+<text x="104" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">三类候选上下文来源</text>
+
+<rect x="20" y="44" width="168" height="84" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="104" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">指令上下文</text>
+<text x="104" y="90" text-anchor="middle" font-size="11.5" fill="#3e4753">系统提示 · 用户目标</text>
+<text x="104" y="109" text-anchor="middle" font-size="11.5" fill="#64748b">少样本示例 · 格式约束</text>
+
+<rect x="20" y="148" width="168" height="84" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="104" y="172" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">知识上下文</text>
+<text x="104" y="194" text-anchor="middle" font-size="11.5" fill="#3e4753">企业知识库（RAG）</text>
+<text x="104" y="213" text-anchor="middle" font-size="11.5" fill="#64748b">历史记忆 · 实时事实</text>
+
+<rect x="20" y="252" width="168" height="84" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="104" y="276" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">工具上下文</text>
+<text x="104" y="298" text-anchor="middle" font-size="11.5" fill="#3e4753">工具 Schema 定义</text>
+<text x="104" y="317" text-anchor="middle" font-size="11.5" fill="#64748b">调用状态 · 执行返回</text>
+
+<!-- Arrows Left -> Middle -->
+<path d="M188 86 L226 150" stroke="#94a3b8" stroke-width="1.4" fill="none"/>
+<polygon points="220,148 228,153 227,144" fill="#94a3b8"/>
+<path d="M188 190 L224 190" stroke="#3b82d6" stroke-width="1.6" fill="none"/>
+<polygon points="218,185 227,190 218,195" fill="#3b82d6"/>
+<path d="M188 294 L226 230" stroke="#94a3b8" stroke-width="1.4" fill="none"/>
+<polygon points="227,236 228,227 220,232" fill="#94a3b8"/>
+
+<!-- Middle column: 4 Actions -->
+<rect x="230" y="44" width="176" height="292" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="318" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1d5494">上下文工程四动作</text>
+
+<rect x="244" y="86" width="148" height="50" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="318" y="107" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">写入（Write）</text>
+<text x="318" y="125" text-anchor="middle" font-size="11" fill="#64748b">关键状态落窗外防丢失</text>
+
+<rect x="244" y="146" width="148" height="50" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="318" y="167" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">选择（Select）</text>
+<text x="318" y="185" text-anchor="middle" font-size="11" fill="#3e4753">按相关性与权限精准拉取</text>
+
+<rect x="244" y="206" width="148" height="50" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="318" y="227" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">压缩（Compress）</text>
+<text x="318" y="245" text-anchor="middle" font-size="11" fill="#64748b">摘要与修剪防词元过载</text>
+
+<rect x="244" y="266" width="148" height="50" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="318" y="287" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">隔离（Isolate）</text>
+<text x="318" y="305" text-anchor="middle" font-size="11" fill="#64748b">子代理与沙箱防冲突</text>
+
+<!-- Arrow Middle -> Right -->
+<path d="M406 190 L446 190" stroke="#3b82d6" stroke-width="1.8" fill="none"/>
+<polygon points="440,185 449,190 440,195" fill="#3b82d6"/>
+
+<!-- Right column: Finite Context Window -->
+<text x="536" y="28" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">本轮模型输入视图</text>
+<rect x="452" y="44" width="168" height="292" rx="6" fill="#f7f9fc" stroke="#1f2937" stroke-width="1.5"/>
+<text x="536" y="70" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">有限上下文窗口</text>
+<text x="536" y="88" text-anchor="middle" font-size="11" fill="#64748b">高信号密度 · 预算受控</text>
+
+<rect x="466" y="102" width="140" height="36" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="536" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">系统规范 + 最小工具集</text>
+
+<rect x="466" y="146" width="140" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="536" y="168" text-anchor="middle" font-size="12" fill="#3e4753">任务状态 + 轻量化引用</text>
+
+<rect x="466" y="190" width="140" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="536" y="212" text-anchor="middle" font-size="12" fill="#3e4753">精选证据 + 近期轮次</text>
+
+<rect x="466" y="234" width="140" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="536" y="256" text-anchor="middle" font-size="12" fill="#3e4753">当前查询与输出要求</text>
+
+<rect x="466" y="280" width="140" height="40" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="536" y="304" text-anchor="middle" font-size="12" fill="#64748b">预留思考与输出余量</text>
+
+<text x="320" y="362" text-anchor="middle" font-size="11.5" fill="#64748b">提示工程处理单轮静态指令；上下文工程统筹多轮动态信息装配与预算分配</text>
+</svg>

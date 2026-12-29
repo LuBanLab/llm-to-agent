@@ -430,6 +430,15 @@ def render(source):
     normalize_li_for_wechat(doc)
     state = {'img_count': 0, 'lead_done': False, 'seen_h2': False}
     style_tree(doc, source.parent, state)
+    # Keep the separator and technical term together on narrow screens.
+    for heading in doc.iter('h3'):
+        if len(heading) or not re.match(r'^\d+\.\d+ ', heading.text or ''):
+            continue
+        question, sep, term = heading.text.partition('——')
+        if sep and term:
+            heading.text = question
+            label = ET.SubElement(heading, 'span', style='display:inline-block;max-width:100%;overflow-wrap:anywhere;')
+            label.text = '——' + term
     body = ''.join(ET.tostring(node, encoding='unicode', method='html') for node in doc)
 
     img_cnt = state['img_count']

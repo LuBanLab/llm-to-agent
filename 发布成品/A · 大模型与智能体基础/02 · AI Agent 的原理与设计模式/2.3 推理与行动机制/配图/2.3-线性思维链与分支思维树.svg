@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="t d">
+<title id="t">思维链（CoT）与思维树（ToT）路径对比</title>
+<desc id="d">思维链沿单条路径顺序推进，思维树则在关键节点展开多条分支，通过状态评估剪枝并回溯到正确路径。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="420" fill="#ffffff"/>
+
+<!-- Top: CoT linear -->
+<text x="28" y="34" text-anchor="start" font-size="15" font-weight="600" fill="#1f2937">思维链（CoT）：单条路径顺序推导</text>
+<rect x="28" y="48" width="112" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="84" y="77" text-anchor="middle" font-size="14" font-weight="500" fill="#1f2937">输入问题</text>
+
+<path d="M140 72 L166 72" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="160,67 168,72 160,77" fill="#94a3b8"/>
+
+<rect x="170" y="48" width="112" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="226" y="77" text-anchor="middle" font-size="14" font-weight="500" fill="#1f2937">推理步骤 1</text>
+
+<path d="M282 72 L308 72" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="302,67 310,72 302,77" fill="#94a3b8"/>
+
+<rect x="312" y="48" width="112" height="48" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="368" y="77" text-anchor="middle" font-size="14" font-weight="500" fill="#1f2937">推理步骤 2</text>
+
+<path d="M424 72 L450 72" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="444,67 452,72 444,77" fill="#94a3b8"/>
+
+<rect x="454" y="48" width="158" height="48" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="533" y="77" text-anchor="middle" font-size="14" font-weight="600" fill="#1d5494">直接落到结论</text>
+
+<text x="320" y="114" text-anchor="middle" font-size="12.5" fill="#64748b">特点：线性推进、开销可控；但前一步走偏后难以回退</text>
+
+<!-- Divider -->
+<path d="M28 134 L612 134" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+<!-- Bottom: ToT branching -->
+<text x="28" y="162" text-anchor="start" font-size="15" font-weight="600" fill="#1d5494">思维树（ToT）：生成候选分支 → 状态评估 → 剪枝与回溯</text>
+
+<!-- Root -->
+<rect x="172" y="176" width="296" height="44" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="320" y="203" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">条件：含“明月” · 唐代 · 五言律诗</text>
+
+<!-- Branch connectors -->
+<path d="M240 220 L118 254" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M320 220 L320 254" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M400 220 L522 254" fill="none" stroke="#3b82d6" stroke-width="1.8"/>
+
+<!-- Branch 1: Pruned -->
+<rect x="28" y="256" width="180" height="62" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="118" y="281" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">曹植《七哀诗》</text>
+<text x="118" y="303" text-anchor="middle" font-size="12" fill="#c84b31">明月照高楼 · 魏晋 → 剪枝</text>
+
+<!-- Branch 2: Pruned -->
+<rect x="230" y="256" width="180" height="62" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="320" y="281" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">王安石《泊船瓜洲》</text>
+<text x="320" y="303" text-anchor="middle" font-size="12" fill="#c84b31">宋代七绝 · 不符 → 剪枝</text>
+
+<!-- Branch 3: Selected -->
+<rect x="432" y="256" width="180" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+<text x="522" y="281" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">王维《山居秋暝》</text>
+<text x="522" y="303" text-anchor="middle" font-size="12" fill="#3e4753">明月松间照 · 评估通过</text>
+
+<!-- Continue down from Branch 3 -->
+<path d="M522 318 L522 348" fill="none" stroke="#3b82d6" stroke-width="1.8"/>
+<polygon points="517,342 522,351 527,342" fill="#3b82d6"/>
+
+<rect x="382" y="352" width="230" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="497" y="374" text-anchor="middle" font-size="14" font-weight="600" fill="#1d5494">继续展开核验山居意象</text>
+<text x="497" y="393" text-anchor="middle" font-size="12" fill="#3e4753">确定最优路径并输出结果</text>
+
+<!-- Backtrack note on left -->
+<rect x="28" y="352" width="326" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="191" y="374" text-anchor="middle" font-size="13" font-weight="500" fill="#3e4753">搜索策略：BFS（逐层齐推）或 DFS（深挖遇阻回溯）</text>
+<text x="191" y="393" text-anchor="middle" font-size="12" fill="#64748b">多路探索提升解谜准度，但算力与延迟成倍增长</text>
+</svg>

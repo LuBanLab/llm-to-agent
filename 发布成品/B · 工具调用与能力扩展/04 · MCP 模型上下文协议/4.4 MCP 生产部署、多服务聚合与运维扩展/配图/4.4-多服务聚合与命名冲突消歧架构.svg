@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="370" viewBox="0 0 640 370" role="img" aria-labelledby="t d">
+<title id="t">多 MCP 服务器聚合与同名工具消歧容错架构</title>
+<desc id="d">展示 ClientSessionGroup 通过 component_name_hook 消解多台服务器的同名工具冲突，以及 MCPServerManager 自动剔除故障节点并支持串行重连</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="370" fill="#ffffff"/>
+
+<!-- 上半：ClientSessionGroup 命名消歧 -->
+<rect x="20" y="18" width="600" height="176" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="34" y="40" font-size="12.5" font-weight="700" fill="#1d5494">方案 A · ClientSessionGroup：统一视图与 component_name_hook 命名消歧</text>
+
+<rect x="34" y="56" width="166" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="117" y="77" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">古籍版本库 Server</text>
+<text x="117" y="96" text-anchor="middle" font-size="10.5" fill="#c84b31">暴露工具：search</text>
+
+<rect x="34" y="122" width="166" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="117" y="143" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">典故辞典 Server</text>
+<text x="117" y="162" text-anchor="middle" font-size="10.5" fill="#c84b31">暴露工具：search（重名）</text>
+
+<line x1="200" y1="82" x2="246" y2="110" stroke="#3b82d6" stroke-width="1.4"/>
+<line x1="200" y1="148" x2="246" y2="120" stroke="#3b82d6" stroke-width="1.4"/>
+<polygon points="244,111 252,115 244,119" fill="#3b82d6"/>
+
+<rect x="254" y="64" width="162" height="102" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="335" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5494">component_name_hook</text>
+<text x="335" y="110" text-anchor="middle" font-size="10.5" fill="#3e4753">改写组内本地字典键：</text>
+<text x="335" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">Editions.search</text>
+<text x="335" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">Allusions.search</text>
+
+<line x1="416" y1="115" x2="444" y2="115" stroke="#3b82d6" stroke-width="1.4"/>
+<polygon points="442,111 450,115 442,119" fill="#3b82d6"/>
+
+<rect x="452" y="64" width="154" height="102" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="529" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2937">自动路由转发</text>
+<text x="529" y="110" text-anchor="middle" font-size="10.5" fill="#3e4753">线路仍发原名 "search"</text>
+<text x="529" y="130" text-anchor="middle" font-size="10.5" fill="#64748b">前缀不离开本地进程</text>
+<text x="529" y="149" text-anchor="middle" font-size="10.5" fill="#64748b">走经典 initialize 握手</text>
+
+<!-- 下半：MCPServerManager 生命周期容错 -->
+<rect x="20" y="210" width="600" height="142" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="34" y="232" font-size="12.5" font-weight="700" fill="#1f2937">方案 B · MCPServerManager：多服务生命周期管理与故障自动隔离</text>
+
+<rect x="34" y="248" width="176" height="88" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="122" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d5494">active_servers</text>
+<text x="122" y="290" text-anchor="middle" font-size="10.5" fill="#3e4753">仅把建连成功的节点</text>
+<text x="122" y="308" text-anchor="middle" font-size="10.5" fill="#3e4753">交给智能体调用</text>
+<text x="122" y="325" text-anchor="middle" font-size="10" fill="#64748b">重复对象自动去重</text>
+
+<rect x="226" y="248" width="180" height="88" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="316" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c84b31">failed_servers &amp; errors</text>
+<text x="316" y="290" text-anchor="middle" font-size="10.5" fill="#3e4753">drop_failed_servers=True</text>
+<text x="316" y="308" text-anchor="middle" font-size="10.5" fill="#3e4753">单点故障不拖垮整体</text>
+<text x="316" y="325" text-anchor="middle" font-size="10" fill="#c84b31">strict=True 可遇错即停</text>
+
+<rect x="422" y="248" width="184" height="88" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="514" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2937">串行生命周期控制</text>
+<text x="514" y="290" text-anchor="middle" font-size="10.5" fill="#3e4753">connect / reconnect / cleanup</text>
+<text x="514" y="308" text-anchor="middle" font-size="10.5" fill="#3e4753">排队串行，防并发冲突</text>
+<text x="514" y="325" text-anchor="middle" font-size="10" fill="#64748b">默认超时 10s（拒 0 值）</text>
+</svg>

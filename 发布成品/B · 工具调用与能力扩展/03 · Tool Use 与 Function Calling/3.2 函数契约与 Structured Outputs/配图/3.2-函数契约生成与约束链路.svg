@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">函数契约自动生成与约束链路</title>
+<desc id="d">Python 函数的签名、文档字符串与 Pydantic 约束经自动解析生成 JSON Schema，再与示例一并注入提示与校验层。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="330" fill="#ffffff"/>
+
+<!-- Left column: Python Source Inputs -->
+<rect x="20" y="24" width="178" height="282" rx="7" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="109" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Python 工具源码</text>
+
+<rect x="34" y="68" width="150" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="109" y="92" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">函数名与类型注解</text>
+<text x="109" y="112" text-anchor="middle" font-size="11" fill="#64748b">inspect 提取签名</text>
+
+<rect x="34" y="140" width="150" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="109" y="164" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">Docstring 详细描述</text>
+<text x="109" y="184" text-anchor="middle" font-size="11" fill="#64748b">griffe 解析参数说明</text>
+
+<rect x="34" y="212" width="150" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="109" y="236" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">Pydantic Field 约束</text>
+<text x="109" y="256" text-anchor="middle" font-size="11" fill="#64748b">范围 · 枚举 · Annotated</text>
+
+<text x="109" y="294" text-anchor="middle" font-size="11" fill="#64748b">@tool 放在最外层</text>
+
+<!-- Arrow 1 -->
+<path d="M198 165 L234 165" stroke="#3b82d6" stroke-width="1.8"/>
+<polygon points="228,160 238,165 228,170" fill="#3b82d6"/>
+
+<!-- Middle column: Standardized Contract -->
+<rect x="238" y="42" width="176" height="246" rx="7" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="326" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1d5494">标准化函数契约</text>
+
+<rect x="252" y="88" width="148" height="48" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="326" y="109" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">name + description</text>
+<text x="326" y="126" text-anchor="middle" font-size="10.5" fill="#3e4753">命名空间 · 3–4+ 句边界</text>
+
+<rect x="252" y="148" width="148" height="48" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="326" y="169" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">input_schema</text>
+<text x="326" y="186" text-anchor="middle" font-size="10.5" fill="#3e4753">JSON Schema 参数规范</text>
+
+<rect x="252" y="208" width="148" height="48" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="326" y="229" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">input_examples（可选）</text>
+<text x="326" y="246" text-anchor="middle" font-size="10.5" fill="#64748b">单条约 100–200 词元</text>
+
+<text x="326" y="276" text-anchor="middle" font-size="10.5" fill="#1d5494">pydantic 自动导出</text>
+
+<!-- Arrows 2a & 2b -->
+<path d="M414 122 L450 100" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="443,98 453,98 448,107" fill="#3b82d6"/>
+
+<path d="M414 208 L450 230" stroke="#1f2937" stroke-width="1.5"/>
+<polygon points="448,223 453,232 443,232" fill="#1f2937"/>
+
+<!-- Right column: Two consumers -->
+<rect x="454" y="42" width="166" height="106" rx="7" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="537" y="70" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2937">模型侧系统提示</text>
+<text x="537" y="96" text-anchor="middle" font-size="11.5" fill="#3e4753">拼入工具清单与规则</text>
+<text x="537" y="116" text-anchor="middle" font-size="11.5" fill="#3e4753">指导选工具与填参数</text>
+<text x="537" y="135" text-anchor="middle" font-size="10.5" fill="#64748b">不裁剪字符串空格</text>
+
+<rect x="454" y="182" width="166" height="106" rx="7" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="537" y="210" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2937">应用侧运行时校验</text>
+<text x="537" y="236" text-anchor="middle" font-size="11.5" fill="#3e4753">拦下缺参、错类型</text>
+<text x="537" y="256" text-anchor="middle" font-size="11.5" fill="#3e4753">上下文注入与超时追踪</text>
+<text x="537" y="275" text-anchor="middle" font-size="10.5" fill="#64748b">直调 __wrapped__ 会绕过</text>
+</svg>

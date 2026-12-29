@@ -1,3 +1,0 @@
-- [[12.1 · 可观测性底座：OpenTelemetry 与三支柱]]
-- [[12.2 · Agent Trajectory 执行轨迹与归因]]
-- [[12.3 · Token、延迟与成本分析]]

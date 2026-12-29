@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
+<title id="t">《从LLM到Agent》3.3 转发图</title>
+<desc id="d">工具多了挑花眼，怎么按需加载和并行调用？工具搜索、延迟加载与并发编排。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="600" height="600" fill="#f5f7fa"/>
+
+<!-- Top bar -->
+<text x="44" y="54" font-size="22" font-weight="700" fill="#1d5494" letter-spacing="1.2">从 LLM 到 Agent</text>
+<text x="556" y="54" text-anchor="end" font-size="22" font-weight="700" fill="#1d5494">3.3</text>
+<line x1="44" y1="83" x2="556" y2="83" stroke="#cbd5e1" stroke-width="1.2"/>
+
+<!-- Center title -->
+<text x="300" y="156" text-anchor="middle" font-size="38" font-weight="700" fill="#1f2937">工具多了挑花眼，怎么</text>
+<text x="300" y="214" text-anchor="middle" font-size="38" font-weight="700" fill="#1f2937">按需加载和并行调用？</text>
+<text x="300" y="270" text-anchor="middle" font-size="21" font-weight="600" fill="#1d5494">工具搜索、延迟加载与并发编排</text>
+
+<!-- Bottom minimalist schematic -->
+<rect x="96" y="314" width="408" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="300" y="349" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">百级工具目录（defer_loading）</text>
+
+<path d="M300 372 L300 406" stroke="#3b82d6" stroke-width="2"/>
+<polygon points="294,400 300,410 306,400" fill="#3b82d6"/>
+
+<rect x="96" y="410" width="408" height="58" rx="8" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+<text x="300" y="445" text-anchor="middle" font-size="18" font-weight="700" fill="#1d5494">按需搜索 3–5 个 · 保缓存前缀</text>
+
+<path d="M210 468 L210 500" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="204,494 210,504 216,494" fill="#94a3b8"/>
+<path d="M390 468 L390 500" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="384,494 390,504 396,494" fill="#94a3b8"/>
+
+<rect x="96" y="504" width="194" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="193" y="536" text-anchor="middle" font-size="16" font-weight="600" fill="#3e4753">串行依赖编排</text>
+
+<rect x="310" y="504" width="194" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="407" y="536" text-anchor="middle" font-size="16" font-weight="600" fill="#3e4753">单轮并行调用</text>
+</svg>

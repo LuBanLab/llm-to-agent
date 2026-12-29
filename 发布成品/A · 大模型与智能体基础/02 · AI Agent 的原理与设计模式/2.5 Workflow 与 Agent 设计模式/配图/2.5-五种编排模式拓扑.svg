@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" role="img" aria-labelledby="t d">
+<title id="t">五种核心编排模式拓扑示意</title>
+<desc id="d">五种主流编排模式分别对应线性串联、并行扇出聚合、条件路由分派、控制权交接和迭代评审循环。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="440" fill="#ffffff"/>
+
+<!-- Row 1: Sequential -->
+<rect x="24" y="16" width="592" height="72" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="42" y="44" font-size="14.5" font-weight="600" fill="#1f2937">1 顺序编排</text>
+<text x="42" y="68" font-size="12" fill="#64748b">线性管道 · 前后依赖</text>
+<rect x="196" y="32" width="84" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="238" y="56" text-anchor="middle" font-size="13" font-weight="500" fill="#1f2937">提取诗句</text>
+<path d="M280 51 L310 51" stroke="#3b82d6" stroke-width="1.5"/><polygon points="304,46 312,51 304,56" fill="#3b82d6"/>
+<rect x="314" y="32" width="84" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="356" y="56" text-anchor="middle" font-size="13" font-weight="500" fill="#1f2937">核对底本</text>
+<path d="M398 51 L428 51" stroke="#3b82d6" stroke-width="1.5"/><polygon points="422,46 430,51 422,56" fill="#3b82d6"/>
+<rect x="432" y="32" width="84" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="474" y="56" text-anchor="middle" font-size="13" font-weight="500" fill="#1f2937">生成校注</text>
+<path d="M516 51 L542 51" stroke="#3b82d6" stroke-width="1.5"/><polygon points="536,46 544,51 536,56" fill="#3b82d6"/>
+<rect x="546" y="32" width="56" height="38" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="574" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">排版</text>
+
+<!-- Row 2: Concurrent -->
+<rect x="24" y="100" width="592" height="78" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="42" y="130" font-size="14.5" font-weight="600" fill="#1f2937">2 并发编排</text>
+<text x="42" y="154" font-size="12" fill="#64748b">扇出并行 · 汇总合并</text>
+<rect x="196" y="121" width="66" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="229" y="144" text-anchor="middle" font-size="13" font-weight="500" fill="#1f2937">扇出</text>
+<path d="M262 132 L318 118" stroke="#3b82d6" stroke-width="1.4"/>
+<path d="M262 139 L318 139" stroke="#3b82d6" stroke-width="1.4"/>
+<path d="M262 146 L318 160" stroke="#3b82d6" stroke-width="1.4"/>
+<rect x="320" y="107" width="128" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="384" y="121" text-anchor="middle" font-size="11.5" fill="#3e4753">格律校对（并行）</text>
+<rect x="320" y="129" width="128" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="384" y="143" text-anchor="middle" font-size="11.5" fill="#3e4753">典故检索（并行）</text>
+<rect x="320" y="151" width="128" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="384" y="165" text-anchor="middle" font-size="11.5" fill="#3e4753">异文比对（并行）</text>
+<path d="M448 118 L506 132" stroke="#3b82d6" stroke-width="1.4"/>
+<path d="M448 139 L506 139" stroke="#3b82d6" stroke-width="1.4"/>
+<path d="M448 160 L506 146" stroke="#3b82d6" stroke-width="1.4"/>
+<rect x="510" y="121" width="92" height="36" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="556" y="144" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">聚合仲裁</text>
+
+<!-- Row 3: Coordinator / Routing -->
+<rect x="24" y="190" width="592" height="72" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="42" y="218" font-size="14.5" font-weight="600" fill="#1f2937">3 协调器路由</text>
+<text x="42" y="242" font-size="12" fill="#64748b">按意图分派 · 保持总控</text>
+<rect x="196" y="207" width="102" height="38" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="247" y="231" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">协调器</text>
+<path d="M298 220 L358 208" stroke="#3b82d6" stroke-width="1.5"/>
+<path d="M298 226 L358 226" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path d="M298 232 L358 244" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3"/>
+<rect x="362" y="198" width="98" height="22" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="411" y="213" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">唐诗代理</text>
+<rect x="362" y="224" width="98" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="411" y="242" text-anchor="middle" font-size="11.5" fill="#64748b">宋词 / 残卷代理</text>
+<path d="M460 209 L508 226" stroke="#3b82d6" stroke-width="1.5"/>
+<rect x="510" y="207" width="92" height="38" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="556" y="231" text-anchor="middle" font-size="13" font-weight="500" fill="#1f2937">返回汇总</text>
+
+<!-- Row 4: Handoff -->
+<rect x="24" y="274" width="592" height="72" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="42" y="302" font-size="14.5" font-weight="600" fill="#1f2937">4 控制权交接</text>
+<text x="42" y="326" font-size="12" fill="#64748b">整段移交 · 专家接管</text>
+<rect x="196" y="291" width="102" height="38" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="247" y="315" text-anchor="middle" font-size="13" font-weight="500" fill="#1f2937">初审代理</text>
+<path d="M298 310 L356 310" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="350,305 358,310 350,315" fill="#3b82d6"/>
+<text x="328" y="302" text-anchor="middle" font-size="11" fill="#1d5494">移交全权</text>
+<rect x="360" y="291" width="118" height="38" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="419" y="315" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">典故考据代理</text>
+<path d="M478 310 L508 310" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="502,305 510,310 502,315" fill="#3b82d6"/>
+<rect x="512" y="291" width="90" height="38" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="557" y="315" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">直接交付</text>
+
+<!-- Row 5: Review / Loop -->
+<rect x="24" y="358" width="592" height="70" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="42" y="386" font-size="14.5" font-weight="600" fill="#1f2937">5 评审迭代循环</text>
+<text x="42" y="410" font-size="12" fill="#64748b">制作-检查 · 设上限</text>
+<rect x="196" y="370" width="112" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="252" y="393" text-anchor="middle" font-size="13" font-weight="500" fill="#1f2937">制作者起草</text>
+<path d="M308 388 L352 388" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="346,383 354,388 346,393" fill="#3b82d6"/>
+<rect x="356" y="370" width="112" height="36" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="412" y="393" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">检查者评审</text>
+<path d="M412 406 L412 420 L252 420 L252 409" fill="none" stroke="#c84b31" stroke-width="1.3" stroke-dasharray="3 2"/>
+<polygon points="248,414 252,407 256,414" fill="#c84b31"/>
+<text x="332" y="417" text-anchor="middle" font-size="11" fill="#c84b31">未通过 · 退回修订</text>
+<path d="M468 388 L508 388" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="502,383 510,388 502,393" fill="#3b82d6"/>
+<rect x="512" y="370" width="90" height="36" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="557" y="393" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">批准输出</text>
+</svg>

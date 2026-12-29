@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="t d">
+<title id="t">信息资产治理边界与渐进式披露分层</title>
+<desc id="d">记忆、企业知识、技能包与任务状态各自独立治理，经渐进式披露按权限与当前阶段注入上下文。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="390" fill="#ffffff"/>
+
+<!-- Top row: 4 Asset Stores -->
+<rect x="18" y="20" width="144" height="96" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="90" y="44" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">任务状态 / 工作区</text>
+<text x="90" y="65" text-anchor="middle" font-size="11.5" fill="#3e4753">当前补丁 · 待办清单</text>
+<text x="90" y="83" text-anchor="middle" font-size="11.5" fill="#64748b">仅服务当前任务</text>
+<text x="90" y="102" text-anchor="middle" font-size="11" fill="#1d5494">需精确状态恢复</text>
+
+<rect x="172" y="20" width="144" height="96" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="244" y="44" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">记忆（Memory）</text>
+<text x="244" y="65" text-anchor="middle" font-size="11.5" fill="#3e4753">工作 / 情景 / 语义 / 程序</text>
+<text x="244" y="83" text-anchor="middle" font-size="11.5" fill="#64748b">历史经验与偏好</text>
+<text x="244" y="102" text-anchor="middle" font-size="11" fill="#1d5494">写入需防推测污染</text>
+
+<rect x="326" y="20" width="144" height="96" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="398" y="44" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">企业知识</text>
+<text x="398" y="65" text-anchor="middle" font-size="11.5" fill="#3e4753">权威制度 · 古籍体例</text>
+<text x="398" y="83" text-anchor="middle" font-size="11.5" fill="#64748b">内容所有者维护</text>
+<text x="398" y="102" text-anchor="middle" font-size="11" fill="#1d5494">带版本、时效与 ACL</text>
+
+<rect x="480" y="20" width="142" height="96" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="551" y="44" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">技能包（Skill）</text>
+<text x="551" y="65" text-anchor="middle" font-size="11.5" fill="#3e4753">指令 · 脚本 · 模板</text>
+<text x="551" y="83" text-anchor="middle" font-size="11.5" fill="#64748b">已验证可复用方法</text>
+<text x="551" y="102" text-anchor="middle" font-size="11" fill="#1d5494">版本化受控发布</text>
+
+<!-- Converging arrows to Governance Gate -->
+<path d="M90 116 L90 148 M244 116 L244 148 M398 116 L398 148 M551 116 L551 148" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="85,142 90,151 95,142" fill="#94a3b8"/>
+<polygon points="239,142 244,151 249,142" fill="#94a3b8"/>
+<polygon points="393,142 398,151 403,142" fill="#94a3b8"/>
+<polygon points="546,142 551,151 556,142" fill="#3b82d6"/>
+
+<!-- Middle Bar: Permission & Trust Gate -->
+<rect x="18" y="154" width="604" height="44" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="320" y="181" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">先租户与用户权限过滤 → 标明来源与可信度 → 拒绝未验证推测混入事实</text>
+
+<!-- Arrow down to Progressive Disclosure -->
+<path d="M320 198 L320 226" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="315,220 320,229 325,220" fill="#3b82d6"/>
+
+<!-- Bottom Box: 3-Stage Progressive Disclosure -->
+<rect x="18" y="232" width="604" height="136" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="320" y="256" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">三层渐进式披露与即时（JIT）按需入窗</text>
+
+<rect x="36" y="272" width="174" height="78" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="123" y="295" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">1 发现层（轻引用）</text>
+<text x="123" y="316" text-anchor="middle" font-size="11.5" fill="#3e4753">仅露名称、简介、路径</text>
+<text x="123" y="335" text-anchor="middle" font-size="11" fill="#64748b">适用条件与主要风险</text>
+
+<path d="M210 311 L232 311" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="226,306 235,311 226,316" fill="#3b82d6"/>
+
+<rect x="236" y="272" width="174" height="78" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="323" y="295" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">2 选择层（校验清单）</text>
+<text x="323" y="316" text-anchor="middle" font-size="11.5" fill="#3e4753">核对任务、权限、环境</text>
+<text x="323" y="335" text-anchor="middle" font-size="11" fill="#1d5494">按需加载完整 Manifest</text>
+
+<path d="M410 311 L432 311" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="426,306 435,311 426,316" fill="#3b82d6"/>
+
+<rect x="436" y="272" width="168" height="78" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="520" y="295" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">3 执行层（局部取回）</text>
+<text x="520" y="316" text-anchor="middle" font-size="11.5" fill="#3e4753">按步读详细指令与脚本</text>
+<text x="520" y="335" text-anchor="middle" font-size="11" fill="#64748b">确定性动作受权限契约约束</text>
+</svg>

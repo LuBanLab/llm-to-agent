@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
+<title id="t">思维链、思维树和 ReAct 差在哪？</title><desc id="d">线性推导、分支回溯与工具交替</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="600" height="600" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="556" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">2.3</text>
+<path d="M44 83L556 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="300" y="156" text-anchor="middle" font-size="46" font-weight="600" fill="#1f2937">思维链、思维树和</text>
+<text x="300" y="236" text-anchor="middle" font-size="48" font-weight="700" fill="#1f2937">ReAct 差在哪？</text>
+<text x="300" y="296" text-anchor="middle" font-size="24" font-weight="500" fill="#1d5494">线性推导、分支回溯与工具交替</text>
+
+<g transform="translate(112,334)">
+  <text x="0" y="24" font-size="17" font-weight="600" fill="#64748b">CoT</text>
+  <circle cx="96" cy="18" r="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M105 18 L175 18" stroke="#94a3b8" stroke-width="1.8"/>
+  <circle cx="184" cy="18" r="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M193 18 L263 18" stroke="#94a3b8" stroke-width="1.8"/>
+  <circle cx="272" cy="18" r="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M281 18 L342 18" stroke="#94a3b8" stroke-width="1.8"/>
+  <rect x="344" y="7" width="22" height="22" rx="4" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.8"/>
+
+  <text x="0" y="100" font-size="17" font-weight="600" fill="#1f2937">ToT</text>
+  <circle cx="96" cy="94" r="9" fill="#ffffff" stroke="#3b82d6" stroke-width="1.8"/>
+  <path d="M105 90 L175 68" stroke="#cbd5e1" stroke-width="1.6"/>
+  <path d="M105 94 L175 94" stroke="#3b82d6" stroke-width="1.8"/>
+  <path d="M105 98 L175 120" stroke="#cbd5e1" stroke-width="1.6"/>
+  <circle cx="184" cy="66" r="8" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+  <circle cx="184" cy="94" r="9" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <circle cx="184" cy="122" r="8" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+  <path d="M193 94 L263 94" stroke="#3b82d6" stroke-width="1.8"/>
+  <circle cx="272" cy="94" r="9" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <path d="M281 94 L342 94" stroke="#3b82d6" stroke-width="1.8"/>
+  <rect x="344" y="83" width="22" height="22" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+
+  <text x="0" y="186" font-size="17" font-weight="600" fill="#1d5494">ReAct</text>
+  <rect x="86" y="160" width="76" height="38" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="124" y="184" text-anchor="middle" font-size="15" font-weight="600" fill="#1d5494">思考</text>
+  <path d="M162 179 L194 179" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="189,174 197,179 189,184" fill="#3b82d6"/>
+  <rect x="198" y="160" width="76" height="38" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="236" y="184" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">工具</text>
+  <path d="M274 179 L306 179" stroke="#3b82d6" stroke-width="1.8"/>
+  <polygon points="301,174 309,179 301,184" fill="#3b82d6"/>
+  <rect x="310" y="160" width="66" height="38" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="343" y="184" text-anchor="middle" font-size="15" font-weight="500" fill="#3e4753">观察</text>
+  <path d="M343 198 L343 220 L124 220 L124 202" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+  <polygon points="119,207 124,199 129,207" fill="#3b82d6"/>
+</g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+<title id="t">稳定内核、拦截挂钩与状态持久化</title>
+<desc id="d">稳定内核在模型调用和工具执行前后暴露拦截点，由中间件统一执行权限、预算与状态持久化。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="360" fill="#ffffff"/>
+
+<!-- Main execution spine -->
+<rect x="24" y="34" width="592" height="176" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="42" y="59" text-anchor="start" font-size="15" font-weight="600" fill="#1f2937">单轮执行链路与可插拔拦截点（Hooks / Middleware）</text>
+
+<!-- Row 1: Input -> pre_model -> Model -> post_model -->
+<rect x="42" y="76" width="84" height="44" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="84" y="103" text-anchor="middle" font-size="13.5" font-weight="600" fill="#3e4753">input</text>
+
+<path d="M126 98 L148 98" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="142,93 150,98 142,103" fill="#94a3b8"/>
+
+<rect x="150" y="76" width="126" height="44" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="213" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">pre_model_call</text>
+<text x="213" y="113" text-anchor="middle" font-size="11.5" fill="#3e4753">预算 · 工具筛选</text>
+
+<path d="M276 98 L298 98" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="292,93 300,98 292,103" fill="#3b82d6"/>
+
+<rect x="300" y="76" width="132" height="44" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.8"/>
+<text x="366" y="103" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Model 调用</text>
+
+<path d="M432 98 L454 98" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="448,93 456,98 448,103" fill="#3b82d6"/>
+
+<rect x="456" y="76" width="140" height="44" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="526" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">post_model_call</text>
+<text x="526" y="113" text-anchor="middle" font-size="11.5" fill="#3e4753">解析 · 停止原因检查</text>
+
+<!-- Turn down -->
+<path d="M526 120 L526 146" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="521,140 526,148 531,140" fill="#3b82d6"/>
+
+<!-- Row 2: output <- post_tool <- Tool <- pre_tool -->
+<rect x="456" y="150" width="140" height="44" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="526" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">pre_tool_call</text>
+<text x="526" y="187" text-anchor="middle" font-size="11.5" fill="#3e4753">权限 · 审批 · 参数</text>
+
+<path d="M456 172 L434 172" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="440,167 432,172 440,177" fill="#3b82d6"/>
+
+<rect x="300" y="150" width="132" height="44" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.8"/>
+<text x="366" y="177" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">工具执行</text>
+
+<path d="M300 172 L278 172" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="284,167 276,172 284,177" fill="#3b82d6"/>
+
+<rect x="150" y="150" width="126" height="44" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="213" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">post_tool_call</text>
+<text x="213" y="187" text-anchor="middle" font-size="11.5" fill="#3e4753">校验 · 标准化观察</text>
+
+<path d="M150 172 L128 172" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="134,167 126,172 134,177" fill="#94a3b8"/>
+
+<rect x="42" y="150" width="84" height="44" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="84" y="177" text-anchor="middle" font-size="13.5" font-weight="600" fill="#3e4753">output</text>
+
+<!-- Bottom two persistent pillars -->
+<path d="M175 210 L175 244" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M465 210 L465 244" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+<rect x="24" y="246" width="286" height="92" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="42" y="274" text-anchor="start" font-size="15" font-weight="600" fill="#1f2937">权威状态存储与检查点</text>
+<text x="42" y="298" text-anchor="start" font-size="13" fill="#3e4753">独立保存进度、待办、产物与剩余预算</text>
+<text x="42" y="320" text-anchor="start" font-size="12.5" fill="#64748b">支持审批暂停与断电恢复，不依赖聊天记录</text>
+
+<rect x="330" y="246" width="286" height="92" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="348" y="274" text-anchor="start" font-size="15" font-weight="600" fill="#1f2937">裁定语义与分布式追踪</text>
+<text x="348" y="298" text-anchor="start" font-size="13" fill="#3e4753">放行 / 拒绝 / 审批 / 改写，遵循失败关闭</text>
+<text x="348" y="320" text-anchor="start" font-size="12.5" fill="#64748b">Trace + Span 记录每步耗时、词元与入参</text>
+</svg>

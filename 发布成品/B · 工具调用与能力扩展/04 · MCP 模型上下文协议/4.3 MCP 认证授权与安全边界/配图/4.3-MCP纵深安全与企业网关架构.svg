@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="t d">
+<title id="t">MCP 端到端四层纵深安全与企业网关架构</title>
+<desc id="d">按请求流向展示传输加密、身份授权、工具权限与审批防护栏、企业网关与合规审计四层安全防线</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="390" fill="#ffffff"/>
+
+<!-- 第 1 层 -->
+<rect x="20" y="18" width="600" height="72" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="20" y="18" width="128" height="72" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="84" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5494">第 1 层</text>
+<text x="84" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">传输与基础边界</text>
+<text x="164" y="42" font-size="11.5" font-weight="600" fill="#1f2937">强制 TLS 加密 · 速率限制 · 入参净化 · 任务级访问时限</text>
+<text x="164" y="64" font-size="11" fill="#3e4753">补齐协议未内置的加密与限流；限制智能体凭据有效期与最小读写范围</text>
+<text x="164" y="81" font-size="10.5" fill="#64748b">面向用户自填第三方地址时，双 HTTP 客户端必挂拦截私网 IP 的出口代理</text>
+
+<!-- 第 2 层 -->
+<rect x="20" y="104" width="600" height="72" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="20" y="104" width="128" height="72" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="84" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5494">第 2 层</text>
+<text x="84" y="154" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">身份与令牌授权</text>
+<text x="164" y="128" font-size="11.5" font-weight="600" fill="#1f2937">OAuth 2.1（AS/RS 分离）· 多用户令牌隔离 · SEP-990 ID-JAG</text>
+<text x="164" y="150" font-size="11" fill="#3e4753">validate_token_resource 锁死受众；多智能体任务转移分实例独立配凭据</text>
+<text x="164" y="167" font-size="10.5" fill="#c84b31">红线：禁止重定向到 authorization_url；禁止拿未签名 _meta 字段作鉴权</text>
+
+<!-- 第 3 层 -->
+<rect x="20" y="190" width="600" height="76" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="20" y="190" width="128" height="76" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="84" y="222" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5494">第 3 层</text>
+<text x="84" y="242" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">工具权限与防护</text>
+<text x="164" y="214" font-size="11.5" font-weight="600" fill="#1f2937">允许/拒绝列表 · 动态审批（require_approval）· 输入输出防护栏</text>
+<text x="164" y="236" font-size="11" fill="#3e4753">configs &gt; default_config 缩窄工具面；高危写入人工审批；扫描拦截密钥外泄</text>
+<text x="164" y="254" font-size="10.5" fill="#c84b31">警示：MCP 图像结果先于业务代码入模，警惕间接提示注入，仅连可信源</text>
+
+<!-- 第 4 层 -->
+<rect x="20" y="280" width="600" height="90" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<rect x="20" y="280" width="128" height="90" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="84" y="318" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5494">第 4 层</text>
+<text x="84" y="338" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">企业网关与合规</text>
+<text x="164" y="305" font-size="11.5" font-weight="700" fill="#1d5494">MCP / AI 网关共享控制点 · 双层授权 · OpenTelemetry 审计</text>
+<text x="164" y="327" font-size="11" fill="#3e4753">隔离前端与下游凭据；同时支持 IAM SigV4 与 JWT/OIDC；全链路可追溯</text>
+<text x="164" y="348" font-size="11" fill="#3e4753">合规核查：组织级远程连接器总开关；云端托管连接器不覆盖 ZDR / HIPAA</text>
+</svg>

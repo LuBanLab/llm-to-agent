@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
+<title id="t">多模型复用同一套工具，MCP架构怎么解？</title><desc id="d">三层架构、三大原语与双时代版本协商</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="940" height="400" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">4.1</text>
+<path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="44" y="168" text-anchor="start" font-size="45" font-weight="600" fill="#1f2937">多模型复用同一套工具，</text>
+<text x="43" y="256" text-anchor="start" font-size="48" font-weight="700" fill="#1f2937">MCP架构怎么解？</text>
+<text x="46" y="336" text-anchor="start" font-size="24" font-weight="500" fill="#1d5494" letter-spacing="0.8">三层架构、三大原语与双时代版本协商</text>
+
+<g transform="translate(534,118)">
+  <rect x="0" y="0" width="356" height="54" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="178" y="34" text-anchor="middle" font-size="18.5" font-weight="600" fill="#1d5494">MCP Host（IDE / 智能体）</text>
+
+  <line x1="90" y1="54" x2="90" y2="90" stroke="#3b82d6" stroke-width="1.6"/>
+  <polygon points="85,84 90,93 95,84" fill="#3b82d6"/>
+  <line x1="266" y1="54" x2="266" y2="90" stroke="#3b82d6" stroke-width="1.6"/>
+  <polygon points="261,84 266,93 271,84" fill="#3b82d6"/>
+  <text x="178" y="79" text-anchor="middle" font-size="13.5" fill="#1d5494">1:1 独立 Client 会话</text>
+
+  <rect x="0" y="94" width="168" height="52" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="84" y="126" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2937">MCP Client A</text>
+  <rect x="188" y="94" width="168" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="272" y="126" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2937">MCP Client B</text>
+
+  <line x1="84" y1="146" x2="84" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+  <polygon points="79,174 84,183 89,174" fill="#94a3b8"/>
+  <line x1="272" y1="146" x2="272" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+  <polygon points="267,174 272,183 277,174" fill="#94a3b8"/>
+
+  <rect x="0" y="184" width="356" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="178" y="218" text-anchor="middle" font-size="17" font-weight="500" fill="#3e4753">Tools · Resources · Prompts</text>
+</g>
+</svg>

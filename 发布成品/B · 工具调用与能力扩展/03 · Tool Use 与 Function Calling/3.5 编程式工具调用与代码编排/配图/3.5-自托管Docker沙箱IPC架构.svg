@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">自托管 Docker 沙箱与标准流 IPC 通信架构</title>
+<desc id="d">宿主控制平面经标准输入发送代码和工具结果，沙箱经标准错误回传工具调用并借助线程池挂起等待，跑完由标准输出交回摘要。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="330" fill="#ffffff"/>
+
+<!-- Left: Host Control Plane -->
+<rect x="20" y="24" width="210" height="282" rx="7" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="125" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#1d5494">宿主控制平面</text>
+<text x="125" y="68" text-anchor="middle" font-size="11" fill="#64748b">SandboxExecutor + API 代理</text>
+
+<rect x="34" y="84" width="182" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="125" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">多模型兼容适配</text>
+<text x="125" y="128" text-anchor="middle" font-size="10.5" fill="#64748b">Claude / Qwen / DeepSeek 等</text>
+
+<rect x="34" y="156" width="182" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="125" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">拦截调用并执行真实工具</text>
+<text x="125" y="200" text-anchor="middle" font-size="10.5" fill="#3e4753">按 call_id 匹配并回填结果</text>
+
+<rect x="34" y="228" width="182" height="62" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="125" y="252" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">会话生命周期管理</text>
+<text x="125" y="272" text-anchor="middle" font-size="10.5" fill="#64748b">单次模式 / 循环复用（4.5m 超时）</text>
+
+<!-- Middle: 3 Standard Stream IPC Channels -->
+<!-- stdin -->
+<path d="M230 96 L382 96" stroke="#3b82d6" stroke-width="1.7"/>
+<polygon points="376,91 386,96 376,101" fill="#3b82d6"/>
+<text x="308" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d5494">stdin</text>
+<text x="308" y="113" text-anchor="middle" font-size="10.5" fill="#3e4753">发代码 + 返工具结果</text>
+
+<!-- stderr -->
+<path d="M386 174 L234 174" stroke="#c84b31" stroke-width="1.7"/>
+<polygon points="240,169 230,174 240,179" fill="#c84b31"/>
+<text x="308" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c84b31">stderr</text>
+<text x="308" y="191" text-anchor="middle" font-size="10.5" fill="#3e4753">发 __PTC_TOOL_CALL__</text>
+
+<!-- stdout -->
+<path d="M386 250 L234 250" stroke="#1f2937" stroke-width="1.6"/>
+<polygon points="240,245 230,250 240,255" fill="#1f2937"/>
+<text x="308" y="240" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f2937">stdout</text>
+<text x="308" y="267" text-anchor="middle" font-size="10.5" fill="#64748b">返 __PTC_OUTPUT__ 摘要</text>
+
+<!-- Right: Docker Sandbox Container -->
+<rect x="386" y="24" width="234" height="282" rx="7" fill="#f7f9fc" stroke="#1f2937" stroke-width="1.5"/>
+<text x="503" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Docker 隔离沙箱</text>
+<text x="503" y="68" text-anchor="middle" font-size="11" fill="#64748b">Runner Script + 动态注入 TOOLS_INFO</text>
+
+<rect x="400" y="84" width="206" height="86" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="503" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">异步工具闭包 + 线程池</text>
+<text x="503" y="129" text-anchor="middle" font-size="10.5" fill="#3e4753">run_in_executor 读 stdin</text>
+<text x="503" y="147" text-anchor="middle" font-size="10.5" fill="#1d5494">不阻塞事件循环，支持 gather</text>
+<text x="503" y="162" text-anchor="middle" font-size="10" fill="#64748b">避开 print()，确保流不串台</text>
+
+<rect x="400" y="186" width="206" height="104" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="503" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#c84b31">容器运行时多层安全加固</text>
+<text x="414" y="229" font-size="10.8" fill="#3e4753">· network_disabled + read_only</text>
+<text x="414" y="248" font-size="10.8" fill="#3e4753">· 非 root 用户 + cap_drop: ALL</text>
+<text x="414" y="267" font-size="10.8" fill="#3e4753">· no-new-privileges 防提权</text>
+<text x="414" y="284" font-size="10.8" fill="#3e4753">· 内存 256MB / CPU 50% 配额</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">细粒度工具流式传输与增量累积流程</title>
+<desc id="d">工具输入以空对象占位启动，经多轮 input_json_delta 拼接并在块关闭后，结合 stop_reason 与异常捕获完成安全解析。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="330" fill="#ffffff"/>
+
+<!-- Top row: 3 streaming stages -->
+<rect x="20" y="24" width="176" height="92" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="108" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">1. content_block_start</text>
+<text x="108" y="72" text-anchor="middle" font-size="11.5" fill="#3e4753">type: "tool_use"</text>
+<text x="108" y="90" text-anchor="middle" font-size="11" fill="#64748b">带占位 input: {}</text>
+<text x="108" y="106" text-anchor="middle" font-size="11" fill="#1d5494">初始化 input_json = ""</text>
+
+<path d="M196 70 L228 70" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="222,65 232,70 222,75" fill="#3b82d6"/>
+
+<rect x="232" y="24" width="176" height="92" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="320" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5494">2. input_json_delta ×N</text>
+<text x="320" y="72" text-anchor="middle" font-size="11.5" fill="#1d5494">跳过服务端缓冲与校验</text>
+<text x="320" y="90" text-anchor="middle" font-size="11" fill="#3e4753">逐片直达客户端</text>
+<text x="320" y="106" text-anchor="middle" font-size="11" fill="#1d5494">+= event.delta.partial_json</text>
+
+<path d="M408 70 L440 70" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="434,65 444,70 434,75" fill="#3b82d6"/>
+
+<rect x="444" y="24" width="176" height="92" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="532" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">3. content_block_stop</text>
+<text x="532" y="72" text-anchor="middle" font-size="11.5" fill="#3e4753">流式输入块关闭</text>
+<text x="532" y="90" text-anchor="middle" font-size="11" fill="#64748b">汇总完整字符串</text>
+<text x="532" y="106" text-anchor="middle" font-size="11" fill="#1f2937">进入防护解析阶段</text>
+
+<!-- Down arrow from stage 3 to guard gate -->
+<path d="M532 116 L532 148 L320 148 L320 164" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<polygon points="315,158 320,168 325,158" fill="#1f2937"/>
+
+<!-- Middle gate: Guard check -->
+<rect x="172" y="168" width="296" height="44" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="320" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">核对 stop_reason + try json.loads()</text>
+
+<!-- Branch arrows -->
+<path d="M245 212 L168 242" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="172,235 164,244 176,244" fill="#3b82d6"/>
+
+<path d="M395 212 L472 242" stroke="#c84b31" stroke-width="1.6"/>
+<polygon points="464,244 476,244 468,235" fill="#c84b31"/>
+
+<!-- Bottom left: Valid -->
+<rect x="20" y="246" width="286" height="64" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="163" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5494">正常：stop_reason 为 tool_use 且合法</text>
+<text x="163" y="294" text-anchor="middle" font-size="11" fill="#3e4753">应用层补检业务约束 → 执行工具并回传结果</text>
+
+<!-- Bottom right: Truncated / Invalid -->
+<rect x="334" y="246" width="286" height="64" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="477" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#c84b31">异常：max_tokens 截断或解析报错</text>
+<text x="477" y="294" text-anchor="middle" font-size="11" fill="#3e4753">调大上限重试或修复回传，禁发未闭合块</text>
+</svg>

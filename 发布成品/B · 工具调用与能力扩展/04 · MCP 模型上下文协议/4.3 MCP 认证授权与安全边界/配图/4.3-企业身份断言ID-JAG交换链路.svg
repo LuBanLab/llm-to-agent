@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+<title id="t">企业身份断言 SEP-990 ID-JAG 双阶段交换链路</title>
+<desc id="d">展示客户端先向企业 IdP 以 RFC 8693 换取 ID-JAG，再向钉死 issuer 的 MCP 授权服务器以 RFC 7523 jwt-bearer 换取无刷新令牌的访问令牌</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="360" fill="#ffffff"/>
+
+<!-- 顶部四个核心节点 -->
+<rect x="20" y="24" width="132" height="62" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="86" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5494">机密客户端</text>
+<text x="86" y="66" text-anchor="middle" font-size="10.5" fill="#3e4753">预配密钥 + 钉死 issuer</text>
+
+<rect x="178" y="24" width="136" height="62" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="246" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">企业 IdP</text>
+<text x="246" y="66" text-anchor="middle" font-size="10.5" fill="#64748b">Okta / Entra 集中裁决</text>
+
+<rect x="340" y="24" width="136" height="62" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="408" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5494">MCP 授权服务器</text>
+<text x="408" y="66" text-anchor="middle" font-size="10.5" fill="#3e4753">信任企业 IdP 公钥</text>
+
+<rect x="502" y="24" width="118" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="561" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">MCP 资源服</text>
+<text x="561" y="66" text-anchor="middle" font-size="10.5" fill="#64748b">标准 Bearer 验票</text>
+
+<!-- 两阶段流程框 -->
+<rect x="20" y="108" width="294" height="122" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="34" y="130" font-size="12" font-weight="700" fill="#1f2937">阶段 1 · RFC 8693 令牌交换（业务回调调 IdP）</text>
+<text x="34" y="152" font-size="11" fill="#3e4753">① 出示员工已登录 OIDC ID Token</text>
+<text x="34" y="172" font-size="11" fill="#3e4753">② 企业 IdP 校验访问策略（拒绝则不签发）</text>
+<text x="34" y="192" font-size="11" font-weight="600" fill="#1d5494">③ 签发短期一次性 ID-JAG</text>
+<text x="34" y="212" font-size="10.5" fill="#64748b">含 iss / sub / aud / client_id / resource / scope / jti</text>
+
+<line x1="314" y1="169" x2="334" y2="169" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="332,165 340,169 332,173" fill="#3b82d6"/>
+
+<rect x="342" y="108" width="278" height="122" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="356" y="130" font-size="12" font-weight="700" fill="#1d5494">阶段 2 · RFC 7523 jwt-bearer（SDK 执行）</text>
+<text x="356" y="152" font-size="11" fill="#3e4753">① 仅从配置 issuer 拉元数据并逐字符核对</text>
+<text x="356" y="172" font-size="11" fill="#3e4753">② POST /token 出示 ID-JAG 与客户端密钥</text>
+<text x="356" y="192" font-size="11" font-weight="600" fill="#1d5494">③ 换取短期 AccessToken 访问 MCP 服务</text>
+<text x="356" y="212" font-size="10.5" fill="#c84b31">严禁发放刷新令牌：过期重问 IdP 保住吊销权</text>
+
+<!-- 底部校验清单 -->
+<rect x="20" y="248" width="600" height="92" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="34" y="270" font-size="12" font-weight="700" fill="#1f2937">授权服务器 exchange_identity_assertion 必须执行的承重校验</text>
+<text x="34" y="292" font-size="11" fill="#3e4753">• 用 IdP JWKS 验签并查 iss/exp　• 强制校验头 typ = "oauth-id-jag+jwt"（防普通 JWT 重放）</text>
+<text x="34" y="311" font-size="11" fill="#3e4753">• 核对 aud 匹配自身、client_id 一致、resource 属本服务（否则返 invalid_target）</text>
+<text x="34" y="330" font-size="11" fill="#3e4753">• 追踪 jti 防二次消费　• 所授 scope 与 resource 仅取自已验 ID-JAG，绝不信客户端入参</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">MCP 三层架构与五步请求流</title>
+<desc id="d">展示 MCP Host 内部多个 1:1 Client 与独立 MCP Server 的三层架构及五步交互顺序</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="380" fill="#ffffff"/>
+
+<!-- Host 容器 -->
+<rect x="20" y="20" width="296" height="270" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="34" y="42" font-size="13" font-weight="700" fill="#1d5494">MCP 主机（Host）</text>
+<text x="34" y="59" font-size="11" fill="#64748b">IDE / 桌面端 / 自研智能体应用</text>
+
+<!-- LLM 框 -->
+<rect x="34" y="72" width="268" height="48" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="168" y="93" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">大模型推理与编排层（Function Calling）</text>
+<text x="168" y="110" text-anchor="middle" font-size="11" fill="#3e4753">③ 决定调用工具 · ⑤ 整合结果作答</text>
+
+<!-- 三个 1:1 Client -->
+<rect x="34" y="138" width="268" height="42" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="48" y="156" font-size="12" font-weight="600" fill="#1f2937">MCP Client 1</text>
+<text x="48" y="172" font-size="11" fill="#64748b">① list_tools() · ② 注入上下文 · ④ 调用</text>
+
+<rect x="34" y="190" width="268" height="42" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="208" font-size="12" font-weight="600" fill="#1f2937">MCP Client 2</text>
+<text x="48" y="224" font-size="11" fill="#64748b">独立会话管理 · 超时 / 重连 / 解析</text>
+
+<rect x="34" y="242" width="268" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="264" font-size="12" font-weight="600" fill="#1f2937">MCP Client 3（按需新增实例化）</text>
+
+<!-- 右侧三台 Server -->
+<rect x="394" y="130" width="226" height="56" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="507" y="152" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">古籍版本库 MCP Server</text>
+<text x="507" y="171" text-anchor="middle" font-size="11" fill="#3e4753">《泊船瓜洲》异文查库 · 本地/远程</text>
+
+<rect x="394" y="196" width="226" height="48" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="507" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">代码仓 / 文档 MCP Server</text>
+<text x="507" y="234" text-anchor="middle" font-size="11" fill="#64748b">GitHub / 文件系统 / 知识库</text>
+
+<rect x="394" y="254" width="226" height="42" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="507" y="279" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">企业业务 API MCP Server</text>
+
+<!-- 1:1 连接线 -->
+<line x1="302" y1="158" x2="386" y2="158" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="384,153 393,158 384,163" fill="#3b82d6"/>
+<text x="348" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">1:1 连接</text>
+
+<line x1="302" y1="214" x2="386" y2="214" stroke="#94a3b8" stroke-width="1.3"/>
+<polygon points="384,210 392,214 384,218" fill="#94a3b8"/>
+<text x="348" y="207" text-anchor="middle" font-size="11" fill="#64748b">1:1 独立</text>
+
+<line x1="302" y1="268" x2="386" y2="268" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<polygon points="384,264 392,268 384,272" fill="#94a3b8"/>
+
+<!-- 右上说明卡片 -->
+<rect x="394" y="20" width="226" height="94" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="408" y="42" font-size="12" font-weight="600" fill="#1f2937">关注点分离原则</text>
+<text x="408" y="62" font-size="11" fill="#3e4753">• Host 管交互体验与编排逻辑</text>
+<text x="408" y="80" font-size="11" fill="#3e4753">• Client 管协议通信与会话状态</text>
+<text x="408" y="98" font-size="11" fill="#3e4753">• Server 只封装业务与数据能力</text>
+
+<!-- 底部五步流条 -->
+<rect x="20" y="310" width="600" height="52" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="34" y="331" font-size="11.5" font-weight="600" fill="#1d5494">五步标准链路</text>
+<text x="34" y="350" font-size="11" fill="#3e4753">① Client 调 list_tools 发现 → ② 拼入模型上下文 → ③ 模型推理选工具 → ④ Server 执行返回 → ⑤ 模型整合回答</text>
+</svg>

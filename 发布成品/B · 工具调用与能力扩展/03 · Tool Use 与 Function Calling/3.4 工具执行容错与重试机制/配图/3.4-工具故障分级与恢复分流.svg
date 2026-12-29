@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">工具故障分级与恢复分流机制</title>
+<desc id="d">按故障类型分流处置：函数超时可控回传或硬失败，写操作靠请求 ID 保证幂等，会话断线与残缺 JSON 走专属恢复通道。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="330" fill="#ffffff"/>
+
+<!-- 2x2 grid of fault handling strategies -->
+<!-- Top-left -->
+<rect x="20" y="20" width="290" height="136" rx="7" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="38" y="46" font-size="13.5" font-weight="700" fill="#1d5494">1. 函数超时与执行异常</text>
+<line x1="38" y1="58" x2="292" y2="58" stroke="#cbd5e1" stroke-width="1"/>
+<text x="38" y="80" font-size="11.5" fill="#1f2937">· 异步 tool 可设 timeout 限时</text>
+<text x="38" y="101" font-size="11.5" fill="#3e4753">· error_as_result：把报错返模型自愈</text>
+<text x="38" y="122" font-size="11.5" fill="#3e4753">· raise_exception / failure=None：硬失败</text>
+<text x="38" y="143" font-size="11" fill="#64748b">  关键流式预览失败立即丢弃，不展示脏稿</text>
+
+<!-- Top-right -->
+<rect x="330" y="20" width="290" height="136" rx="7" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="348" y="46" font-size="13.5" font-weight="700" fill="#1d5494">2. 耗时写库与双层重试幂等</text>
+<line x1="348" y1="58" x2="602" y2="58" stroke="#cbd5e1" stroke-width="1"/>
+<text x="348" y="80" font-size="11.5" fill="#1f2937">· 写库交给持久化队列与后台工作程序</text>
+<text x="348" y="101" font-size="11.5" fill="#3e4753">· 本地库用复合唯一键防重复插行</text>
+<text x="348" y="122" font-size="11.5" fill="#3e4753">· 调外部接口前存请求 ID，重试复用</text>
+<text x="348" y="143" font-size="11" fill="#1d5494">  上游无幂等保证时：先查实际结果再重试</text>
+
+<!-- Bottom-left -->
+<rect x="20" y="174" width="290" height="136" rx="7" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="38" y="200" font-size="13.5" font-weight="700" fill="#1f2937">3. MCP 断线与多智能体恢复</text>
+<line x1="38" y1="212" x2="292" y2="212" stroke="#cbd5e1" stroke-width="1"/>
+<text x="38" y="234" font-size="11.5" fill="#1f2937">· 客户端 1:1 管中断、超时与重连</text>
+<text x="38" y="255" font-size="11.5" fill="#3e4753">· 会话过期重新初始化换新会话标识</text>
+<text x="38" y="276" font-size="11.5" fill="#3e4753">· 多智能体显式暴露错误 + 断路器</text>
+<text x="38" y="297" font-size="11" fill="#64748b">  配合检查点（Checkpoint）从故障点续跑</text>
+
+<!-- Bottom-right -->
+<rect x="330" y="174" width="290" height="136" rx="7" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="348" y="200" font-size="13.5" font-weight="700" fill="#c84b31">4. 残缺 JSON 与工具搜索报错</text>
+<line x1="348" y1="212" x2="602" y2="212" stroke="#cbd5e1" stroke-width="1"/>
+<text x="348" y="234" font-size="11.5" fill="#1f2937">· 用 JSON 库包装 {"INVALID_JSON": ...}</text>
+<text x="348" y="255" font-size="11.5" fill="#3e4753">· 置 is_error: true 回传模型修正</text>
+<text x="348" y="276" font-size="11.5" fill="#3e4753">· 严格工具未闭合块下轮直接省略</text>
+<text x="348" y="297" font-size="11" fill="#c84b31">· 搜索区分 400 缺定义与 200 限流/超时</text>
+</svg>

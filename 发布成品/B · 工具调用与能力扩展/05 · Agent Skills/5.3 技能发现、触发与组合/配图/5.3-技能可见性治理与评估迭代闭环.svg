@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">大规模技能治理与基线评估迭代闭环</title>
+<desc id="d">左侧展示权限规则、skillOverrides 四档可见性与 1% 预算治理，右侧展示无技能基线、跨模型测试与版本固化的迭代闭环。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="380" fill="#ffffff"/>
+
+<!-- Left Panel: Governance & Budget -->
+<rect x="20" y="20" width="292" height="340" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="36" y="46" font-size="13.5" font-weight="600" fill="#1f2937">左：运行期权限、可见性与预算治理</text>
+
+<rect x="36" y="64" width="260" height="76" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="84" font-size="12.5" font-weight="600" fill="#1f2937">1. 权限规则（/permissions）</text>
+<text x="48" y="103" font-size="11.2" fill="#3e4753">· 精确 Skill(commit) / 前缀 Skill(deploy *)</text>
+<text x="48" y="121" font-size="11.2" fill="#3e4753">· deny 穿透拦截嵌套变体与别名</text>
+
+<rect x="36" y="152" width="260" height="84" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="48" y="172" font-size="12.5" font-weight="600" fill="#1d5494">2. 可见性覆盖（skillOverrides）</text>
+<text x="48" y="191" font-size="11.2" fill="#3e4753">· on（完整）· name-only（仅留名省词元）</text>
+<text x="48" y="209" font-size="11.2" fill="#3e4753">· user-invocable-only（仅手动）</text>
+<text x="48" y="227" font-size="11.2" fill="#3e4753">· off（全端隐藏，不改共享 SKILL.md）</text>
+
+<rect x="36" y="248" width="260" height="96" rx="5" fill="#ffffff" stroke="#c84b31" stroke-width="1.2"/>
+<text x="48" y="268" font-size="12.5" font-weight="600" fill="#c84b31">3. 列表 1% 预算与僵尸清理</text>
+<text x="48" y="287" font-size="11.2" fill="#3e4753">· 元数据预算按窗口 1% 缩放（单条≤1536字）</text>
+<text x="48" y="305" font-size="11.2" fill="#3e4753">· 溢出时从最少调用技能开始截断描述</text>
+<text x="48" y="323" font-size="11.2" fill="#1d5494">· 定期跑 /skill-doctor 关停零使用技能</text>
+
+<!-- Right Panel: Evaluation & Iteration Loop -->
+<rect x="328" y="20" width="292" height="340" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="344" y="46" font-size="13.5" font-weight="600" fill="#1d5494">右：基线对照与跨模型评估闭环</text>
+
+<rect x="348" y="66" width="252" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="474" y="87" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">步骤 1：建无技能基线（≥3 评测用例）</text>
+<text x="474" y="105" text-anchor="middle" font-size="11" fill="#64748b">全新会话对比：触发精度 · 任务通过率 · 词元</text>
+
+<path d="M474 116 L474 138" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="469,132 474,141 479,132" fill="#3b82d6"/>
+
+<rect x="348" y="142" width="252" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="474" y="164" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">步骤 2：跨模型与盲 A/B 测试</text>
+<text x="474" y="183" text-anchor="middle" font-size="11" fill="#3e4753">Haiku 查细度 · Sonnet 查效率 · Opus 防冗长</text>
+
+<path d="M474 196 L474 218" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="469,212 474,221 479,212" fill="#3b82d6"/>
+
+<rect x="348" y="222" width="252" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="474" y="243" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">步骤 3：Claude A/B 观察路径迭代</text>
+<text x="474" y="261" text-anchor="middle" font-size="11" fill="#64748b">排查绕路 / 漏读 / 忽略文件，微调描述与结构</text>
+
+<path d="M474 274 L474 296" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="469,290 474,299 479,290" fill="#3b82d6"/>
+
+<rect x="348" y="300" width="252" height="44" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="474" y="319" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">步骤 4：CI 门禁放行 &amp; 生产锁定版本</text>
+<text x="474" y="335" text-anchor="middle" font-size="10.8" fill="#3e4753">固定 skver_ ID · 保缓存顺序 · 开审计日志</text>
+</svg>

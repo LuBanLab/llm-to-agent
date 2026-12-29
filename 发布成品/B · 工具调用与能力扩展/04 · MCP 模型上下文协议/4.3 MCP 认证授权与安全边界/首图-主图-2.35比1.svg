@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
+<title id="t">MCP接上真实业务，怎么守住鉴权和安全？</title><desc id="d">OAuth 2.1、ID-JAG 断言与纵深安全防线</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="940" height="400" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">4.3</text>
+<path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="44" y="168" text-anchor="start" font-size="45" font-weight="600" fill="#1f2937">MCP接上真实业务，</text>
+<text x="43" y="256" text-anchor="start" font-size="48" font-weight="700" fill="#1f2937">怎么守住鉴权和安全？</text>
+<text x="46" y="336" text-anchor="start" font-size="24" font-weight="500" fill="#1d5494" letter-spacing="0.8">OAuth 2.1、ID-JAG 断言与纵深防线</text>
+
+<g transform="translate(534,118)">
+  <rect x="0" y="0" width="356" height="52" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="178" y="33" text-anchor="middle" font-size="18" font-weight="600" fill="#1d5494">OAuth 2.1 · SEP-990 ID-JAG</text>
+
+  <line x1="178" y1="52" x2="178" y2="88" stroke="#3b82d6" stroke-width="1.7"/>
+  <polygon points="173,82 178,91 183,82" fill="#3b82d6"/>
+  <text x="190" y="76" text-anchor="start" font-size="13.5" fill="#1d5494">RFC 9728 发现与验票</text>
+
+  <rect x="0" y="92" width="356" height="52" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="178" y="125" text-anchor="middle" font-size="17.5" font-weight="600" fill="#1f2937">允许列表 · 人工审批 · 防护栏</text>
+
+  <line x1="178" y1="144" x2="178" y2="178" stroke="#94a3b8" stroke-width="1.6"/>
+  <polygon points="173,172 178,181 183,172" fill="#94a3b8"/>
+
+  <rect x="0" y="182" width="356" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="178" y="216" text-anchor="middle" font-size="17" font-weight="500" fill="#3e4753">企业网关 · 凭据隔离 · 审计合规</text>
+</g>
+</svg>

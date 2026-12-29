@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">连接性与能力分离的三层智能体架构</title>
+<desc id="d">展示应用层 Agent Skills、传输层 MCP 与基础设施层的职责分离及上下文与能力问题的解法。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="380" fill="#ffffff"/>
+
+<!-- Left: 3-Layer Stack -->
+<text x="24" y="30" font-size="14" font-weight="600" fill="#1f2937">智能体系统三层分层架构</text>
+
+<!-- Layer 1: Application Layer (Skills) -->
+<rect x="24" y="46" width="368" height="86" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="40" y="70" font-size="14.5" font-weight="600" fill="#1d5494">应用层 · Agent Skills（能力 / 操作手册）</text>
+<text x="40" y="92" font-size="12" fill="#3e4753">领域知识 · 校勘 SOP 工作流 · 约束条件 · 配套脚本</text>
+<text x="40" y="114" font-size="11.5" fill="#1d5494">按需渐进加载，指导模型“如何组合并正确使用工具”</text>
+
+<!-- Arrow 1->2 -->
+<path d="M208 132 L208 160" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="203,154 208,163 213,154" fill="#3b82d6"/>
+<text x="220" y="151" font-size="11.5" fill="#64748b">按步骤编排与调用</text>
+
+<!-- Layer 2: Transport Layer (MCP) -->
+<rect x="24" y="164" width="368" height="82" rx="6" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="40" y="188" font-size="14.5" font-weight="600" fill="#1f2937">传输层 · MCP（连接性 / 标准化接口）</text>
+<text x="40" y="210" font-size="12" fill="#3e4753">统一工具发现 · 参数调用 · 资源访问协议</text>
+<text x="40" y="232" font-size="11.5" fill="#64748b">提供标准化“手”与驱动，解决“够得着”外部系统</text>
+
+<!-- Arrow 2->3 -->
+<path d="M208 246 L208 274" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="203,268 208,277 213,268" fill="#94a3b8"/>
+<text x="220" y="265" font-size="11.5" fill="#64748b">标准接口访问</text>
+
+<!-- Layer 3: Infrastructure Layer -->
+<rect x="24" y="278" width="368" height="74" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="40" y="302" font-size="14" font-weight="600" fill="#1f2937">基础设施层 · 外部工具与数据源</text>
+<rect x="40" y="314" width="102" height="26" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="91" y="331" text-anchor="middle" font-size="11.5" fill="#3e4753">古籍版本库</text>
+<rect x="154" y="314" width="102" height="26" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="205" y="331" text-anchor="middle" font-size="11.5" fill="#3e4753">业务 API 服务</text>
+<rect x="268" y="314" width="108" height="26" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="322" y="331" text-anchor="middle" font-size="11.5" fill="#3e4753">本地文件系统</text>
+
+<!-- Right: Two Bottlenecks Solved -->
+<text x="416" y="30" font-size="14" font-weight="600" fill="#1f2937">分离后破解的两大瓶颈</text>
+
+<rect x="416" y="46" width="200" height="142" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="430" y="70" font-size="13.5" font-weight="600" fill="#c84b31">仅接 MCP 的两处短板</text>
+<text x="430" y="96" font-size="12" font-weight="600" fill="#1f2937">1. 上下文爆炸</text>
+<text x="430" y="116" font-size="11.5" fill="#3e4753">数十工具 Schema 一次全载</text>
+<text x="430" y="133" font-size="11.5" fill="#64748b">单服务可达 200k 窗口 8%</text>
+<text x="430" y="158" font-size="12" font-weight="600" fill="#1f2937">2. 能力鸿沟</text>
+<text x="430" y="177" font-size="11.5" fill="#3e4753">连得上库，缺领域校勘步骤</text>
+
+<rect x="416" y="206" width="200" height="146" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="430" y="230" font-size="13.5" font-weight="600" fill="#1d5494">叠加 Skills 后的收益</text>
+<text x="430" y="256" font-size="12" fill="#3e4753">· 仅预载元数据，正文按需读</text>
+<text x="430" y="278" font-size="12" fill="#3e4753">· 一次编写，跨智能体复用</text>
+<text x="430" y="300" font-size="12" fill="#3e4753">· 开放规范，免于厂商锁定</text>
+<text x="430" y="322" font-size="12" fill="#3e4753">· 同软件依赖级可审计治理</text>
+<text x="430" y="342" font-size="11.5" fill="#64748b">（模型=大脑，运行时=工坊）</text>
+</svg>

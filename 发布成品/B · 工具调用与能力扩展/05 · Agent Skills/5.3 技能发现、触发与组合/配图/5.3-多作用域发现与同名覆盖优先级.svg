@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="t d">
+<title id="t">多作用域技能发现与同名覆盖优先级</title>
+<desc id="d">展示企业、个人、项目、嵌套子目录、附加目录、插件、云端同步与 MCP 服务器七类发现路径及重名裁决规则。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="390" fill="#ffffff"/>
+
+<!-- Left Column: Override Priority Chain -->
+<text x="24" y="30" font-size="14" font-weight="600" fill="#1f2937">一、同名覆盖主链（高优先级覆盖低优先级）</text>
+
+<rect x="24" y="46" width="286" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="38" y="68" font-size="13" font-weight="600" fill="#1d5494">1. 企业托管目录（最高优先级）</text>
+<text x="38" y="88" font-size="11.2" fill="#3e4753">托管设置目录/.claude/skills/ · 全组织生效</text>
+
+<path d="M167 100 L167 118" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="162,113 167,121 172,113" fill="#3b82d6"/>
+
+<rect x="24" y="122" width="286" height="54" rx="5" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="38" y="144" font-size="13" font-weight="600" fill="#1f2937">2. 个人主目录</text>
+<text x="38" y="164" font-size="11.2" fill="#3e4753">~/.claude/skills/ · 本机全部项目（不含云端）</text>
+
+<path d="M167 176 L167 194" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="162,189 167,197 172,189" fill="#94a3b8"/>
+
+<rect x="24" y="198" width="286" height="54" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="38" y="220" font-size="13" font-weight="600" fill="#1f2937">3. 项目仓库目录</text>
+<text x="38" y="240" font-size="11.2" fill="#3e4753">.claude/skills/ · 向上溯至仓库根并随 git 共享</text>
+
+<path d="M167 252 L167 270" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="162,265 167,273 172,265" fill="#94a3b8"/>
+
+<rect x="24" y="274" width="286" height="92" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="38" y="296" font-size="12.5" font-weight="600" fill="#1f2937">4. 旧式命令 / 随附技能 / 内置命令</text>
+<text x="38" y="317" font-size="11.2" fill="#3e4753">· 新式 Skill 优先于 .claude/commands/</text>
+<text x="38" y="335" font-size="11.2" fill="#3e4753">· 本地可覆盖同名随附与内置命令</text>
+<text x="38" y="353" font-size="11" fill="#c84b31">· 保留 ship / steward 及内置别名例外</text>
+
+<!-- Right Column: Namespaced & Coexisting Scopes -->
+<text x="334" y="30" font-size="14" font-weight="600" fill="#1f2937">二、命名空间并存作用域（加前缀共存）</text>
+
+<rect x="334" y="46" width="282" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="348" y="68" font-size="12.8" font-weight="600" fill="#1f2937">Monorepo 嵌套与 --add-dir 目录</text>
+<text x="348" y="88" font-size="11.2" fill="#3e4753">下级嵌套按需加载，重名加相对路径前缀</text>
+<text x="348" y="106" font-size="11" fill="#1d5494">例：/apps/web:deploy · /cli:verify</text>
+
+<rect x="334" y="130" width="282" height="68" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="348" y="152" font-size="12.8" font-weight="600" fill="#1f2937">插件技能（Plugin Skills）</text>
+<text x="348" y="172" font-size="11.2" fill="#3e4753">始终带插件命名空间，与本地技能并存</text>
+<text x="348" y="189" font-size="11" fill="#1d5494">调用形式：/my-plugin:skill-name</text>
+
+<rect x="334" y="210" width="282" height="74" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="348" y="232" font-size="12.8" font-weight="600" fill="#1d5494">claude.ai 云端同步（单向下载）</text>
+<text x="348" y="252" font-size="11.2" fill="#3e4753">无前缀 /name 优先命中本地；重名调全称</text>
+<text x="348" y="271" font-size="11" fill="#1d5494">保留命名空间：/anthropic-skills:pdf</text>
+
+<rect x="334" y="296" width="282" height="70" rx="5" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="348" y="318" font-size="12.8" font-weight="600" fill="#1f2937">MCP 服务器技能（远端资源）</text>
+<text x="348" y="338" font-size="11.2" fill="#3e4753">以 skill:// 暴露并经 SHA-256 摘要校验</text>
+<text x="348" y="355" font-size="11" fill="#64748b">忽略本地权限字段与 ! 动态命令</text>
+</svg>

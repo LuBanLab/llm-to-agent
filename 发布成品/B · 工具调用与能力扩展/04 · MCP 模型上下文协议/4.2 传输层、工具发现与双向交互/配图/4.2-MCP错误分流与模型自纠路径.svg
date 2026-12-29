@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="370" viewBox="0 0 640 370" role="img" aria-labelledby="t d">
+<title id="t">MCP 服务端错误分流与模型自纠路径</title>
+<desc id="d">展示入参预检、ToolError、MCPError 与未捕获异常崩溃四条分流路径及日志/客户端行为</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="370" fill="#ffffff"/>
+
+<!-- 左侧入口 -->
+<rect x="20" y="138" width="128" height="72" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="84" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5494">tools/call</text>
+<text x="84" y="188" text-anchor="middle" font-size="11" fill="#3e4753">异常或校验失败</text>
+
+<!-- 分流主干线 -->
+<line x1="148" y1="174" x2="180" y2="174" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="180" y1="54" x2="180" y2="314" stroke="#94a3b8" stroke-width="1.4"/>
+
+<!-- 4 条横线 -->
+<line x1="180" y1="54" x2="204" y2="54" stroke="#3b82d6" stroke-width="1.4"/>
+<polygon points="202,50 210,54 202,58" fill="#3b82d6"/>
+<line x1="180" y1="138" x2="204" y2="138" stroke="#3b82d6" stroke-width="1.4"/>
+<polygon points="202,134 210,138 202,142" fill="#3b82d6"/>
+<line x1="180" y1="226" x2="204" y2="226" stroke="#c84b31" stroke-width="1.4"/>
+<polygon points="202,222 210,226 202,230" fill="#c84b31"/>
+<line x1="180" y1="314" x2="204" y2="314" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="202,310 210,314 202,318" fill="#94a3b8"/>
+
+<!-- 路径 1：入参预检 -->
+<rect x="212" y="20" width="408" height="68" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="226" y="42" font-size="12" font-weight="700" fill="#1d5494">① 参数不符合 inputSchema（函数运行前自动拦截）</text>
+<text x="226" y="61" font-size="11" fill="#3e4753">返回 is_error=True 提示违规规则 → 模型读到后换合法参数重试</text>
+<text x="226" y="77" font-size="10.5" fill="#64748b">无需在业务函数里重复手写基础类型校验</text>
+
+<!-- 路径 2：ToolError -->
+<rect x="212" y="102" width="408" height="72" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="226" y="124" font-size="12" font-weight="700" fill="#1d5494">② 抛出 ToolError（换更聪明模型能避免的执行失败）</text>
+<text x="226" y="143" font-size="11" fill="#3e4753">返回 is_error=True，消息进 content，structured_content=None</text>
+<text x="226" y="161" font-size="10.5" fill="#1d5494">日志记 INFO（无堆栈）；模型读懂原因并自主纠错重试</text>
+
+<!-- 路径 3：MCPError -->
+<rect x="212" y="188" width="408" height="74" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="226" y="210" font-size="12" font-weight="700" fill="#c84b31">③ 抛出 MCPError（模型重试也修不好的协议级拒绝）</text>
+<text x="226" y="229" font-size="11" fill="#3e4753">以 JSON-RPC Error（如 -32602）失败，原样转发 code/message/data</text>
+<text x="226" y="247" font-size="10.5" fill="#c84b31">模型完全不可见，由宿主直接接管（资源缺失用 ResourceNotFoundError）</text>
+
+<!-- 路径 4：未捕获异常 -->
+<rect x="212" y="276" width="408" height="74" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="226" y="298" font-size="12" font-weight="700" fill="#1f2937">④ 其他未捕获异常（如 KeyError / 数据库崩溃）</text>
+<text x="226" y="317" font-size="11" fill="#3e4753">返回 is_error=True，content 仅留脱敏句 Error executing tool &lt;name&gt;</text>
+<text x="226" y="335" font-size="10.5" fill="#64748b">完整 traceback 留在服务器 ERROR 日志，严防内部实现细节外泄</text>
+</svg>

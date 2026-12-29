@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="370" viewBox="0 0 640 370" role="img" aria-labelledby="t d">
+<title id="t">MCP 协议双时代版本协商流程</title>
+<desc id="d">对比 mode=auto 先探测再回退、mode=legacy 握手、以及固定 2026-07-28 搭配 prior_discover 零往返重连</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="370" fill="#ffffff"/>
+
+<!-- 顶部入口 -->
+<rect x="20" y="18" width="144" height="54" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="92" y="41" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5494">Client 进入连接</text>
+<text x="92" y="59" text-anchor="middle" font-size="11" fill="#3e4753">async with Client(...)</text>
+
+<!-- 三条分支连线 -->
+<path d="M164 45 L196 45 L196 290" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="196" y1="68" x2="218" y2="68" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="216,64 224,68 216,72" fill="#3b82d6"/>
+<line x1="196" y1="184" x2="218" y2="184" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="216,180 224,184 216,188" fill="#94a3b8"/>
+<line x1="196" y1="290" x2="218" y2="290" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="216,286 224,290 216,294" fill="#3b82d6"/>
+
+<!-- 分支 1: mode="auto" -->
+<rect x="226" y="18" width="394" height="110" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="240" y="39" font-size="12.5" font-weight="700" fill="#1d5494">① mode="auto"（默认：先探测，失败自动回退）</text>
+
+<rect x="240" y="50" width="136" height="32" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="308" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">发 server/discover</text>
+
+<line x1="376" y1="66" x2="404" y2="66" stroke="#3b82d6" stroke-width="1.3"/>
+<polygon points="402,62 410,66 402,70" fill="#3b82d6"/>
+
+<rect x="412" y="50" width="194" height="32" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="509" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">新版响应 → 1 次往返定 2026-07-28</text>
+
+<text x="240" y="108" font-size="11" fill="#64748b">若旧服务器不识别并报错 → 自动回退 initialize 握手（如 2025-11-25）</text>
+
+<!-- 分支 2: mode="legacy" -->
+<rect x="226" y="142" width="394" height="84" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="240" y="164" font-size="12.5" font-weight="700" fill="#1f2937">② mode="legacy"（跳过探测，强制经典握手）</text>
+<text x="240" y="187" font-size="11" fill="#3e4753">Client 发 initialize → Server 响应 → Client 确认（锁定握手时代）</text>
+<text x="240" y="209" font-size="11" fill="#64748b">用途：保留服务器反向推送通道（采样、推送式征询、message_handler）</text>
+
+<!-- 分支 3: 固定版本 + prior_discover -->
+<rect x="226" y="240" width="394" height="110" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="240" y="262" font-size="12.5" font-weight="700" fill="#1d5494">③ 固定 mode="2026-07-28"（零协商往返）</text>
+<rect x="240" y="274" width="174" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="250" y="294" font-size="11.5" font-weight="600" fill="#1f2937">不带 prior_discover</text>
+<text x="250" y="311" font-size="10.5" fill="#64748b">直接可用，0 探测流量</text>
+<text x="250" y="326" font-size="10.5" fill="#c84b31">代价：server_info 为 None</text>
+
+<rect x="426" y="274" width="180" height="62" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="436" y="294" font-size="11.5" font-weight="600" fill="#1d5494">携带 prior_discover=saved</text>
+<text x="436" y="311" font-size="10.5" fill="#3e4753">复用缓存 DiscoverResult</text>
+<text x="436" y="326" font-size="10.5" fill="#1d5494">0 往返 + 完整身份与能力</text>
+</svg>

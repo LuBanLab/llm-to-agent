@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="t d">
+<title id="t">混合有状态图编排示例（古诗校注系统）</title>
+<desc id="d">古诗校注系统用混合有状态图串联顺序预处理、并发多维审校、条件退回循环和人工审批检查点。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="390" fill="#ffffff"/>
+
+<!-- Left deterministic intake -->
+<rect x="24" y="42" width="124" height="72" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="86" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">格式清洗节点</text>
+<text x="86" y="96" text-anchor="middle" font-size="11.5" fill="#64748b">确定性代码 · 顺序</text>
+
+<!-- Fan out to parallel agents -->
+<path d="M148 68 L188 46" stroke="#3b82d6" stroke-width="1.5"/>
+<path d="M148 88 L188 112" stroke="#3b82d6" stroke-width="1.5"/>
+
+<rect x="192" y="20" width="142" height="52" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="263" y="43" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">底本异文代理</text>
+<text x="263" y="62" text-anchor="middle" font-size="11.5" fill="#3e4753">并发查询多版本</text>
+
+<rect x="192" y="86" width="142" height="52" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="263" y="109" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">典故考据代理</text>
+<text x="263" y="128" text-anchor="middle" font-size="11.5" fill="#3e4753">并发检索并消歧</text>
+
+<!-- Fan in to Synthesizer / Verifier -->
+<path d="M334 46 L378 68" stroke="#3b82d6" stroke-width="1.5"/>
+<path d="M334 112 L378 88" stroke="#3b82d6" stroke-width="1.5"/>
+
+<rect x="382" y="42" width="128" height="72" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="446" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">汇总与校验节点</text>
+<text x="446" y="96" text-anchor="middle" font-size="11.5" fill="#1d5494">条件边判定去向</text>
+
+<!-- Loop back edge (conditional) -->
+<path d="M446 114 L446 160 L263 160 L263 142" fill="none" stroke="#c84b31" stroke-width="1.4" stroke-dasharray="4 3"/>
+<polygon points="258,148 263,139 268,148" fill="#c84b31"/>
+<text x="355" y="180" text-anchor="middle" font-size="11.5" fill="#c84b31">条件边：证据不足 → 退回重查（限次）</text>
+
+<!-- Forward to HITL gate -->
+<path d="M510 78 L510 78 L538 78" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="532,73 540,78 532,83" fill="#3b82d6"/>
+
+<rect x="542" y="34" width="76" height="88" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="580" y="66" text-anchor="middle" font-size="13.5" font-weight="600" fill="#c84b31">人工</text>
+<text x="580" y="85" text-anchor="middle" font-size="13.5" font-weight="600" fill="#c84b31">审批</text>
+<text x="580" y="108" text-anchor="middle" font-size="11" fill="#3e4753">挂起等待</text>
+
+<!-- Checkpoint & Async resume layer -->
+<path d="M86 114 L86 208" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3"/>
+<path d="M446 164 L446 208" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3"/>
+<path d="M580 122 L580 208" stroke="#c84b31" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+<rect x="24" y="210" width="594" height="76" rx="6" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="44" y="238" font-size="14.5" font-weight="600" fill="#1f2937">共享状态与检查点层（Checkpoint + 共享 Session Store）</text>
+<text x="44" y="262" font-size="12.5" fill="#3e4753">每超级步骤保存状态、待处理消息与 Continuation · 等待审批期间释放计算资源</text>
+<text x="44" y="280" font-size="11.5" fill="#64748b">断电、升级或审批通过后，由任意 Worker 实例按 task_id 读取状态并续跑</text>
+
+<!-- Final publish output -->
+<path d="M320 286 L320 314" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="315,308 320,317 325,308" fill="#3b82d6"/>
+
+<rect x="130" y="318" width="380" height="54" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="320" y="343" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1d5494">获批后恢复续行 → 确定性排版入库</text>
+<text x="320" y="363" text-anchor="middle" font-size="12" fill="#3e4753">完整轨迹与检查点支持审计重放，不重复触发副作用</text>
+</svg>

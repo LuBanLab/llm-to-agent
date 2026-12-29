@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
+<title id="t">《从LLM到Agent》3.4 主图</title>
+<desc id="d">工具报错、超时或参数异常，怎么兜底？审批闸门、幂等重试与链路排障。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="940" height="400" fill="#f5f7fa"/>
+
+<!-- Top bar -->
+<text x="46" y="54" font-size="22" font-weight="700" fill="#1d5494" letter-spacing="1.2">从 LLM 到 Agent</text>
+<text x="894" y="54" text-anchor="end" font-size="22" font-weight="700" fill="#1d5494">3.4</text>
+<line x1="46" y1="83" x2="894" y2="83" stroke="#cbd5e1" stroke-width="1.2"/>
+
+<!-- Left title block -->
+<text x="46" y="166" font-size="44" font-weight="700" fill="#1f2937">工具报错、超时或</text>
+<text x="46" y="232" font-size="44" font-weight="700" fill="#1f2937">参数异常，怎么兜底？</text>
+<text x="46" y="302" font-size="22" font-weight="600" fill="#1d5494">审批闸门、幂等重试与链路排障</text>
+
+<!-- Right minimalist schematic -->
+<rect x="536" y="114" width="356" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="714" y="149" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">执行前：校验 · 审批 · 脱敏边界</text>
+
+<path d="M714 172 L714 204" stroke="#3b82d6" stroke-width="2"/>
+<polygon points="708,198 714,208 720,198" fill="#3b82d6"/>
+
+<rect x="536" y="208" width="356" height="58" rx="8" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+<text x="714" y="243" text-anchor="middle" font-size="18" font-weight="700" fill="#1d5494">故障时：超时 · 幂等 · 重连与回传</text>
+
+<path d="M714 266 L714 298" stroke="#94a3b8" stroke-width="1.8"/>
+<polygon points="708,292 714,302 720,292" fill="#94a3b8"/>
+
+<rect x="536" y="302" width="356" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="714" y="334" text-anchor="middle" font-size="16" font-weight="600" fill="#3e4753">事后：三层测试 · 耗时指标 · 链路追踪</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-labelledby="t d">
+<title id="t">工具执行前安全校验与审批闸门</title>
+<desc id="d">所有工具意图先过参数校验与脱敏边界，高危本地命令、补丁、界面和子智能体经审批与预览闸门后再入沙箱执行。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="330" fill="#ffffff"/>
+
+<!-- Left: Model intent + App control gate -->
+<rect x="20" y="24" width="160" height="92" rx="7" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="100" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d5494">模型工具调用意图</text>
+<text x="100" y="78" text-anchor="middle" font-size="11" fill="#3e4753">防幻觉参数出错</text>
+<text x="100" y="96" text-anchor="middle" font-size="11" fill="#3e4753">防提示注入越权</text>
+
+<path d="M100 116 L100 148" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="95,142 100,152 105,142" fill="#3b82d6"/>
+
+<rect x="20" y="152" width="160" height="154" rx="7" fill="#f7f9fc" stroke="#1f2937" stroke-width="1.5"/>
+<text x="100" y="178" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f2937">应用控制层前门</text>
+<text x="100" y="204" text-anchor="middle" font-size="11.5" fill="#3e4753">1. 参数强校验</text>
+<text x="100" y="226" text-anchor="middle" font-size="11.5" fill="#3e4753">2. 分层权限鉴权</text>
+<text x="100" y="248" text-anchor="middle" font-size="11.5" fill="#3e4753">3. 审计日志落盘</text>
+<line x1="34" y1="264" x2="166" y2="264" stroke="#cbd5e1" stroke-width="1"/>
+<text x="100" y="284" text-anchor="middle" font-size="10.5" fill="#c84b31">Schema 缓存 24h</text>
+<text x="100" y="299" text-anchor="middle" font-size="10.5" fill="#c84b31">禁向 Schema 写 PHI</text>
+
+<!-- Branch arrows from control gate to 3 approval channels -->
+<path d="M180 185 L220 72" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="214,76 222,68 223,79" fill="#3b82d6"/>
+
+<path d="M180 220 L220 172" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="213,174 223,169 220,180" fill="#3b82d6"/>
+
+<path d="M180 255 L220 268" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="214,271 224,269 217,262" fill="#3b82d6"/>
+
+<!-- Middle: 3 High-risk tool approval channels -->
+<rect x="224" y="24" width="248" height="86" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="240" y="48" font-size="13" font-weight="700" fill="#1f2937">ShellTool / as_tool 审批</text>
+<text x="240" y="70" font-size="11" fill="#3e4753">needs_approval=True 暂停入 interruptions</text>
+<text x="240" y="88" font-size="11" fill="#64748b">RunState 批/拒后恢复 · 慎防跨运行沿用</text>
+
+<rect x="224" y="126" width="248" height="86" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="240" y="150" font-size="13" font-weight="700" fill="#1f2937">ApplyPatchTool + apply_diff</text>
+<text x="240" y="172" font-size="11" fill="#3e4753">保存前先对比修改后文本与原文件</text>
+<text x="240" y="190" font-size="11" fill="#64748b">@@ 块带足连续上下文，确保只匹配一处</text>
+
+<rect x="224" y="228" width="248" height="78" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="240" y="252" font-size="13" font-weight="700" fill="#1f2937">ComputerTool 安全检查</text>
+<text x="240" y="274" font-size="10.8" fill="#3e4753">on_safety_check 核对安全检查项</text>
+<text x="240" y="292" font-size="11" fill="#c84b31">省略回调直接放行 · 拒检抛 UserError</text>
+
+<!-- Arrows to right execution sandbox -->
+<path d="M472 67 L502 152" stroke="#1f2937" stroke-width="1.4"/>
+<path d="M472 169 L502 169" stroke="#1f2937" stroke-width="1.4"/>
+<path d="M472 267 L502 186" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="498,164 508,169 498,174" fill="#1f2937"/>
+
+<!-- Right: Execution sandbox -->
+<rect x="508" y="102" width="112" height="134" rx="7" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="564" y="142" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d5494">受控执行</text>
+<text x="564" y="168" text-anchor="middle" font-size="11" fill="#3e4753">隔离沙箱由</text>
+<text x="564" y="186" text-anchor="middle" font-size="11" fill="#3e4753">执行器自落实</text>
+<text x="564" y="212" text-anchor="middle" font-size="10.5" fill="#64748b">审批 ≠ 沙箱</text>
+</svg>

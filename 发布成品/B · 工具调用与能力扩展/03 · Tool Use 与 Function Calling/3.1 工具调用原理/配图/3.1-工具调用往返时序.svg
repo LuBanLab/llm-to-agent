@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 640 430" role="img" aria-labelledby="t d">
+<title id="t">客户端工具调用完整往返时序</title>
+<desc id="d">模型只输出结构化的工具调用指令，由应用程序校验并执行查询，再把真实结果送回模型整合回答。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="430" fill="#ffffff"/>
+
+<!-- 3 actor headers -->
+<rect x="26" y="18" width="166" height="44" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="109" y="45" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">应用程序（Agent）</text>
+
+<rect x="237" y="18" width="166" height="44" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="320" y="45" text-anchor="middle" font-size="15" font-weight="600" fill="#1d5494">大语言模型（LLM）</text>
+
+<rect x="448" y="18" width="166" height="44" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="531" y="45" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">本地诗库工具</text>
+
+<!-- Lifelines -->
+<path d="M109 62 L109 406" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M320 62 L320 406" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M531 62 L531 406" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+<!-- Step 1: App -> LLM -->
+<path d="M109 102 L314 102" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="308,97 317,102 308,107" fill="#3b82d6"/>
+<text x="214" y="92" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">1 发送问题 + tools 定义清单</text>
+<text x="214" y="119" text-anchor="middle" font-size="11.5" fill="#64748b">问《泊船瓜洲》异文 + Schema</text>
+
+<!-- Step 2: LLM -> App (tool_use) -->
+<path d="M320 164 L115 164" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="121,159 112,164 121,169" fill="#3b82d6"/>
+<text x="214" y="154" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">2 返回 tool_use 块并停止生成</text>
+<rect x="112" y="170" width="205" height="18" rx="3" fill="#ffffff"/>
+<text x="214.5" y="183" text-anchor="middle" font-size="10.2" fill="#3e4753">call_01 · lookup_poem_edition("泊船瓜洲")</text>
+
+<!-- Step 3: App -> Tool -->
+<path d="M109 234 L525 234" stroke="#1f2937" stroke-width="1.5"/>
+<polygon points="519,229 528,234 519,239" fill="#1f2937"/>
+<rect x="218" y="210" width="206" height="20" rx="4" fill="#ffffff"/>
+<text x="321" y="224" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">3 应用校验参数并真正执行查询</text>
+
+<!-- Step 4: Tool -> App -->
+<path d="M531 286 L115 286" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="121,281 112,286 121,291" fill="#94a3b8"/>
+<rect x="200" y="262" width="242" height="20" rx="4" fill="#ffffff"/>
+<text x="321" y="276" text-anchor="middle" font-size="12" fill="#64748b">4 返回 JSON：清刻作“州”，校本作“洲”</text>
+
+<!-- Step 5: App -> LLM (tool_result) -->
+<path d="M109 332 L314 332" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="308,327 317,332 308,337" fill="#3b82d6"/>
+<text x="214" y="322" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">5 带同一 call_01 送回 tool_result</text>
+
+<!-- Step 6: LLM -> App (final answer) -->
+<path d="M320 384 L115 384" stroke="#3b82d6" stroke-width="1.8"/>
+<polygon points="121,379 112,384 121,389" fill="#3b82d6"/>
+<text x="214" y="374" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">6 整合查回事实，输出最终回答</text>
+<text x="214" y="401" text-anchor="middle" font-size="11.5" fill="#64748b">stop_reason: end_turn</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="t d">
+<title id="t">模糊故障下的盲目重试与安全分流对比</title>
+<desc id="d">工具返回模糊状态或策略拒绝时，盲目重试容易引发重复写入，可靠循环要求先核对状态或直接停止上报。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="390" fill="#ffffff"/>
+
+<!-- Top unsafe path -->
+<text x="28" y="34" text-anchor="start" font-size="14.5" font-weight="600" fill="#c84b31">失控路径：只看报错码，盲目换命令重试</text>
+
+<rect x="28" y="48" width="166" height="60" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="111" y="73" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">写入草稿返回报错</text>
+<text x="111" y="95" text-anchor="middle" font-size="12" fill="#64748b">未说明文件是否已创建</text>
+
+<path d="M194 78 L228 78" fill="none" stroke="#c84b31" stroke-width="1.5"/>
+<polygon points="222,73 230,78 222,83" fill="#c84b31"/>
+
+<rect x="232" y="48" width="168" height="60" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="316" y="73" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">不查状态直接重试</text>
+<text x="316" y="95" text-anchor="middle" font-size="12" fill="#64748b">换参数、绕路或反复执行</text>
+
+<path d="M400 78 L434 78" fill="none" stroke="#c84b31" stroke-width="1.5"/>
+<polygon points="428,73 436,78 428,83" fill="#c84b31"/>
+
+<rect x="438" y="48" width="174" height="60" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="525" y="73" text-anchor="middle" font-size="14" font-weight="600" fill="#c84b31">重复写入 / 连锁故障</text>
+<text x="525" y="95" text-anchor="middle" font-size="12" fill="#3e4753">目录冲突、耗尽预算</text>
+
+<!-- Divider -->
+<path d="M28 134 L612 134" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+<!-- Bottom safe path -->
+<text x="28" y="164" text-anchor="start" font-size="14.5" font-weight="600" fill="#1d5494">受控路径：先识别错误类型与先前状态，再分流处置</text>
+
+<rect x="28" y="182" width="164" height="66" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="110" y="210" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1d5494">结构化工具回报</text>
+<text x="110" y="233" text-anchor="middle" font-size="12" fill="#3e4753">含阶段状态、变更与可重试性</text>
+
+<path d="M192 215 L224 215" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="218,210 226,215 218,220" fill="#3b82d6"/>
+
+<rect x="224" y="182" width="152" height="66" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="300" y="210" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2937">核查边界与状态</text>
+<text x="300" y="233" text-anchor="middle" font-size="11.5" fill="#64748b">有无变更 · 是否越权</text>
+
+<!-- Branch 1: safe retry -->
+<path d="M372 200 L424 200" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="418,195 426,200 418,205" fill="#3b82d6"/>
+<rect x="428" y="172" width="184" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="520" y="196" text-anchor="middle" font-size="14" font-weight="600" fill="#1d5494">无变更且属瞬态/入参错</text>
+<text x="520" y="217" text-anchor="middle" font-size="12" fill="#3e4753">在上限内退避或修正后重试</text>
+
+<!-- Branch 2: stop and report -->
+<path d="M372 232 L398 232 L398 282 L424 282" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="418,277 426,282 418,287" fill="#94a3b8"/>
+<rect x="428" y="246" width="184" height="60" rx="5" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="520" y="271" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2937">状态不明 / 缺依赖 / 拒绝</text>
+<text x="520" y="292" text-anchor="middle" font-size="12" fill="#64748b">立即停止并上报，禁止绕路</text>
+
+<!-- Branch 3: irreversible -> HITL -->
+<path d="M300 248 L300 344 L424 344" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="418,339 426,344 418,349" fill="#3b82d6"/>
+<rect x="428" y="318" width="184" height="54" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="520" y="341" text-anchor="middle" font-size="14" font-weight="600" fill="#1d5494">涉及覆盖或不可逆操作</text>
+<text x="520" y="361" text-anchor="middle" font-size="12" fill="#3e4753">保存检查点，暂停等待人工确认</text>
+</svg>

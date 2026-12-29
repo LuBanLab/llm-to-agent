@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 640 430" role="img" aria-labelledby="t d">
+<title id="t">五级完成验证模型（与风险匹配）</title>
+<desc id="d">五级完成验证模型按任务风险从低到高逐级叠加校验，确保交付结果建立在客观证据之上。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="430" fill="#ffffff"/>
+
+<text x="28" y="30" text-anchor="start" font-size="14.5" font-weight="600" fill="#1f2937">原则：模型只能申请完成，Harness 依以下客观证据提交 COMPLETED</text>
+
+<!-- Vertical spine -->
+<path d="M50 72 L50 384" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+<!-- Level 1 -->
+<circle cx="50" cy="72" r="14" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="50" y="77" text-anchor="middle" font-size="13.5" font-weight="600" fill="#3e4753">L1</text>
+<rect x="78" y="44" width="534" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="96" y="68" text-anchor="start" font-size="15.5" font-weight="600" fill="#1f2937">结构验证</text>
+<text x="218" y="68" text-anchor="start" font-size="13" fill="#64748b">Schema、必填字段、格式与文件存在</text>
+<text x="96" y="90" text-anchor="start" font-size="13" fill="#3e4753">诗选例：成稿文件已生成，每篇均含篇名、作者、朝代、异文与注释栏</text>
+
+<!-- Level 2 -->
+<circle cx="50" cy="150" r="14" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="50" y="155" text-anchor="middle" font-size="13.5" font-weight="600" fill="#3e4753">L2</text>
+<rect x="78" y="122" width="534" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="96" y="146" text-anchor="start" font-size="15.5" font-weight="600" fill="#1f2937">环境验证</text>
+<text x="218" y="146" text-anchor="start" font-size="13" fill="#64748b">查询真实系统、核对文件差异与执行状态</text>
+<text x="96" y="168" text-anchor="start" font-size="13" fill="#3e4753">诗选例：核查改动仅落在授权草稿区，未误改正式古籍总库</text>
+
+<!-- Level 3 -->
+<circle cx="50" cy="228" r="14" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="50" y="233" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">L3</text>
+<rect x="78" y="200" width="534" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="96" y="224" text-anchor="start" font-size="15.5" font-weight="600" fill="#1d5494">确定性验证</text>
+<text x="218" y="224" text-anchor="start" font-size="13" fill="#1d5494">自动化测试、规则校验与静态检查</text>
+<text x="96" y="246" text-anchor="start" font-size="13" fill="#3e4753">诗选例：规则脚本确认 10 首全属唐宋且篇名与底本目录逐字一致</text>
+
+<!-- Level 4 -->
+<circle cx="50" cy="306" r="14" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="50" y="311" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">L4</text>
+<rect x="78" y="278" width="534" height="58" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="96" y="302" text-anchor="start" font-size="15.5" font-weight="600" fill="#1f2937">独立模型验证</text>
+<text x="218" y="302" text-anchor="start" font-size="13" fill="#64748b">独立上下文评审开放内容质量与遗漏</text>
+<text x="96" y="324" text-anchor="start" font-size="13" fill="#3e4753">诗选例：独立评审器按量表检查典故解释是否贴合原诗语境</text>
+
+<!-- Level 5 -->
+<circle cx="50" cy="384" r="14" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="50" y="389" text-anchor="middle" font-size="13.5" font-weight="600" fill="#c84b31">L5</text>
+<rect x="78" y="356" width="534" height="58" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="96" y="380" text-anchor="start" font-size="15.5" font-weight="600" fill="#c84b31">人工验收</text>
+<text x="218" y="380" text-anchor="start" font-size="13" fill="#3e4753">责任人审阅、签署或批准（高影响 / 合规）</text>
+<text x="96" y="402" text-anchor="start" font-size="13" fill="#3e4753">诗选例：对外发布或入库前，由主编核对证据清单并签发上线</text>
+</svg>

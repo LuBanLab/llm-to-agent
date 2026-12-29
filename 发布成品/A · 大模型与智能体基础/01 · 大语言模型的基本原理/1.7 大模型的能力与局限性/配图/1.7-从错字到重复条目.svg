@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="423" viewBox="0 0 640 423" role="img" aria-labelledby="t d">
+<title id="t">从错字到重复条目</title><desc id="d">检索没有结果时，先按诗句复查，再决定是否真的缺少记录。下方路径在写入前找回了原条目。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="423" fill="white"/>
+<rect x="75.0" y="31.0" width="490" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="320" y="68.75" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">按《泊船瓜州》查题目，未命中</text>
+<path d="M320 90L320 122" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M161 122L478 122" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M161 123L161 145" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M156.91987483645718 134.78468900865838L161 145L165.08012516354282 134.78468900865838Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="33.5" y="150.0" width="255" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="161" y="187.05" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">直接判断缺失</text>
+<path d="M161 220L161 242" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M156.91987483645718 231.78468900865838L161 242L165.08012516354282 231.78468900865838Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="33.5" y="247.0" width="255" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="161" y="284.05" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">准备新建条目</text>
+<path d="M161 317L161 339" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M156.91987483645718 328.7846890086584L161 339L165.08012516354282 328.7846890086584Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="33.5" y="344.0" width="255" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="161" y="381.05" text-anchor="middle" font-size="23" font-weight="500" fill="#1f2937" letter-spacing="0">可能重复</text>
+<path d="M478 123L478 145" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M473.9198748364572 134.78468900865838L478 145L482.0801251635428 134.78468900865838Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="350.5" y="150.0" width="255" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="478" y="187.05" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">改用原句检索</text>
+<path d="M478 220L478 242" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M473.9198748364572 231.78468900865838L478 242L482.0801251635428 231.78468900865838Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="350.5" y="247.0" width="255" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="478" y="284.05" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">找到《泊船瓜洲》</text>
+<path d="M478 317L478 339" fill="none" stroke="#3b82d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M473.9198748364572 328.7846890086584L478 339L482.0801251635428 328.7846890086584Z" fill="#3b82d6" stroke="#3b82d6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="350.5" y="344.0" width="255" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="478" y="381.05" text-anchor="middle" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="0">修正查询词</text>
+</svg>

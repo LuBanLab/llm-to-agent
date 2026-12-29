@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
+<title id="t">MCP上线多实例与多服务，怎么稳住运维？</title><desc id="d">无状态扩展、多服务聚合与缓存稳定化</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="940" height="400" fill="#f5f7fa"/>
+<text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
+<text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">4.4</text>
+<path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<text x="44" y="168" text-anchor="start" font-size="45" font-weight="600" fill="#1f2937">MCP上线多实例与多服务，</text>
+<text x="43" y="256" text-anchor="start" font-size="48" font-weight="700" fill="#1f2937">怎么稳住运维？</text>
+<text x="46" y="336" text-anchor="start" font-size="24" font-weight="500" fill="#1d5494" letter-spacing="0.8">无状态扩展、多服务聚合与缓存稳定化</text>
+
+<g transform="translate(534,118)">
+  <rect x="0" y="0" width="356" height="52" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.8"/>
+  <text x="178" y="33" text-anchor="middle" font-size="18" font-weight="600" fill="#1d5494">Host 白名单 · TLS 代理 · 无状态</text>
+
+  <line x1="90" y1="52" x2="90" y2="88" stroke="#3b82d6" stroke-width="1.6"/>
+  <polygon points="85,82 90,91 95,82" fill="#3b82d6"/>
+  <line x1="266" y1="52" x2="266" y2="88" stroke="#3b82d6" stroke-width="1.6"/>
+  <polygon points="261,82 266,91 271,82" fill="#3b82d6"/>
+  <text x="178" y="76" text-anchor="middle" font-size="13.5" fill="#1d5494">同密钥 + 同服务名</text>
+
+  <rect x="0" y="92" width="168" height="52" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="84" y="125" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2937">多 Worker 集群</text>
+  <rect x="188" y="92" width="168" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="272" y="125" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2937">会话组 / 管理器</text>
+
+  <line x1="178" y1="144" x2="178" y2="178" stroke="#94a3b8" stroke-width="1.6"/>
+  <polygon points="173,172 178,181 183,172" fill="#94a3b8"/>
+
+  <rect x="0" y="182" width="356" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="178" y="216" text-anchor="middle" font-size="17" font-weight="500" fill="#3e4753">协议缓存 · 固定列表 · 托管连接器</text>
+</g>
+</svg>

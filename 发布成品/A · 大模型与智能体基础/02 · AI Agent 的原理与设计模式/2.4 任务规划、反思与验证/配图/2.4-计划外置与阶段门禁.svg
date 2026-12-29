@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+<title id="t">Plan Mode 计划外置与阶段门禁流程</title>
+<desc id="d">Plan Mode 通过只读探索、外部化计划和阶段门禁，把“先定方案再动文件”变成系统硬约束。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="380" fill="#ffffff"/>
+
+<!-- Phase 1 -->
+<rect x="26" y="34" width="166" height="92" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="109" y="61" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">1 只读探索</text>
+<text x="109" y="85" text-anchor="middle" font-size="12.5" fill="#3e4753">查诗库目录与底本</text>
+<text x="109" y="107" text-anchor="middle" font-size="11.5" fill="#64748b">仅开放只读工具，禁止写操作</text>
+
+<path d="M192 80 L226 80" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="220,75 229,80 220,85" fill="#3b82d6"/>
+
+<!-- Phase 2 -->
+<rect x="230" y="34" width="180" height="92" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="320" y="61" text-anchor="middle" font-size="15" font-weight="600" fill="#1d5494">2 外部化计划对象</text>
+<text x="320" y="85" text-anchor="middle" font-size="12.5" fill="#3e4753">写入 PLAN.md 与 Todo</text>
+<text x="320" y="107" text-anchor="middle" font-size="11.5" fill="#1d5494">明确步骤、依赖与验收证据</text>
+
+<path d="M410 80 L444 80" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="438,75 447,80 438,85" fill="#3b82d6"/>
+
+<!-- Gate 1 -->
+<rect x="448" y="34" width="166" height="92" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.5"/>
+<text x="531" y="61" text-anchor="middle" font-size="15" font-weight="600" fill="#c84b31">门禁 1：计划确认</text>
+<text x="531" y="85" text-anchor="middle" font-size="12.5" fill="#3e4753">人工审阅并批准方案</text>
+<text x="531" y="107" text-anchor="middle" font-size="11.5" fill="#64748b">获批后才放开工作区写权限</text>
+
+<!-- Connector down to Phase 3 -->
+<path d="M531 126 L531 174" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="526,168 531,177 536,168" fill="#3b82d6"/>
+
+<!-- Phase 3 -->
+<rect x="358" y="178" width="256" height="92" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="486" y="205" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">3 受控执行与动态重规划</text>
+<text x="486" y="229" text-anchor="middle" font-size="12.5" fill="#3e4753">按步筛选唐宋诗、核异文、写草稿</text>
+<text x="486" y="251" text-anchor="middle" font-size="11.5" fill="#64748b">遇新事实记录触发原因，保留已完成项</text>
+
+<path d="M358 224 L318 224" fill="none" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="324,219 315,224 324,229" fill="#3b82d6"/>
+
+<!-- Gate 2 -->
+<rect x="26" y="178" width="288" height="92" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="170" y="205" text-anchor="middle" font-size="15" font-weight="600" fill="#1d5494">门禁 2：分阶段与最终事实验收</text>
+<text x="170" y="229" text-anchor="middle" font-size="12.5" fill="#3e4753">核验朝代、底本出处与格式契约</text>
+<text x="170" y="251" text-anchor="middle" font-size="11.5" fill="#1d5494">通过则交付诗选；有缺口返回修订</text>
+
+<!-- Bottom rule bar -->
+<rect x="26" y="302" width="588" height="54" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="320" y="325" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">核心区别：把约束交给权限模式、持久文件与门禁，不单靠提示词自觉</text>
+<text x="320" y="346" text-anchor="middle" font-size="12" fill="#64748b">重规划严禁改写原始目标以掩盖失败，每阶段须写清“产物、证据、确认者”</text>
+</svg>

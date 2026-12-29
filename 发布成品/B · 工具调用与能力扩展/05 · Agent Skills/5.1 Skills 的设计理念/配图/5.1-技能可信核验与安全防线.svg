@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+<title id="t">技能可信核验与安全防线</title>
+<desc id="d">展示 Agent Skills 部署前的来源筛选、安全扫描、加密签名与技能卡核验，以及运行期沙盒与审计防线。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="360" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14" font-weight="600" fill="#1f2937">像安装软件一样对待每一个 Skill：全链路可信防线</text>
+
+<!-- Step 1 -->
+<rect x="24" y="48" width="134" height="122" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="91" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">1 来源筛选</text>
+<line x1="38" y1="82" x2="144" y2="82" stroke="#cbd5e1" stroke-width="1"/>
+<text x="36" y="102" font-size="11.5" fill="#3e4753">优先自建或官方</text>
+<text x="36" y="121" font-size="11.5" fill="#3e4753">审查全部捆绑文件</text>
+<text x="36" y="140" font-size="11" fill="#64748b">SKILL.md / 脚本</text>
+<text x="36" y="156" font-size="11" fill="#64748b">图像与外部依赖</text>
+
+<path d="M158 109 L178 109" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="172,104 181,109 172,114" fill="#3b82d6"/>
+
+<!-- Step 2 -->
+<rect x="182" y="48" width="134" height="122" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="249" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">2 安全扫描</text>
+<line x1="196" y1="82" x2="302" y2="82" stroke="#cbd5e1" stroke-width="1"/>
+<text x="194" y="102" font-size="11.5" fill="#3e4753">排查提示注入风险</text>
+<text x="194" y="121" font-size="11.5" fill="#3e4753">检查过度权限授予</text>
+<text x="194" y="140" font-size="11.5" fill="#3e4753">核查供应链漏洞</text>
+<text x="194" y="156" font-size="11" fill="#64748b">含异常外联模式</text>
+
+<path d="M316 109 L336 109" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="330,104 339,109 330,114" fill="#3b82d6"/>
+
+<!-- Step 3 -->
+<rect x="340" y="48" width="134" height="122" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.6"/>
+<text x="407" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">3 签名与技能卡</text>
+<line x1="354" y1="82" x2="460" y2="82" stroke="#b6d4f4" stroke-width="1"/>
+<text x="352" y="102" font-size="11.5" fill="#1d5494">加密签名验真伪</text>
+<text x="352" y="121" font-size="11.5" fill="#1d5494">识别发布后篡改</text>
+<text x="352" y="140" font-size="11.5" fill="#3e4753">核对权属与依赖</text>
+<text x="352" y="156" font-size="11" fill="#64748b">查阅已知缺陷局限</text>
+
+<path d="M474 109 L494 109" stroke="#3b82d6" stroke-width="1.6"/>
+<polygon points="488,104 497,109 488,114" fill="#3b82d6"/>
+
+<!-- Step 4 -->
+<rect x="498" y="48" width="118" height="122" rx="6" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="557" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">4 隔离与审计</text>
+<line x1="510" y1="82" x2="604" y2="82" stroke="#cbd5e1" stroke-width="1"/>
+<text x="510" y="102" font-size="11.5" fill="#3e4753">沙盒容器执行</text>
+<text x="510" y="121" font-size="11.5" fill="#3e4753">API 审计日志</text>
+<text x="510" y="140" font-size="11" fill="#64748b">托管内容扫描</text>
+<text x="510" y="156" font-size="11" fill="#64748b">仅盖网页端</text>
+
+<!-- Bottom Risk Alert Panel -->
+<rect x="24" y="198" width="592" height="140" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+<text x="40" y="224" font-size="13.5" font-weight="600" fill="#c84b31">高危风险警示与合规边界</text>
+
+<rect x="40" y="238" width="176" height="84" rx="4" fill="#ffffff" stroke="#e8c3ba" stroke-width="1.2"/>
+<text x="52" y="259" font-size="12" font-weight="600" fill="#1f2937">外部 URL 拉取风险</text>
+<text x="52" y="279" font-size="11.2" fill="#3e4753">远端内容可能藏匿恶意指令</text>
+<text x="52" y="297" font-size="11.2" fill="#64748b">上游依赖变更即可能失陷</text>
+<text x="52" y="313" font-size="11" fill="#c84b31">高危：须彻底审查外链</text>
+
+<rect x="232" y="238" width="176" height="84" rx="4" fill="#ffffff" stroke="#e8c3ba" stroke-width="1.2"/>
+<text x="244" y="259" font-size="12" font-weight="600" fill="#1f2937">工具滥用与数据泄露</text>
+<text x="244" y="279" font-size="11.2" fill="#3e4753">诱导误调文件 / bash 工具</text>
+<text x="244" y="297" font-size="11.2" fill="#64748b">借访问权限向外部外传数据</text>
+<text x="244" y="313" font-size="11" fill="#c84b31">生产环境坚持最小权限</text>
+
+<rect x="424" y="238" width="176" height="84" rx="4" fill="#ffffff" stroke="#e8c3ba" stroke-width="1.2"/>
+<text x="436" y="259" font-size="12" font-weight="600" fill="#1f2937">ZDR 排除与扫描边界</text>
+<text x="436" y="279" font-size="11.2" fill="#3e4753">Skills 不在 ZDR 覆盖范围内</text>
+<text x="436" y="297" font-size="11.2" fill="#64748b">企业扫描不含 Skills API</text>
+<text x="436" y="313" font-size="11" fill="#c84b31">敏感数据上线前须先评估</text>
+</svg>

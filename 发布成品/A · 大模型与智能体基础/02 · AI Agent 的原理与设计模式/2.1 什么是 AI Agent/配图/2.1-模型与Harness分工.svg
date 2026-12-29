@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" role="img" aria-labelledby="t d">
+<title id="t">Agent = Model + Harness 分工示意</title>
+<desc id="d">模型作为认知核心提出决策，Harness 负责上下文、状态、工具执行与安全控制，再把环境反馈送回下一轮。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="440" fill="#ffffff"/>
+
+<!-- User goal -->
+<rect x="130" y="18" width="380" height="44" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="320" y="46" text-anchor="middle" font-size="16" font-weight="500" fill="#1f2937">任务目标：核对《泊船瓜洲》篇名并生成修订单</text>
+
+<!-- Arrow Goal -> Model -->
+<path d="M320 62 L320 88" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="315,82 320,91 325,82" fill="#94a3b8"/>
+
+<!-- Model box -->
+<rect x="110" y="92" width="420" height="72" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="320" y="121" text-anchor="middle" font-size="19" font-weight="600" fill="#1d5494">Model（认知核心）</text>
+<text x="320" y="148" text-anchor="middle" font-size="14.5" font-weight="400" fill="#3e4753">理解目标 · 推理规划 · 决定调用哪个工具 · 生成文本</text>
+
+<!-- Bidirectional arrows Model <-> Harness -->
+<path d="M235 164 L235 204" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="230,197 235,206 240,197" fill="#3b82d6"/>
+<text x="224" y="189" text-anchor="end" font-size="13.5" font-weight="500" fill="#1d5494">决策与工具请求</text>
+
+<path d="M405 206 L405 166" fill="none" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="400,173 405,164 410,173" fill="#3b82d6"/>
+<text x="416" y="189" text-anchor="start" font-size="13.5" font-weight="500" fill="#1d5494">新上下文与观察反馈</text>
+
+<!-- Harness outer container -->
+<rect x="40" y="208" width="560" height="122" rx="6" fill="#f7f9fc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="58" y="233" text-anchor="start" font-size="16" font-weight="600" fill="#1f2937">Harness（模型之外的工程系统）</text>
+
+<!-- Four sub-boxes inside Harness -->
+<rect x="56" y="248" width="124" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="118" y="275" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2937">上下文与状态</text>
+<text x="118" y="298" text-anchor="middle" font-size="12.5" fill="#64748b">进度 · 检查点</text>
+
+<rect x="190" y="248" width="124" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="252" y="275" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2937">记忆与知识</text>
+<text x="252" y="298" text-anchor="middle" font-size="12.5" fill="#64748b">偏好 · 外部资料</text>
+
+<rect x="324" y="248" width="124" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="386" y="275" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2937">工具与协议</text>
+<text x="386" y="298" text-anchor="middle" font-size="12.5" fill="#64748b">接口 · 参数校验</text>
+
+<rect x="458" y="248" width="126" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="521" y="275" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2937">权限与运行时</text>
+<text x="521" y="298" text-anchor="middle" font-size="12.5" fill="#64748b">沙盒 · 审计 · 恢复</text>
+
+<!-- Bidirectional arrows Harness <-> Environment -->
+<path d="M235 330 L235 366" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="230,360 235,369 240,360" fill="#94a3b8"/>
+<text x="224" y="354" text-anchor="end" font-size="13.5" fill="#64748b">受控执行操作</text>
+
+<path d="M405 369 L405 333" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<polygon points="400,339 405,330 410,339" fill="#94a3b8"/>
+<text x="416" y="354" text-anchor="start" font-size="13.5" fill="#64748b">返回结果与状态变化</text>
+
+<!-- External Environment -->
+<rect x="90" y="370" width="460" height="52" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="320" y="402" text-anchor="middle" font-size="16" font-weight="500" fill="#1f2937">外部环境：诗集目录 · 校订本知识库 · 草稿区 · 外部 API</text>
+</svg>

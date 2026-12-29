@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="t d">
+<title id="t">MCP 传输方式与多用户连接池隔离</title>
+<desc id="d">展示四种 MCP 传输方式的统一 Transport 抽象以及 Streamable HTTP 多用户共享连接池但隔离 Client 的架构</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="640" height="390" fill="#ffffff"/>
+
+<!-- 上半：Transport 抽象 -->
+<rect x="20" y="18" width="600" height="162" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="34" y="40" font-size="12.5" font-weight="700" fill="#1f2937">传输层无关性：JSON-RPC 2.0 统一封装为异步 (read, write) 消息流对</text>
+
+<rect x="34" y="54" width="136" height="112" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="102" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5494">Streamable HTTP</text>
+<text x="102" y="94" text-anchor="middle" font-size="10.5" fill="#1d5494">生产远程首选</text>
+<text x="44" y="116" font-size="10.5" fill="#3e4753">• 读超时默认 300s</text>
+<text x="44" y="134" font-size="10.5" fill="#3e4753">• SSE 单事件 1 MiB</text>
+<text x="44" y="152" font-size="10.5" fill="#3e4753">• 严守同源重定向</text>
+
+<rect x="180" y="54" width="136" height="112" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="248" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">stdio 本地管道</text>
+<text x="248" y="94" text-anchor="middle" font-size="10.5" fill="#64748b">桌面宿主 / CLI</text>
+<text x="190" y="116" font-size="10.5" fill="#3e4753">• stdin/stdout 读写</text>
+<text x="190" y="134" font-size="10.5" fill="#3e4753">• 环境变量白名单</text>
+<text x="190" y="152" font-size="10.5" fill="#3e4753">• 退出自动清子进程</text>
+
+<rect x="326" y="54" width="136" height="112" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="394" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">内存中传输</text>
+<text x="394" y="94" text-anchor="middle" font-size="10.5" fill="#64748b">单测 / 同进程内嵌</text>
+<text x="336" y="116" font-size="10.5" fill="#3e4753">• 直接传 MCPServer</text>
+<text x="336" y="134" font-size="10.5" fill="#3e4753">• 零端口零子进程</text>
+<text x="336" y="152" font-size="10.5" fill="#3e4753">• 完整过协议校验</text>
+
+<rect x="472" y="54" width="134" height="112" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="539" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#c84b31">旧版 SSE</text>
+<text x="539" y="94" text-anchor="middle" font-size="10.5" fill="#c84b31">规范已弃用</text>
+<text x="482" y="116" font-size="10.5" fill="#3e4753">• 仅兼容旧服务器</text>
+<text x="482" y="134" font-size="10.5" fill="#3e4753">• 超 1 MiB 断会话</text>
+<text x="482" y="152" font-size="10.5" fill="#3e4753">• 新项目禁止选用</text>
+
+<!-- 下半：多用户连接池与 Client 隔离 -->
+<rect x="20" y="198" width="600" height="174" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="34" y="220" font-size="12.5" font-weight="700" fill="#1d5494">多用户并发规范：共享 httpx2 连接池，严格隔离每用户 Client（防缓存串租户）</text>
+
+<rect x="34" y="236" width="166" height="50" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="117" y="257" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">用户甲 · Client A</text>
+<text x="117" y="274" text-anchor="middle" font-size="10.5" fill="#64748b">独立令牌 + 独立响应缓存</text>
+
+<rect x="34" y="298" width="166" height="50" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="117" y="319" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">用户乙 · Client B</text>
+<text x="117" y="336" text-anchor="middle" font-size="10.5" fill="#64748b">独立令牌 + 独立响应缓存</text>
+
+<line x1="200" y1="261" x2="258" y2="288" stroke="#3b82d6" stroke-width="1.4"/>
+<line x1="200" y1="323" x2="258" y2="296" stroke="#3b82d6" stroke-width="1.4"/>
+<polygon points="256,288 264,292 256,296" fill="#3b82d6"/>
+
+<rect x="266" y="252" width="176" height="80" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="354" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5494">共享连接池</text>
+<text x="354" y="295" text-anchor="middle" font-size="10.5" fill="#3e4753">AsyncHTTPTransport</text>
+<text x="354" y="315" text-anchor="middle" font-size="10.5" fill="#64748b">async with 只套在池上</text>
+
+<line x1="442" y1="292" x2="480" y2="292" stroke="#3b82d6" stroke-width="1.5"/>
+<polygon points="478,288 486,292 478,296" fill="#3b82d6"/>
+
+<rect x="488" y="252" width="118" height="80" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="547" y="284" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">远程 MCP</text>
+<text x="547" y="303" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">服务器</text>
+<text x="547" y="321" text-anchor="middle" font-size="10.5" fill="#64748b">/mcp 端点</text>
+</svg>
