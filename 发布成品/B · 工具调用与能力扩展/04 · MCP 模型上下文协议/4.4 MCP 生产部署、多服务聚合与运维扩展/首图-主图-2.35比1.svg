@@ -5,7 +5,7 @@
 <text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
 <text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">4.4</text>
 <path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
-<text x="44" y="168" text-anchor="start" font-size="45" font-weight="600" fill="#1f2937">MCP上线多实例与多服务，</text>
+<text x="44" y="168" text-anchor="start" font-size="39" font-weight="600" fill="#1f2937">MCP上线多实例与多服务，</text>
 <text x="43" y="256" text-anchor="start" font-size="48" font-weight="700" fill="#1f2937">怎么稳住运维？</text>
 <text x="46" y="336" text-anchor="start" font-size="24" font-weight="500" fill="#1d5494" letter-spacing="0.8">无状态扩展、多服务聚合与缓存稳定化</text>
 
