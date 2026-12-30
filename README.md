@@ -42,6 +42,7 @@ llm-to-agent/
 │   ├── D · Agent 系统架构与协作/
 │   ├── E · Agent 可观测、评测与持续优化/
 │   └── F · Agent 安全与生产化/
+├── scripts/                     # 固定化构建与验收脚本（SVG→2×PNG、HTML 渲染、预发布与全库自检）
 ├── .agents/skills/tech-explainer/  # 随库收录的中文技术写作与微信 HTML 排版 Skill
 └── AGENTS.md                    # 面向 AI Agent 的资料入库、汇编与发布协作规范
 ```
@@ -111,7 +112,12 @@ llm-to-agent/
 
 1. **Obsidian 沉浸式阅读（推荐）**：将仓库克隆到本地后，用 Obsidian 打开仓库根目录，从 [`从大模型到智能体.md`](./从大模型到智能体.md) 开始按双链浏览全书章节与官方文档原文。
 2. **GitHub 直接在线阅读**：直接点击上方章节索引、发布成品目录，或进入 [`资料/公众号.md`](./资料/公众号.md)、[`资料/知乎.md`](./资料/知乎.md) 查阅精选资料。
-3. **配合 AI Agent 协作维护**：仓库内置 [`AGENTS.md`](./AGENTS.md) 与 [`.agents/skills/tech-explainer/`](./.agents/skills/tech-explainer/SKILL.md)，支持按规范自动完成资料分流去重、原文汇编校验以及公众号文章 HTML 渲染。
+3. **配合 AI Agent 协作维护**：仓库内置 [`AGENTS.md`](./AGENTS.md)、[`.agents/skills/tech-explainer/`](./.agents/skills/tech-explainer/SKILL.md) 及 [`scripts/`](./scripts/) 自动化脚本，支持一键完成增量构建与全库质检：
+   ```sh
+   python3 scripts/build_release.py             # 增量渲染过期 SVG->2×PNG 与微信 HTML（支持 --chapter / --section）
+   python3 scripts/audit_release.py --strict    # 一键预发布验收（文风、排版、配图、HTML、清单与占比核算）
+   python3 scripts/audit_repo.py --stats        # 全库双链、原文库、资料表去重计数与各章统计自检
+   ```
 
 ## 相关项目
 
