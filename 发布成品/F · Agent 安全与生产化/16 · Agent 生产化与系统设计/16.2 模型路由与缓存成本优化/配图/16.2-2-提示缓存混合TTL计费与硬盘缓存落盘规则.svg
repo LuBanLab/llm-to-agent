@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="t d">
+<title id="t">提示缓存混合 TTL 计费与上下文硬盘缓存落盘规则</title>
+<desc id="d">上半部分展示显式提示缓存混合 TTL 按位置 A、B、C 分段计费规则与长 TTL 排在短 TTL 之前的约束；下半部分展示上下文硬盘缓存的三种落盘时机与 A+B、A+C、A+D 命中示例。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="430" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">提示缓存混合 TTL 计费与上下文硬盘缓存落盘规则</text>
+
+<!-- Top: Mixed TTL Billing -->
+<rect x="24" y="42" width="632" height="172" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="62" font-size="12" font-weight="600" fill="#1d5494">一、显式提示缓存混合 TTL 计费（硬约束：1 小时块必须排在 5 分钟块之前）</text>
+
+<!-- Segmented Token Bar -->
+<rect x="38" y="76" width="236" height="44" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="156" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">0 → A：缓存读取命中（0.1×）</text>
+<text x="156" y="112" text-anchor="middle" font-size="9.5" fill="#3e4753">示意 4,000 词元 · $0.0012</text>
+
+<rect x="278" y="76" width="180" height="44" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="368" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">A → B：1h 缓存写入（2×）</text>
+<text x="368" y="112" text-anchor="middle" font-size="9.5" fill="#64748b">B − A = 2,000 词元 · $0.0120</text>
+
+<rect x="462" y="76" width="180" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="552" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">B → C：5m 缓存写入（1.25×）</text>
+<text x="552" y="112" text-anchor="middle" font-size="9.5" fill="#64748b">C − B = 2,000 词元 · $0.0075</text>
+
+<!-- Position Markers A, B, C -->
+<line x1="276" y1="120" x2="276" y2="136" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="276" y="149" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">位置 A (4,000)</text>
+
+<line x1="460" y1="120" x2="460" y2="136" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="460" y="149" text-anchor="middle" font-size="10" font-weight="600" fill="#1f2937">位置 B (6,000)</text>
+
+<line x1="640" y1="120" x2="640" y2="136" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="615" y="149" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">位置 C (8,000)</text>
+
+<!-- Pre-warming Note Strip -->
+<rect x="38" y="162" width="604" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="50" y="179" font-size="10.5" font-weight="600" fill="#1f2937">缓存预热（max_tokens: 0）</text>
+<text x="195" y="179" font-size="10" fill="#3e4753">断点放在共享前缀末尾，勿放占位词；输出计费为 0，写入照常计费</text>
+<text x="50" y="195" font-size="10" fill="#c84b31">互斥限制：不可与 stream:true、扩展思考、结构化输出、强制 tool_choice、批处理混用</text>
+
+<!-- Bottom: Context Disk Cache -->
+<rect x="24" y="228" width="632" height="186" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="38" y="248" font-size="12" font-weight="600" fill="#1d5494">二、上下文硬盘缓存（自动落盘 · 完整匹配缓存前缀单元方可命中）</text>
+
+<!-- Three Disk Dump Triggers -->
+<rect x="38" y="259" width="194" height="38" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="135" y="275" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">时机 1：请求结束落盘</text>
+<text x="135" y="290" text-anchor="middle" font-size="9.5" fill="#64748b">用户输入末 &amp; 模型输出末各落一单元</text>
+
+<rect x="243" y="259" width="194" height="38" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="340" y="275" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">时机 2：公共前缀检测落盘</text>
+<text x="340" y="290" text-anchor="middle" font-size="9.5" fill="#64748b">多次请求发现公共前缀后独立落盘</text>
+
+<rect x="448" y="259" width="194" height="38" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="545" y="275" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">时机 3：固定词元间隔落盘</text>
+<text x="545" y="290" text-anchor="middle" font-size="9.5" fill="#64748b">超长输入/输出按间隔提前切分落盘</text>
+
+<!-- Example Flow: Round 1 -> Round 2 -> Round 3 -->
+<rect x="38" y="310" width="182" height="90" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="129" y="329" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">第 1 轮：A + B</text>
+<text x="129" y="348" text-anchor="middle" font-size="10" fill="#64748b">未命中（冷启动）</text>
+<text x="129" y="366" text-anchor="middle" font-size="10" fill="#3e4753">落盘单元：[ A + B ]</text>
+<text x="129" y="386" text-anchor="middle" font-size="9.5" fill="#64748b">例：全唐诗长文 + 问题 B</text>
+
+<line x1="220" y1="355" x2="246" y2="355" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-g)"/>
+
+<rect x="248" y="310" width="184" height="90" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.1"/>
+<text x="340" y="329" text-anchor="middle" font-size="11" font-weight="600" fill="#c84b31">第 2 轮：A + C</text>
+<text x="340" y="348" text-anchor="middle" font-size="10" fill="#c84b31">未命中（不完整匹配 A+B）</text>
+<text x="340" y="366" text-anchor="middle" font-size="10" fill="#1f2937">识别公共前缀 → 落盘 [ A ]</text>
+<text x="340" y="386" text-anchor="middle" font-size="9.5" fill="#64748b">同时落盘新单元 [ A + C ]</text>
+
+<line x1="432" y1="355" x2="458" y2="355" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="460" y="310" width="182" height="90" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="551" y="329" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">第 3 轮：A + D</text>
+<text x="551" y="348" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">命中缓存前缀单元 [ A ]</text>
+<text x="551" y="366" text-anchor="middle" font-size="10" fill="#3e4753">仅重算增量 D · 随机性不变</text>
+<text x="551" y="386" text-anchor="middle" font-size="9.5" fill="#64748b">记入 prompt_cache_hit_tokens</text>
+</svg>

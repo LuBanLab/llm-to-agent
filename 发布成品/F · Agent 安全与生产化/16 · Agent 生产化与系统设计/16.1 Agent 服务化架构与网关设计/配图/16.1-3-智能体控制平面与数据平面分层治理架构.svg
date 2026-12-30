@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">智能体控制平面与数据平面分层治理架构</title>
+<desc id="d">展示顶层智能体控制平面的八大核心治理能力，中层数据平面中的多智能体执行，以及底层 AI 网关与 MCP 协议交互层。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">智能体控制平面与数据平面分层治理架构</text>
+
+<!-- Layer 1: Agent Control Plane -->
+<rect x="24" y="44" width="632" height="150" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="38" y="65" font-size="12" font-weight="600" fill="#1d5494">智能体控制平面（系统级统筹治理 · 防止多部门智能体蔓延）</text>
+
+<!-- 8 capabilities: 4x2 -->
+<rect x="38" y="76" width="144" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="110" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">访问控制</text>
+<text x="110" y="113" text-anchor="middle" font-size="9.5" fill="#64748b">双向鉴权 · 最小权限</text>
+
+<rect x="191" y="76" width="144" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="263" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">智能体/工具注册表</text>
+<text x="263" y="113" text-anchor="middle" font-size="9.5" fill="#64748b">集中目录 · 发现与复用</text>
+
+<rect x="344" y="76" width="144" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="416" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">运行时策略执行</text>
+<text x="416" y="113" text-anchor="middle" font-size="9.5" fill="#64748b">动态规则校验 · 审批红线</text>
+
+<rect x="497" y="76" width="145" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="569" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">请求路由与编排</text>
+<text x="569" y="113" text-anchor="middle" font-size="9.5" fill="#64748b">按意图分派多智能体</text>
+
+<rect x="38" y="134" width="144" height="48" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="110" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">执行管理</text>
+<text x="110" y="171" text-anchor="middle" font-size="9.5" fill="#64748b">出入校验 · 重试与容错</text>
+
+<rect x="191" y="134" width="144" height="48" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="263" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">状态与记忆管理</text>
+<text x="263" y="171" text-anchor="middle" font-size="9.5" fill="#64748b">跨会话上下文持久化</text>
+
+<rect x="344" y="134" width="144" height="48" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="416" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">全生命周期管理</text>
+<text x="416" y="171" text-anchor="middle" font-size="9.5" fill="#64748b">版本/发布/审计/退役</text>
+
+<rect x="497" y="134" width="145" height="48" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="569" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">遥测与反馈闭环</text>
+<text x="569" y="171" text-anchor="middle" font-size="9.5" fill="#64748b">日志/指标/追踪反哺路由</text>
+
+<!-- Vertical connectors Control -> Data Plane -->
+<line x1="210" y1="194" x2="210" y2="218" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<text x="220" y="210" font-size="9.5" fill="#1d5494">下发策略 / 路由 / 凭证</text>
+<line x1="470" y1="220" x2="470" y2="196" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+<text x="480" y="210" font-size="9.5" fill="#64748b">回传轨迹与审计日志</text>
+
+<!-- Layer 2: Data Plane -->
+<rect x="24" y="220" width="632" height="82" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="239" font-size="11.5" font-weight="600" fill="#475569">数据平面（各业务线智能体实际执行任务与工具调用）</text>
+
+<rect x="38" y="248" width="188" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="132" y="267" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">异文校勘智能体</text>
+<text x="132" y="283" text-anchor="middle" font-size="9.5" fill="#64748b">多版本古诗比对与注疏</text>
+
+<rect x="246" y="248" width="188" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="340" y="267" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">读者客服智能体</text>
+<text x="340" y="283" text-anchor="middle" font-size="9.5" fill="#64748b">查考引导与工单升级</text>
+
+<rect x="454" y="248" width="188" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="548" y="267" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">典籍入库质检智能体</text>
+<text x="548" y="283" text-anchor="middle" font-size="9.5" fill="#64748b">自动校对目录与元数据</text>
+
+<!-- Vertical connectors Data Plane -> Protocol/Gateway -->
+<line x1="170" y1="302" x2="170" y2="324" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="510" y1="302" x2="510" y2="324" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Layer 3: AI Gateway & MCP Layer -->
+<rect x="24" y="326" width="306" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="177" y="348" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">AI 网关层（统一模型流量入口）</text>
+<text x="177" y="367" text-anchor="middle" font-size="10" fill="#64748b">多厂商 LLM 路由 · 限流 · 脱敏 · 故障转移</text>
+<text x="177" y="383" text-anchor="middle" font-size="9.5" fill="#64748b">跨模型互操作，避免单一供应商锁定</text>
+
+<rect x="350" y="326" width="306" height="68" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="503" y="348" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">MCP 协议层（单次交互上下文标准）</text>
+<text x="503" y="367" text-anchor="middle" font-size="10" fill="#3e4753">规范单次请求如何传入工具、资源与数据</text>
+<text x="503" y="383" text-anchor="middle" font-size="9.5" fill="#64748b">与控制平面分层互补，各司其职</text>
+</svg>

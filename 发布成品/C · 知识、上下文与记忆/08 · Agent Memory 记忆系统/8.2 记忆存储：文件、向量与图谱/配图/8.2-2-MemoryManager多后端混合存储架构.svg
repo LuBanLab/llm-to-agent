@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">MemoryManager 统一调度与四类记忆多后端混合存储架构</title>
+<desc id="d">展示 MemoryTool 与 MemoryManager 关注点分离，按配置将工作记忆、情景记忆、语义记忆与感知记忆分别路由至纯内存、SQLite+Qdrant、Neo4j+Qdrant 及按模态分离的向量集合。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">MemoryManager 多后端混合存储：一入口调四类引擎</text>
+
+<!-- Top: MemoryTool -> MemoryManager -->
+<rect x="24" y="46" width="210" height="54" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="129" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">MemoryTool（统一工具入口）</text>
+<text x="129" y="87" text-anchor="middle" font-size="10" fill="#64748b">接收 Agent 读写、检索与整合参数</text>
+
+<line x1="234" y1="73" x2="274" y2="73" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<rect x="276" y="46" width="380" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="466" y="69" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">MemoryManager（统一协调与按需开关）</text>
+<text x="466" y="87" text-anchor="middle" font-size="10" fill="#3e4753">enable_working / episodic / semantic / perceptual 按需装配</text>
+
+<!-- Vertical Fan-out Connectors -->
+<line x1="466" y1="100" x2="466" y2="122" stroke="#3b82d6" stroke-width="1.4"/>
+<line x1="99" y1="122" x2="581" y2="122" stroke="#3b82d6" stroke-width="1.4"/>
+<line x1="99" y1="122" x2="99" y2="142" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="260" y1="122" x2="260" y2="142" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="421" y1="122" x2="421" y2="142" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="581" y1="122" x2="581" y2="142" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Col 1: WorkingMemory -->
+<rect x="24" y="144" width="150" height="106" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="99" y="166" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">WorkingMemory</text>
+<text x="99" y="182" text-anchor="middle" font-size="10" fill="#64748b">工作记忆（临时）</text>
+<text x="99" y="203" text-anchor="middle" font-size="10" fill="#3e4753">容量上限（默认50条）</text>
+<text x="99" y="219" text-anchor="middle" font-size="10" fill="#3e4753">TTL 过期（60分钟）</text>
+<text x="99" y="235" text-anchor="middle" font-size="10" fill="#3e4753">TF-IDF + 关键词匹配</text>
+
+<line x1="99" y1="250" x2="99" y2="274" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<rect x="24" y="276" width="150" height="110" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="99" y="302" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">纯内存列表</text>
+<text x="99" y="324" text-anchor="middle" font-size="10" fill="#64748b">零网络与推理延迟</text>
+<text x="99" y="342" text-anchor="middle" font-size="10" fill="#64748b">重启即清，不落盘</text>
+<text x="99" y="366" text-anchor="middle" font-size="10" fill="#1d5494">极速瞬时响应</text>
+
+<!-- Col 2: EpisodicMemory -->
+<rect x="185" y="144" width="150" height="106" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="260" y="166" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">EpisodicMemory</text>
+<text x="260" y="182" text-anchor="middle" font-size="10" fill="#64748b">情景记忆（事件）</text>
+<text x="260" y="203" text-anchor="middle" font-size="10" fill="#3e4753">维护会话时间索引</text>
+<text x="260" y="219" text-anchor="middle" font-size="10" fill="#3e4753">结构化条件预过滤</text>
+<text x="260" y="235" text-anchor="middle" font-size="10" fill="#3e4753">0.8 向量 + 0.2 近因</text>
+
+<line x1="260" y1="250" x2="260" y2="274" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<rect x="185" y="276" width="150" height="110" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="260" y="302" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">SQLite + Qdrant</text>
+<text x="260" y="324" text-anchor="middle" font-size="10" fill="#64748b">SQLite：结构查询</text>
+<text x="260" y="342" text-anchor="middle" font-size="10" fill="#64748b">Qdrant：语义召回</text>
+<text x="260" y="366" text-anchor="middle" font-size="10" fill="#1d5494">时序复盘 + 语义匹配</text>
+
+<!-- Col 3: SemanticMemory -->
+<rect x="346" y="144" width="150" height="106" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="421" y="166" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">SemanticMemory</text>
+<text x="421" y="182" text-anchor="middle" font-size="10" fill="#3e4753">语义记忆（知识）</text>
+<text x="421" y="203" text-anchor="middle" font-size="10" fill="#3e4753">NLP 自动抽实体关系</text>
+<text x="421" y="219" text-anchor="middle" font-size="10" fill="#3e4753">向量元数据挂实体 ID</text>
+<text x="421" y="235" text-anchor="middle" font-size="10" fill="#3e4753">0.7 向量 + 0.3 图谱</text>
+
+<line x1="421" y1="250" x2="421" y2="274" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="346" y="276" width="150" height="110" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="421" y="302" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">Neo4j + Qdrant</text>
+<text x="421" y="324" text-anchor="middle" font-size="10" fill="#3e4753">Neo4j：实体图谱推理</text>
+<text x="421" y="342" text-anchor="middle" font-size="10" fill="#3e4753">Qdrant：概念相似度</text>
+<text x="421" y="366" text-anchor="middle" font-size="10" fill="#1d5494">跨实体关联联想</text>
+
+<!-- Col 4: PerceptualMemory -->
+<rect x="506" y="144" width="150" height="106" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="581" y="166" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">PerceptualMemory</text>
+<text x="581" y="182" text-anchor="middle" font-size="10" fill="#64748b">感知记忆（多模态）</text>
+<text x="581" y="203" text-anchor="middle" font-size="10" fill="#3e4753">文本 / CLIP / CLAP</text>
+<text x="581" y="219" text-anchor="middle" font-size="10" fill="#3e4753">同模态与跨模态召回</text>
+<text x="581" y="235" text-anchor="middle" font-size="10" fill="#3e4753">保留原图资源引用</text>
+
+<line x1="581" y1="250" x2="581" y2="274" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<rect x="506" y="276" width="150" height="110" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="581" y="302" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">按模态分离集合</text>
+<text x="581" y="324" text-anchor="middle" font-size="10" fill="#64748b">perceptual_text</text>
+<text x="581" y="340" text-anchor="middle" font-size="10" fill="#64748b">perceptual_image</text>
+<text x="581" y="356" text-anchor="middle" font-size="10" fill="#64748b">perceptual_audio</text>
+<text x="581" y="374" text-anchor="middle" font-size="9.5" fill="#1d5494">防异构向量维度冲突</text>
+</svg>

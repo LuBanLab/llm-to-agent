@@ -1,6 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img">
-<title>写入防丢失、选择防冗余、压缩防过载、隔离防冲突，配合外部存储、即时探索与独立子代理构成长程上下文闭环。</title><desc>写入与选择/按需读笔记/保留必要信息 压缩与卸载/摘要附索引/原件留在窗外 隔离/限定任务范围/只回传结果</desc>
-<defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
-<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="960" height="482" rx="6" fill="white" stroke="none" stroke-width="1.5"/><path d="M75 119v86" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><circle cx="75" cy="91" r="27" fill="#eaf3fc"/><text x="75" y="101" data-max="900" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">1</text><text x="132" y="102" data-max="200" font-size="32" fill="#17283e" font-weight="600" text-anchor="start">写入与选择</text><rect x="361" y="42" width="560" height="98" rx="6" fill="#f5f8fc" stroke="none" stroke-width="1.5"/><text x="495" y="100" data-max="239" font-size="28" fill="#546780" font-weight="500" text-anchor="middle">按需读笔记</text><path d="M626 91h40" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="794" y="100" data-max="221" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">保留必要信息</text><path d="M75 267v86" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><circle cx="75" cy="239" r="27" fill="#eaf3fc"/><text x="75" y="249" data-max="900" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">2</text><text x="132" y="250" data-max="200" font-size="32" fill="#17283e" font-weight="600" text-anchor="start">压缩与卸载</text><rect x="361" y="190" width="560" height="98" rx="6" fill="#f5f8fc" stroke="none" stroke-width="1.5"/><text x="495" y="248" data-max="239" font-size="28" fill="#546780" font-weight="500" text-anchor="middle">摘要附索引</text><path d="M626 239h40" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="794" y="248" data-max="221" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">原件留在窗外</text><circle cx="75" cy="387" r="27" fill="#3b82d6"/><text x="75" y="397" data-max="900" font-size="29" fill="white" font-weight="600" text-anchor="middle">3</text><text x="132" y="398" data-max="200" font-size="32" fill="#17283e" font-weight="600" text-anchor="start">隔离</text><rect x="361" y="338" width="560" height="98" rx="6" fill="#f5f8fc" stroke="none" stroke-width="1.5"/><text x="495" y="396" data-max="239" font-size="28" fill="#546780" font-weight="500" text-anchor="middle">限定任务范围</text><path d="M626 387h40" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="794" y="396" data-max="221" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">只回传结果</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">上下文工程写、选、压、隔四策略与三层卸载架构</title>
+<desc id="d">上半部分展示写入、选择、压缩、隔离四个核心动作闭环，下半部分展示窗内活动视图、精简索引与结构化笔记、外部存储与子代理沙箱隔离三层卸载架构。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">上下文工程闭环：写、选、压、隔四策略与三层窗外卸载架构</text>
+
+<!-- Top: 4 Actions -->
+<rect x="24" y="48" width="150" height="114" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="99" y="72" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">写入 Write</text>
+<text x="99" y="91" text-anchor="middle" font-size="10.5" fill="#c84b31">防信息丢失</text>
+<text x="36" y="112" font-size="10.5" fill="#3e4753">• Task State 落盘</text>
+<text x="36" y="130" font-size="10.5" fill="#3e4753">• 大结果卸载</text>
+<text x="36" y="148" font-size="10.5" fill="#3e4753">• 结构化笔记/双层记忆</text>
+
+<line x1="174" y1="105" x2="188" y2="105" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="190" y="48" width="146" height="114" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="263" y="72" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">选择 Select</text>
+<text x="263" y="91" text-anchor="middle" font-size="10.5" fill="#64748b">防信息冗余</text>
+<text x="202" y="112" font-size="10.5" fill="#3e4753">• 权限前置过滤</text>
+<text x="202" y="130" font-size="10.5" fill="#3e4753">• GSSC 相关性+新近性</text>
+<text x="202" y="148" font-size="10.5" fill="#3e4753">• 工具搜索/即时只读</text>
+
+<line x1="336" y1="105" x2="350" y2="105" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="352" y="48" width="146" height="114" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="425" y="72" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">压缩 Compress</text>
+<text x="425" y="91" text-anchor="middle" font-size="10.5" fill="#64748b">防信息过载</text>
+<text x="364" y="112" font-size="10.5" fill="#3e4753">• 服务端按需/阈值压缩</text>
+<text x="364" y="130" font-size="10.5" fill="#3e4753">• 旧工具/思考块清除</text>
+<text x="364" y="148" font-size="10.5" fill="#3e4753">• 规则与智能修剪</text>
+
+<line x1="498" y1="105" x2="512" y2="105" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="514" y="48" width="142" height="114" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="585" y="72" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">隔离 Isolate</text>
+<text x="585" y="91" text-anchor="middle" font-size="10.5" fill="#c84b31">防信息冲突</text>
+<text x="526" y="112" font-size="10.5" fill="#3e4753">• 六级作用域隔离</text>
+<text x="526" y="130" font-size="10.5" fill="#3e4753">• MCP Roots+权限校验</text>
+<text x="526" y="148" font-size="10.5" fill="#3e4753">• 子代理与沙箱隔离</text>
+
+<!-- Bottom: 3-Layer Offloading & Isolation Architecture -->
+<rect x="24" y="182" width="632" height="206" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="204" font-size="12" font-weight="600" fill="#475569">三层卸载与隔离落地架构（高信号留窗内，海量事实与长程状态留窗外）</text>
+
+<rect x="38" y="218" width="604" height="44" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="52" y="237" font-size="11.5" font-weight="600" fill="#1d5494">第 1 层 · 窗口内 Active Context（工作台）</text>
+<text x="52" y="254" font-size="10.5" fill="#3e4753">目标约束 + 当前任务状态 + 近期原文 + 结构化摘要 + 子代理回传的 1,000–2,000 词元凝练结论</text>
+
+<rect x="38" y="274" width="604" height="44" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="293" font-size="11.5" font-weight="600" fill="#1f2937">第 2 层 · 精简索引与结构化笔记（YAML + Markdown / Letta 双层记忆）</text>
+<text x="52" y="310" font-size="10.5" fill="#64748b">先读目录与精简索引定位条目，按需取回完整笔记；区分用户要求 / 系统观察 / 模型推断</text>
+
+<rect x="38" y="330" width="604" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="349" font-size="11.5" font-weight="600" fill="#1f2937">第 3 层 · 外部存储 + 子代理独立窗口 + 沙箱执行处理层</text>
+<text x="52" y="366" font-size="10.5" fill="#64748b">Workspace 大文件按行分页读取 · 用户/会话/片段三层租户隔离 · 沙箱过滤转换原始输出后再回主模型</text>
+
 </svg>

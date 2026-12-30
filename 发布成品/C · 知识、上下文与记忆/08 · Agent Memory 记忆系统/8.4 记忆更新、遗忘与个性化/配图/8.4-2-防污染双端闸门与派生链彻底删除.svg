@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="t d">
+<title id="t">记忆防污染双端闸门与六步派生链彻底删除闭环</title>
+<desc id="d">上部展示写入端与读取端双重闸门拦截记忆污染、指令污染与跨租户污染；下部展示从稳定资产 ID 出发沿派生链完成阻断、删原文、清衍生、改引用、留审计到验证回归的六步彻底删除流程。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="420" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">防污染双端闸门与基于稳定资产 ID 的六步彻底删除</text>
+
+<!-- Top: 3 Pollution Risks + Write/Read Gates -->
+<rect x="24" y="44" width="632" height="148" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="64" font-size="11.5" font-weight="600" fill="#475569">三类高危污染面与写入/读取双端防护闸门</text>
+
+<rect x="38" y="76" width="170" height="102" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="123" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c84b31">三类污染风险</text>
+<text x="48" y="116" font-size="10" fill="#3e4753">1. 记忆污染：错推测当经验</text>
+<text x="48" y="135" font-size="10" fill="#3e4753">2. 指令污染：文本冒充规则</text>
+<text x="48" y="154" font-size="10" fill="#3e4753">3. 跨租户污染：缓存/索引串线</text>
+
+<line x1="208" y1="127" x2="232" y2="127" stroke="#c84b31" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arr-r)"/>
+
+<rect x="234" y="76" width="194" height="102" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="331" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">写入端闸门（入库前）</text>
+<text x="246" y="115" font-size="10" fill="#3e4753">• 来源识别与事实验证</text>
+<text x="246" y="132" font-size="10" fill="#3e4753">• 敏感数据检测与作用域绑定</text>
+<text x="246" y="149" font-size="10" fill="#3e4753">• 冲突检查，高风险先入候选区</text>
+<text x="246" y="166" font-size="9.5" fill="#64748b">  经规则或人工复核后才发布</text>
+
+<line x1="428" y1="127" x2="452" y2="127" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="454" y="76" width="188" height="102" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="548" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">读取端闸门（召回后）</text>
+<text x="466" y="115" font-size="10" fill="#3e4753">• 租户与用户身份前置过滤</text>
+<text x="466" y="132" font-size="10" fill="#3e4753">• 信任等级标记</text>
+<text x="466" y="149" font-size="10" fill="#3e4753">• 指令与数据严格分离</text>
+<text x="466" y="166" font-size="10" fill="#3e4753">• 最小披露与最终输出审查</text>
+
+<!-- Bottom: 6-step Derived-Chain Deletion -->
+<rect x="24" y="208" width="632" height="196" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="228" font-size="11.5" font-weight="600" fill="#1f2937">六步派生链彻底删除（沿稳定资产 ID 追踪血缘，杜绝索引重建复活）</text>
+
+<!-- Row A: Steps 1-3 -->
+<rect x="38" y="242" width="184" height="62" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="130" y="262" text-anchor="middle" font-size="11" font-weight="600" fill="#c84b31">1. 立即阻断读取</text>
+<text x="130" y="280" text-anchor="middle" font-size="10" fill="#3e4753">禁止新查询与 Context 注入</text>
+<text x="130" y="295" text-anchor="middle" font-size="9.5" fill="#64748b">第一时间止血生效</text>
+
+<line x1="222" y1="273" x2="246" y2="273" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="248" y="242" width="184" height="62" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="340" y="262" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">2. 删/隔原始内容</text>
+<text x="340" y="280" text-anchor="middle" font-size="10" fill="#3e4753">清理原始对话与源记录</text>
+<text x="340" y="295" text-anchor="middle" font-size="9.5" fill="#64748b">切断下游重建源头</text>
+
+<line x1="432" y1="273" x2="456" y2="273" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="458" y="242" width="184" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="550" y="262" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">3. 清扫全部派生层</text>
+<text x="550" y="280" text-anchor="middle" font-size="10" fill="#3e4753">摘要 · 向量 · 缓存 · 图谱实体</text>
+<text x="550" y="295" text-anchor="middle" font-size="9.5" fill="#3e4753">非仅删单条向量记录</text>
+
+<!-- Connector from Step 3 down to Step 4 -->
+<path d="M550,304 L550,316 L130,316 L130,326" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Row B: Steps 4-6 -->
+<rect x="38" y="328" width="184" height="62" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="130" y="348" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">4. 更新下游引用</text>
+<text x="130" y="366" text-anchor="middle" font-size="10" fill="#3e4753">刷新 Manifest / Skill / 评测集</text>
+<text x="130" y="381" text-anchor="middle" font-size="9.5" fill="#64748b">移除失效引用锚点</text>
+
+<line x1="222" y1="359" x2="246" y2="359" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="248" y="328" width="184" height="62" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="340" y="348" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">5. 最小化审计证明</text>
+<text x="340" y="366" text-anchor="middle" font-size="10" fill="#3e4753">留存法定最小删除凭证</text>
+<text x="340" y="381" text-anchor="middle" font-size="9.5" fill="#64748b">不夹带已撤回业务原文</text>
+
+<line x1="432" y1="359" x2="456" y2="359" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="458" y="328" width="184" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="550" y="348" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">6. 回归复测验证</text>
+<text x="550" y="366" text-anchor="middle" font-size="10" fill="#3e4753">抽测受影响 Agent 版本</text>
+<text x="550" y="381" text-anchor="middle" font-size="9.5" fill="#3e4753">确认重建后仍零召回</text>
+</svg>

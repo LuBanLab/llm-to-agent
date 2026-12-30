@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" role="img" aria-labelledby="t d">
+<title id="t">训练、评估与测试三集隔离及数据验证闭环</title>
+<desc id="d">展示原始与合成样本经四步数据验证后严格切分为非重叠的训练集、评估集与测试集，并同步持久化超参数与结果供实验聚合与审计复现。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="370" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">黄金评测集建设：三集严格隔离与可审计数据验证</text>
+
+<!-- Left: Source + Validation -->
+<rect x="24" y="50" width="166" height="162" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="107" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">源数据与四项验证</text>
+<rect x="36" y="84" width="142" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="107" y="100" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">真实 + 合成补齐</text>
+<text x="107" y="114" text-anchor="middle" font-size="9.5" fill="#64748b">单/多步·正反轨·边缘题</text>
+<text x="40" y="138" font-size="10" fill="#3e4753">1. 数据质量与隔离检查</text>
+<text x="40" y="155" font-size="10" fill="#3e4753">2. 来源与沿袭关系溯源</text>
+<text x="40" y="172" font-size="10" fill="#3e4753">3. 任务相关性核验</text>
+<text x="40" y="189" font-size="10" fill="#3e4753">4. 标签与参考轨迹确认</text>
+
+<!-- Branching arrows to 3 disjoint splits -->
+<path d="M190,131 L226,131 L226,76 L252,76" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<path d="M190,131 L252,131" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M190,131 L226,131 L226,186 L252,186" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- 3 Disjoint Splits -->
+<rect x="256" y="50" width="210" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="270" y="71" font-size="11.5" font-weight="600" fill="#1f2937">训练集（Training）</text>
+<text x="270" y="88" font-size="10" fill="#64748b">用于生成或微调模型参数</text>
+
+<rect x="256" y="106" width="210" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="270" y="127" font-size="11.5" font-weight="600" fill="#1d5494">黄金评估集（Evaluation）</text>
+<text x="270" y="144" font-size="10" fill="#3e4753">开发期反复对比提示与配置</text>
+
+<rect x="256" y="162" width="210" height="50" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="270" y="183" font-size="11.5" font-weight="600" fill="#1d5494">独立测试集（Test）</text>
+<text x="270" y="200" font-size="10" fill="#3e4753">定稿后终验 · 严禁参与调优</text>
+
+<!-- Non-overlap barrier box on right -->
+<rect x="492" y="50" width="164" height="162" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="574" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="#c84b31">非重叠隔离红线</text>
+<line x1="508" y1="86" x2="640" y2="86" stroke="#f5c2b8" stroke-width="1"/>
+<text x="574" y="108" text-anchor="middle" font-size="10.5" fill="#3e4753">三集之间严禁交叉复用</text>
+<text x="574" y="128" text-anchor="middle" font-size="10" fill="#64748b">不用训练集跑评估</text>
+<text x="574" y="146" text-anchor="middle" font-size="10" fill="#64748b">不用评估集报终验成绩</text>
+<text x="574" y="170" text-anchor="middle" font-size="10" font-weight="600" fill="#c84b31">定期版本管理与审计</text>
+<text x="574" y="188" text-anchor="middle" font-size="9.5" fill="#64748b">随真实用户分布迭代更新</text>
+
+<line x1="466" y1="131" x2="488" y2="131" stroke="#c84b31" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+<!-- Bottom: Experiment Persistence & Reproducibility -->
+<line x1="361" y1="212" x2="361" y2="244" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="24" y="248" width="632" height="102" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="270" font-size="12" font-weight="600" fill="#475569">全周期文档记录、超参数持久化与实验结果聚合</text>
+
+<rect x="38" y="282" width="186" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="131" y="303" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">精细与宏观超参数</text>
+<text x="131" y="321" text-anchor="middle" font-size="10" fill="#64748b">分块/嵌入/检索 + 端到端</text>
+
+<line x1="224" y1="309" x2="244" y2="309" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="248" y="282" width="186" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="341" y="303" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">自动持久化与图表</text>
+<text x="341" y="321" text-anchor="middle" font-size="10" fill="#64748b">聚合数百次运行定位峰谷</text>
+
+<line x1="434" y1="309" x2="454" y2="309" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="458" y="282" width="184" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="550" y="303" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">独立审查可复现</text>
+<text x="550" y="321" text-anchor="middle" font-size="10" fill="#3e4753">第三方按档重跑结果相近</text>
+</svg>

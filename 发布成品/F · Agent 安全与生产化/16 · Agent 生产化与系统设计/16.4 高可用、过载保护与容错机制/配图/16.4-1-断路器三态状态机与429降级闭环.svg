@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="t d">
+<title id="t">断路器三态状态机与 HTTP 429 降级闭环</title>
+<desc id="d">上半部分展示断路器关闭、打开、半开三态切换及失败与成功计数器机制；下半部分展示面对 HTTP 429 过载时的缓存降级、动态阈值监控与运维扩容闭环。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="400" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">断路器三态状态机与 HTTP 429 降级闭环</text>
+
+<!-- Top: 3-State Machine -->
+<rect x="24" y="44" width="632" height="196" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="64" font-size="12" font-weight="600" fill="#475569">一、断路器三态转换机制（组合重试模式时：一旦熔断即刻停止重试）</text>
+
+<!-- State 1: Closed -->
+<rect x="38" y="88" width="164" height="96" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="120" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">关闭（Closed）</text>
+<text x="120" y="130" text-anchor="middle" font-size="10" fill="#3e4753">正常放行远程调用</text>
+<text x="120" y="148" text-anchor="middle" font-size="9.5" fill="#64748b">基于时间窗统计失败次数</text>
+<text x="120" y="165" text-anchor="middle" font-size="9.5" fill="#64748b">定期重置计数防偶发误触</text>
+
+<!-- Closed -> Open -->
+<line x1="202" y1="122" x2="256" y2="122" stroke="#c84b31" stroke-width="1.5" marker-end="url(#arr-r)"/>
+<text x="229" y="108" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c84b31">失败达阈值</text>
+<text x="229" y="136" text-anchor="middle" font-size="9" fill="#c84b31">或 429 加速</text>
+
+<!-- State 2: Open -->
+<rect x="258" y="88" width="164" height="96" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+<text x="340" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="#c84b31">打开（Open）</text>
+<text x="340" y="130" text-anchor="middle" font-size="10" fill="#1f2937">立即快速失败或返降级值</text>
+<text x="340" y="148" text-anchor="middle" font-size="9.5" fill="#64748b">不发流量 · 启动超时计时器</text>
+<text x="340" y="165" text-anchor="middle" font-size="9.5" fill="#64748b">支持递增超时 / 主动 Ping</text>
+
+<!-- Open -> Half-Open -->
+<line x1="422" y1="122" x2="476" y2="122" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<text x="449" y="112" text-anchor="middle" font-size="9.5" fill="#1d5494">超时到期</text>
+
+<!-- State 3: Half-Open -->
+<rect x="478" y="88" width="164" height="96" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="560" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">半开（Half-Open）</text>
+<text x="560" y="130" text-anchor="middle" font-size="10" fill="#3e4753">放行有限试探请求</text>
+<text x="560" y="148" text-anchor="middle" font-size="9.5" fill="#64748b">防苏醒服务再被洪峰淹没</text>
+<text x="560" y="165" text-anchor="middle" font-size="9.5" fill="#64748b">维护连续成功计数器</text>
+
+<!-- Half-Open -> Open (failure) -->
+<path d="M478 156 L424 156" fill="none" stroke="#c84b31" stroke-width="1.4" marker-end="url(#arr-r)"/>
+<text x="451" y="172" text-anchor="middle" font-size="9.5" fill="#c84b31">任一失败重开</text>
+
+<!-- Half-Open -> Closed (success) -->
+<path d="M560 184 L560 220 L120 220 L120 186" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<text x="340" y="213" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">试探连续成功达阈值 → 切回关闭并清零失败计数</text>
+
+<!-- Bottom: HTTP 429 Graceful Degradation & Dynamic Threshold Loop -->
+<rect x="24" y="254" width="632" height="132" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="38" y="274" font-size="12" font-weight="600" fill="#1d5494">二、HTTP 429 过载降级与动态阈值告警闭环（示意：古诗注疏库配额超限）</text>
+
+<rect x="38" y="288" width="142" height="84" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="109" y="309" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">流 A → 流 B</text>
+<text x="109" y="328" text-anchor="middle" font-size="9.5" fill="#c84b31">触发 HTTP 429</text>
+<text x="109" y="345" text-anchor="middle" font-size="9.5" fill="#64748b">断路器即时跳闸</text>
+<text x="109" y="361" text-anchor="middle" font-size="9.5" fill="#64748b">切断下游过载流量</text>
+
+<line x1="180" y1="330" x2="202" y2="330" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="204" y="288" width="142" height="84" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="275" y="309" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">优雅降级响应</text>
+<text x="275" y="328" text-anchor="middle" font-size="9.5" fill="#3e4753">返回缓存或默认诗注</text>
+<text x="275" y="345" text-anchor="middle" font-size="9.5" fill="#3e4753">界面提示暂不可用</text>
+<text x="275" y="361" text-anchor="middle" font-size="9.5" fill="#64748b">保住全站核心可用</text>
+
+<line x1="346" y1="330" x2="368" y2="330" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="370" y="288" width="136" height="84" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="438" y="309" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">动态阈值告警</text>
+<text x="438" y="328" text-anchor="middle" font-size="9.5" fill="#64748b">对照历史错误基线</text>
+<text x="438" y="345" text-anchor="middle" font-size="9.5" fill="#64748b">过滤短时自愈波峰</text>
+<text x="438" y="361" text-anchor="middle" font-size="9.5" fill="#64748b">减少误报与盲扩容</text>
+
+<line x1="506" y1="330" x2="528" y2="330" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="530" y="288" width="112" height="84" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="586" y="309" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">流 C 复原</text>
+<text x="586" y="328" text-anchor="middle" font-size="9.5" fill="#64748b">审批扩容或等回落</text>
+<text x="586" y="345" text-anchor="middle" font-size="9.5" fill="#64748b">半开试探无 429</text>
+<text x="586" y="361" text-anchor="middle" font-size="9.5" fill="#1d5494">切回流 A 满血</text>
+</svg>

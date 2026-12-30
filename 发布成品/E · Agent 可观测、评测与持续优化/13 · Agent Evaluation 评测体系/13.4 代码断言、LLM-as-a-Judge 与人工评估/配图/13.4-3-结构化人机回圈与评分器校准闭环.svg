@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" role="img" aria-labelledby="t d">
+<title id="t">结构化人机回圈与自动评分器校准闭环</title>
+<desc id="d">展示人工分层盲评抽样、边缘与偏见分歧审计、修订 Rubric 与裁判提示，以及回归核验一致率后放量到全量自动化流水线的闭环流程。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="370" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">结构化人机回圈：防止 LLM 裁判偏见扩散的校准闭环</text>
+
+<!-- Main 4-step calibration loop -->
+<rect x="24" y="52" width="144" height="106" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="96" y="76" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 分层抽样盲评</text>
+<line x1="38" y1="86" x2="154" y2="86" stroke="#e2e8f0"/>
+<text x="96" y="106" text-anchor="middle" font-size="9.5" fill="#64748b">常规题 + 高危题</text>
+<text x="96" y="123" text-anchor="middle" font-size="9.5" fill="#64748b">+ 边缘争议样例</text>
+<text x="96" y="142" text-anchor="middle" font-size="9.5" fill="#1d5494">人评与模型独立打分</text>
+
+<line x1="168" y1="105" x2="190" y2="105" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="194" y="52" width="144" height="106" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="266" y="76" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c84b31">2. 审计分歧与偏见</text>
+<line x1="208" y1="86" x2="324" y2="86" stroke="#f5c2b8"/>
+<text x="266" y="106" text-anchor="middle" font-size="9.5" fill="#3e4753">查自我偏好/冗长偏好</text>
+<text x="266" y="123" text-anchor="middle" font-size="9.5" fill="#3e4753">查提示措辞与位置敏感</text>
+<text x="266" y="142" text-anchor="middle" font-size="9.5" fill="#c84b31">辨合理推理 vs 偶然蒙对</text>
+
+<line x1="338" y1="105" x2="360" y2="105" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="364" y="52" width="144" height="106" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="436" y="76" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">3. 修订标准与裁判</text>
+<line x1="378" y1="86" x2="494" y2="86" stroke="#bfdbfe"/>
+<text x="436" y="106" text-anchor="middle" font-size="9.5" fill="#3e4753">消除 Rubric 歧义条款</text>
+<text x="436" y="123" text-anchor="middle" font-size="9.5" fill="#3e4753">补充反例或换独立强模型</text>
+<text x="436" y="142" text-anchor="middle" font-size="9.5" fill="#1d5494">拆分混杂的复合维度</text>
+
+<line x1="508" y1="105" x2="530" y2="105" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="534" y="52" width="122" height="106" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="595" y="76" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">4. 重验一致率</text>
+<line x1="546" y1="86" x2="644" y2="86" stroke="#e2e8f0"/>
+<text x="595" y="106" text-anchor="middle" font-size="9.5" fill="#3e4753">回跑人工基准集</text>
+<text x="595" y="123" text-anchor="middle" font-size="9.5" fill="#3e4753">达标才放量</text>
+<text x="595" y="142" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">未达标回退重修</text>
+
+<!-- Loopback line (below row 1) -->
+<path d="M595,158 L595,186 L96,186 L96,162" fill="none" stroke="#3b82d6" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+<rect x="274" y="176" width="142" height="20" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="345" y="190" text-anchor="middle" font-size="9.5" fill="#475569">一致率不达标：继续迭代校准</text>
+
+<!-- Bottom: Output to Production & Real Usage Feedback -->
+<line x1="595" y1="186" x2="595" y2="220" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="24" y="224" width="632" height="126" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="246" font-size="12" font-weight="600" fill="#475569">校准通过后的工程落地与开放式终极验收</text>
+
+<rect x="38" y="260" width="286" height="76" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="181" y="281" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">规模化自动回归流水线</text>
+<text x="181" y="300" text-anchor="middle" font-size="10" fill="#3e4753">把人工校准后的专业标尺放大到数百次迭代</text>
+<text x="181" y="318" text-anchor="middle" font-size="10" fill="#3e4753">高危合规与敏感场景仍保留定期人工复核</text>
+
+<line x1="324" y1="298" x2="352" y2="298" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="356" y="260" width="286" height="76" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="499" y="281" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">开放式任务：真实使用价值验证</text>
+<text x="499" y="300" text-anchor="middle" font-size="10" fill="#64748b">无唯一真值时（如赏析帮助性/友好度）</text>
+<text x="499" y="318" text-anchor="middle" font-size="10" fill="#64748b">追踪线上采纳率与用户真实价值反馈回流</text>
+</svg>

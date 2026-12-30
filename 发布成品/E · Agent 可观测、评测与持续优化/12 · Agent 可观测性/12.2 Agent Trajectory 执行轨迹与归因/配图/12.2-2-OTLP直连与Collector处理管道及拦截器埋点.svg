@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img" aria-labelledby="t d">
+<title id="t">拦截器埋点、OTLP 传输与 Collector 处理器管道架构</title>
+<desc id="d">展示智能体运行时通过 ModelInterceptor、ToolInterceptor 和 opentelemetry-instrument 采集轨迹，经 OTLP 开发直连或生产级 Collector 四类处理器加工脱敏后，送入 MLflow、Langfuse 或 LangSmith 平台。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="350" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">Agent 遥测采集与治理：拦截器 + OTLP + Collector 处理器管道</text>
+
+<!-- Left: Agent Runtime -->
+<rect x="24" y="50" width="186" height="236" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="117" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Agent 运行时埋点</text>
+
+<rect x="38" y="86" width="158" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="117" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">自动注入 SDK</text>
+<text x="117" y="124" text-anchor="middle" font-size="9.5" fill="#64748b">opentelemetry-instrument</text>
+
+<rect x="38" y="152" width="158" height="54" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="117" y="172" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">ModelInterceptor</text>
+<text x="117" y="190" text-anchor="middle" font-size="9.5" fill="#64748b">统计消息数与模型推理耗时</text>
+
+<rect x="38" y="218" width="158" height="54" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="117" y="238" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">ToolInterceptor</text>
+<text x="117" y="256" text-anchor="middle" font-size="9.5" fill="#64748b">计时 + 异常捕获防会话崩溃</text>
+
+<!-- Top dashed path: Dev Direct OTLP -->
+<path d="M210,104 L484,104" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+<rect x="282" y="92" width="144" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="354" y="107" text-anchor="middle" font-size="10" fill="#64748b">开发期：OTLP 简化直连</text>
+
+<!-- Production path -> Collector -->
+<line x1="210" y1="210" x2="246" y2="210" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+<text x="228" y="201" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">OTLP</text>
+
+<!-- Middle: OTel Collector Production Pipeline -->
+<rect x="250" y="130" width="212" height="156" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="356" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">生产中间层：OTel Collector</text>
+
+<rect x="262" y="162" width="90" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="307" y="181" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">attributes</text>
+<text x="307" y="198" text-anchor="middle" font-size="9.5" fill="#64748b">补环境/业务标</text>
+
+<rect x="360" y="162" width="90" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="405" y="181" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">filter</text>
+<text x="405" y="198" text-anchor="middle" font-size="9.5" fill="#64748b">脱敏与去噪</text>
+
+<rect x="262" y="220" width="90" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="307" y="239" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">sampling</text>
+<text x="307" y="256" text-anchor="middle" font-size="9.5" fill="#64748b">高频智能采样</text>
+
+<rect x="360" y="220" width="90" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="405" y="239" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">batch</text>
+<text x="405" y="256" text-anchor="middle" font-size="9.5" fill="#64748b">批量压缩导出</text>
+
+<!-- Arrow Collector -> Backends -->
+<line x1="462" y1="210" x2="486" y2="210" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<!-- Right: Observability Platforms -->
+<rect x="490" y="50" width="166" height="236" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="573" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">轨迹分析与运维平台</text>
+
+<rect x="504" y="88" width="138" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="573" y="109" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">MLflow 3.0</text>
+<text x="573" y="127" text-anchor="middle" font-size="9.5" fill="#64748b">开源 ML/Agent 追踪</text>
+
+<rect x="504" y="152" width="138" height="52" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="573" y="173" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">Langfuse</text>
+<text x="573" y="191" text-anchor="middle" font-size="9.5" fill="#3e4753">开源 LLM 轨迹/成本分析</text>
+
+<rect x="504" y="216" width="138" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="573" y="237" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">LangSmith</text>
+<text x="573" y="255" text-anchor="middle" font-size="9.5" fill="#64748b">调试/测试/评估/监控一体</text>
+
+<!-- Bottom Security Note -->
+<rect x="24" y="300" width="632" height="34" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="340" y="321" text-anchor="middle" font-size="11" fill="#3e4753">生产运维守则：前端向用户隐去内部模型与工具明细，经 Collector 脱敏滤波后统一收口至后台平台排障。</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">入库质量门禁与双路预审核流程</title>
+<desc id="d">展示企业规章知识库在新文档入库前经多后端解析、0.85 相似度分流版本对比与跨文档一致性检测、人工确认切换 active 主版本及线上冲突标注问答的完整闭环。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">合规知识库入库质量门禁：双路预审核 + 唯一 active 主版本</text>
+
+<!-- Step 1: Parse -->
+<rect x="24" y="54" width="128" height="82" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="88" y="78" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">1. 多后端解析</text>
+<text x="88" y="96" text-anchor="middle" font-size="10.5" fill="#64748b">自动路由去页眉页脚</text>
+<text x="88" y="112" text-anchor="middle" font-size="10.5" fill="#64748b">合并跨页表/滤空白表</text>
+<text x="88" y="128" text-anchor="middle" font-size="10.5" fill="#1d5494">table + table_row</text>
+
+<line x1="152" y1="95" x2="176" y2="95" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Step 2: Similarity Router -->
+<rect x="178" y="54" width="120" height="82" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="238" y="79" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">2. 相似度分流</text>
+<text x="238" y="98" text-anchor="middle" font-size="10.5" fill="#3e4753">比对库内 active 文档</text>
+<text x="238" y="115" text-anchor="middle" font-size="10.5" fill="#3e4753">同名或 sim ≥ 0.85</text>
+<text x="238" y="130" text-anchor="middle" font-size="10.5" fill="#64748b">判为疑似版本更新</text>
+
+<!-- Two Audit Branches -->
+<path d="M298,80 L322,80 L322,74 L344,74" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M298,112 L322,112 L322,158 L344,158" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+<rect x="346" y="46" width="186" height="68" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="439" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">路径 A · 版本对比（&lt;30s）</text>
+<text x="439" y="86" text-anchor="middle" font-size="10.5" fill="#3e4753">章节号对齐 + 字级/表头配对 Diff</text>
+<text x="439" y="102" text-anchor="middle" font-size="10.5" fill="#64748b">LLM 过滤纯格式与编号重排噪音</text>
+
+<rect x="346" y="126" width="186" height="68" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="439" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">路径 B · 跨文档一致性检测</text>
+<text x="439" y="166" text-anchor="middle" font-size="10.5" fill="#3e4753">规则预过滤去 30%~50% 伪冲突</text>
+<text x="439" y="182" text-anchor="middle" font-size="10.5" fill="#64748b">判定 inconsistency / refinement 等</text>
+
+<!-- Merge to Human Gate -->
+<path d="M532,80 L552,80 L552,114 L568,114" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M532,160 L552,160 L552,130 L568,130" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-g)"/>
+
+<rect x="570" y="76" width="86" height="92" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="613" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#c84b31">人工预审</text>
+<text x="613" y="121" text-anchor="middle" font-size="10.5" fill="#3e4753">审阅报告</text>
+<text x="613" y="138" text-anchor="middle" font-size="10.5" fill="#3e4753">决策留痕</text>
+<text x="613" y="155" text-anchor="middle" font-size="10.5" fill="#64748b">确认才入库</text>
+
+<!-- Bottom Panel: Active Version + Real-time Conflict QA -->
+<rect x="24" y="216" width="632" height="170" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="154" y="238" font-size="12.5" font-weight="600" fill="#475569">正式索引与问答兜底（增量拦截 + 历史矛盾显式标注）</text>
+
+<!-- Arrow from Human Gate directly into Versioned Knowledge Base (no occlusion) -->
+<path d="M613,168 L613,204 L135,204 L135,252" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="38" y="254" width="194" height="114" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="135" y="278" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">版本化知识库</text>
+<text x="135" y="298" text-anchor="middle" font-size="11" fill="#1d5494">同逻辑文档唯一 active 版本</text>
+<text x="135" y="317" text-anchor="middle" font-size="10.5" fill="#64748b">旧版标 inactive（溯源不进检索）</text>
+<text x="135" y="335" text-anchor="middle" font-size="10.5" fill="#64748b">文档 Hash 幂等 · 保留访问权限</text>
+<text x="135" y="353" text-anchor="middle" font-size="10.5" fill="#64748b">双粒度检索：table + table_row</text>
+
+<line x1="232" y1="311" x2="262" y2="311" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="264" y="254" width="186" height="114" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="357" y="278" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">问答期实时冲突检测</text>
+<text x="357" y="299" text-anchor="middle" font-size="11" fill="#3e4753">1. Top-K 语义召回</text>
+<text x="357" y="318" text-anchor="middle" font-size="11" fill="#3e4753">2. Jaccard 2-gram 门控初筛</text>
+<text x="357" y="337" text-anchor="middle" font-size="11" fill="#3e4753">3. LLM 复核跨文档矛盾</text>
+<text x="357" y="355" text-anchor="middle" font-size="10.5" fill="#64748b">检索层与问答层解耦</text>
+
+<line x1="450" y1="311" x2="478" y2="311" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="480" y="254" width="162" height="114" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="561" y="278" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">透明可审计答复</text>
+<text x="561" y="300" text-anchor="middle" font-size="11" fill="#3e4753">回答正文</text>
+<text x="561" y="319" text-anchor="middle" font-size="11" fill="#3e4753">来源引用 [1][2]</text>
+<text x="561" y="338" text-anchor="middle" font-size="11" fill="#c84b31">显式冲突提示标记</text>
+<text x="561" y="356" text-anchor="middle" font-size="10.5" fill="#64748b">绝不悄悄任选一方</text>
+</svg>

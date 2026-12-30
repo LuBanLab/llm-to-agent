@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">三平面架构协作与五阶段受控发布闭环</title>
+<desc id="d">上方展示控制面、执行面、数据与资源面三平面职责与策略分布式下发机制；下方展示围绕 Agent Release 的架构设计、构建、运行、治理、调优五阶段闭环。</desc>
+<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">企业 Agent 平台三平面分工与五阶段发布闭环</text>
+
+<!-- Control Plane -->
+<rect x="24" y="44" width="632" height="60" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="38" y="65" font-size="12.5" font-weight="600" fill="#1d5494">控制面（集中定义、版本化、可审计，不做每次调用的强同步依赖）</text>
+<text x="38" y="88" font-size="11" fill="#3e4753">Agent / Model / Tool Registry · Tenant &amp; IAM · Policy &amp; Budget · Deployment · Observability &amp; Evaluation</text>
+
+<!-- Arrows between Control Plane and Execution Plane -->
+<line x1="180" y1="104" x2="180" y2="132" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="256" y="122" font-size="10" fill="#1d5494">下发策略 / 版本（高风险辅以强刷与短凭证）</text>
+<line x1="530" y1="132" x2="530" y2="104" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ag)"/>
+<text x="590" y="122" text-anchor="middle" font-size="10" fill="#64748b">异步回传审计与 Trace</text>
+
+<!-- Execution Plane -->
+<rect x="24" y="134" width="632" height="68" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="154" font-size="12" font-weight="600" fill="#1f2937">执行面（可弹性、可失败、需隔离，尽量不持有唯一真实状态）</text>
+<rect x="38" y="162" width="144" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="110" y="181" text-anchor="middle" font-size="10.5" fill="#3e4753">Runtime Worker / 队列</text>
+<rect x="194" y="162" width="144" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="266" y="181" text-anchor="middle" font-size="10.5" fill="#3e4753">Harness Middleware</text>
+<rect x="350" y="162" width="128" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="414" y="181" text-anchor="middle" font-size="10.5" fill="#3e4753">Sandbox 隔离环境</text>
+<rect x="490" y="162" width="152" height="30" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="566" y="181" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">AI Gateway（三层粒度）</text>
+
+<!-- Bidirectional arrows to Data & Resource Plane -->
+<line x1="210" y1="202" x2="210" y2="224" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+<line x1="470" y1="224" x2="470" y2="202" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+
+<!-- Data & Resource Plane -->
+<rect x="24" y="226" width="632" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="246" font-size="12" font-weight="600" fill="#1f2937">数据与资源面（外置可恢复事实，按对象区分一致性与保留策略）</text>
+<rect x="38" y="254" width="146" height="30" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="111" y="273" text-anchor="middle" font-size="10" fill="#3e4753">Event Log / Checkpoint</text>
+<rect x="194" y="254" width="140" height="30" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="264" y="273" text-anchor="middle" font-size="10" fill="#3e4753">Workspace（可回滚）</text>
+<rect x="344" y="254" width="144" height="30" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="416" y="273" text-anchor="middle" font-size="10" fill="#3e4753">Artifact Store（可寻址）</text>
+<rect x="498" y="254" width="144" height="30" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="570" y="273" text-anchor="middle" font-size="10" fill="#3e4753">Memory / Knowledge</text>
+
+<!-- Bottom: 5-Stage Lifecycle -->
+<rect x="24" y="308" width="632" height="88" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="328" font-size="11.5" font-weight="600" fill="#475569">Agent Release 五阶段受控闭环（调优补丁必须回流构建门禁，不在线自由改写）</text>
+
+<rect x="38" y="338" width="100" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="88" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 架构设计</text>
+<line x1="138" y1="354" x2="158" y2="354" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+
+<rect x="160" y="338" width="108" height="32" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="214" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">2. 构建与门禁</text>
+<line x1="268" y1="354" x2="288" y2="354" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+
+<rect x="290" y="338" width="100" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="340" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">3. 运行</text>
+<line x1="390" y1="354" x2="410" y2="354" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+
+<rect x="412" y="338" width="100" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="462" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">4. 治理</text>
+<line x1="512" y1="354" x2="532" y2="354" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+
+<rect x="534" y="338" width="108" height="32" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="588" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">5. 调优验证</text>
+
+<!-- Return path from 5. Tuning back to 2. Build -->
+<path d="M588,370 L588,388 L214,388 L214,372" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+<rect x="332" y="378" width="138" height="16" rx="3" fill="#f7f9fc"/>
+<text x="401" y="390" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">候选补丁回流构建门禁</text>
+</svg>

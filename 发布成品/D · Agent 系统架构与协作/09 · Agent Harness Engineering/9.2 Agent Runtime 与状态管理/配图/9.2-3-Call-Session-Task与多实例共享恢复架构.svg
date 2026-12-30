@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 395" role="img" aria-labelledby="t d">
+<title id="t">Call-Session-Task 解耦与多实例共享会话恢复架构</title>
+<desc id="d">左侧展示 Call、Session、Task 三层对象关系与 Event Log、Snapshot、Checkpoint 三元存储；右侧展示多无状态 Worker 经共享 Session Store 接续长任务，并由 Channel 适配层向多端输出八类语义事件。</desc>
+<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="395" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">对象解耦、外置状态三元组与多实例共享会话恢复</text>
+
+<!-- Left Column: Call / Session / Task & 3 State Facts -->
+<rect x="24" y="46" width="246" height="332" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="67" font-size="12" font-weight="600" fill="#1f2937">一、三层对象解耦</text>
+
+<rect x="38" y="78" width="218" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="50" y="96" font-size="11.5" font-weight="600" fill="#1f2937">Call（秒～分）</text>
+<text x="50" y="113" font-size="10" fill="#64748b">单次请求 / 恢复动作与返回游标</text>
+
+<line x1="147" y1="122" x2="147" y2="136" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ag)"/>
+
+<rect x="38" y="138" width="218" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="50" y="156" font-size="11.5" font-weight="600" fill="#1f2937">Session（分～天）</text>
+<text x="50" y="173" font-size="10" fill="#64748b">连续交互边界（跨端 / 多任务入口）</text>
+
+<line x1="147" y1="182" x2="147" y2="196" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+
+<rect x="38" y="198" width="218" height="48" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="50" y="217" font-size="11.5" font-weight="600" fill="#1d5494">Task（跨 Call / Session / 节点）</text>
+<text x="50" y="235" font-size="10" fill="#3e4753">目标 / 状态机 / 预算 / 产物 / 证据</text>
+
+<line x1="38" y1="260" x2="256" y2="260" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="38" y="278" font-size="11.5" font-weight="600" fill="#1f2937">互补状态事实三元组</text>
+
+<rect x="38" y="286" width="218" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="302" font-size="10" fill="#3e4753">Event Log：按任务顺序强一致追加</text>
+
+<rect x="38" y="316" width="218" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="332" font-size="10" fill="#3e4753">Snapshot：快速读取当前聚合视图</text>
+
+<rect x="38" y="346" width="218" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+<text x="48" y="362" font-size="10" font-weight="600" fill="#1d5494">Checkpoint：安全点 + 幂等 + 环境</text>
+
+<!-- Right Column: Multi-Instance Shared Session & Channel Events -->
+<rect x="286" y="46" width="370" height="332" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="300" y="67" font-size="12" font-weight="600" fill="#1f2937">二、多实例无状态接续与语义事件推送</text>
+
+<!-- Channels -->
+<rect x="300" y="78" width="342" height="44" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="471" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">Channel 适配层（Web / IDE / CLI / 企业 IM）</text>
+<text x="471" y="113" text-anchor="middle" font-size="10" fill="#64748b">身份映射 · 线程关联 Session/Task · 渠道脱敏限流</text>
+
+<line x1="400" y1="122" x2="400" y2="144" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+<line x1="542" y1="144" x2="542" y2="122" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+<text x="598" y="137" text-anchor="middle" font-size="9.5" fill="#1d5494">8 类语义事件</text>
+
+<!-- Task Queue + Workers -->
+<rect x="300" y="146" width="342" height="32" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="471" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">租户网关 · 任务队列 · 并发控制与业务幂等</text>
+
+<line x1="382" y1="178" x2="382" y2="198" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#ab)"/>
+<line x1="560" y1="178" x2="560" y2="198" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#ab)"/>
+
+<rect x="300" y="200" width="162" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="381" y="218" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">SDK Worker #1</text>
+<text x="381" y="235" text-anchor="middle" font-size="10" fill="#64748b">首次运行返回 session_id</text>
+
+<rect x="480" y="200" width="162" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="561" y="218" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">SDK Worker #2</text>
+<text x="561" y="235" text-anchor="middle" font-size="10" fill="#64748b">任意节点 resume 接续</text>
+
+<line x1="381" y1="244" x2="381" y2="266" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+<line x1="561" y1="244" x2="561" y2="266" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+
+<!-- Shared Session Store -->
+<rect x="300" y="268" width="342" height="42" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="471" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">共享 Session Store &amp; 外置 State / Event / Artifact</text>
+<text x="471" y="302" text-anchor="middle" font-size="10" fill="#3e4753">计算与状态解耦伸缩 · 热温冷分层扛脉冲负载</text>
+
+<!-- 8 Semantic Events Summary Box -->
+<rect x="300" y="322" width="342" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="312" y="340" font-size="10.5" font-weight="600" fill="#1f2937">对外脱敏语义事件（不暴露模型隐藏推理）</text>
+<text x="312" y="358" font-size="10" fill="#64748b">Text · Progress · Tool · State · Approval · Artifact · Error · Usage</text>
+</svg>

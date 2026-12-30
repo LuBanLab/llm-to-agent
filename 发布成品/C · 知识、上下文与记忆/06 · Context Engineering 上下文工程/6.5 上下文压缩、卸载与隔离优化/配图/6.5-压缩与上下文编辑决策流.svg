@@ -1,6 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img">
-<title>长对话按需在服务端压缩、精准清除旧工具/思考块与大结果卸载之间分流，并通过最小清除量守住缓存收益。</title><desc>查看占用/旧工具结果/重复历史 选择处理/按规则清除/或生成摘要 检查质量/关键引用/任务进度</desc>
-<defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
-<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="960" height="482" rx="6" fill="white" stroke="none" stroke-width="1.5"/><text x="166" y="80" data-max="270" font-size="33" fill="#17283e" font-weight="600" text-anchor="middle">查看占用</text><rect x="37" y="142" width="258" height="194" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="166" y="225" data-max="236" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">旧工具结果</text><text x="166" y="288" data-max="236" font-size="27" fill="#546780" font-weight="400" text-anchor="middle">重复历史</text><path d="M298 239h48" fill="none" stroke="#3b82d6" stroke-width="3" marker-end="url(#arr)"/><path d="M166 350V396" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="166" cy="396" r="6" fill="#546780"/><text x="480" y="80" data-max="270" font-size="33" fill="#17283e" font-weight="600" text-anchor="middle">选择处理</text><rect x="351" y="142" width="258" height="194" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/><text x="480" y="225" data-max="236" font-size="31" fill="#1d5494" font-weight="600" text-anchor="middle">按规则清除</text><text x="480" y="288" data-max="236" font-size="27" fill="#546780" font-weight="400" text-anchor="middle">或生成摘要</text><path d="M612 239h48" fill="none" stroke="#3b82d6" stroke-width="3" marker-end="url(#arr)"/><path d="M480 350V396" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="480" cy="396" r="6" fill="#3b82d6"/><text x="794" y="80" data-max="270" font-size="33" fill="#17283e" font-weight="600" text-anchor="middle">检查质量</text><rect x="665" y="142" width="258" height="194" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="794" y="225" data-max="236" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">关键引用</text><text x="794" y="288" data-max="236" font-size="27" fill="#546780" font-weight="400" text-anchor="middle">任务进度</text><path d="M794 350V396" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="794" cy="396" r="6" fill="#546780"/><path d="M166 396H794" fill="none" stroke="#c7d3e1" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="t d">
+<title id="t">长对话压缩、上下文编辑与大结果卸载决策流</title>
+<desc id="d">展示长对话上下文超压时，如何按场景分流服务端按需压缩、服务端上下文编辑（思考块置首位并配 clear_at_least 守缓存）与大结果卸载。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="400" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">长对话减负决策流：压缩、上下文编辑与大结果卸载分流</text>
+
+<!-- Entry -->
+<rect x="24" y="152" width="126" height="86" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="87" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">监测上下文占用</text>
+<text x="87" y="198" text-anchor="middle" font-size="10.5" fill="#64748b">用 count_tokens</text>
+<text x="87" y="214" text-anchor="middle" font-size="10.5" fill="#64748b">防服务端工具误算</text>
+
+<!-- 3 Decision Arrows -->
+<path d="M150,174 L178,174 L178,86 L206,86" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M150,195 L206,195" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M150,216 L178,216 L178,314 L206,314" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+<!-- Branch 1: Server-side Compaction -->
+<rect x="208" y="48" width="280" height="82" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="222" y="71" font-size="12" font-weight="600" fill="#1d5494">路径 1 · 整段历史拉长 → 服务端压缩</text>
+<text x="222" y="90" font-size="10.5" fill="#3e4753">优先按需压缩（控时机/异步/保近期与思考块）</text>
+<text x="222" y="108" font-size="10" fill="#64748b">或阈值压缩；SDK 切片须从首个 user 边界切</text>
+
+<!-- Branch 2: Server-side Context Editing -->
+<rect x="208" y="148" width="280" height="106" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="222" y="171" font-size="12" font-weight="600" fill="#1d5494">路径 2 · 仅旧工具/思考块过期 → 上下文编辑</text>
+<text x="222" y="191" font-size="10.5" fill="#3e4753">① 思考块清除必须排在 edits 数组第一位</text>
+<text x="222" y="209" font-size="10.5" fill="#3e4753">② 工具结果清除配 clear_at_least（如 5,000）</text>
+<text x="222" y="227" font-size="10" fill="#c84b31">   守住缓存重建账；exclude_tools 保护关键工具</text>
+<text x="222" y="243" font-size="10" fill="#64748b">   客户端保留完整原历史，不破坏保留思考校验</text>
+
+<!-- Branch 3: Offloading / Eviction -->
+<rect x="208" y="272" width="280" height="86" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="222" y="295" font-size="12" font-weight="600" fill="#1f2937">路径 3 · 单次超大报文 → 大结果卸载</text>
+<text x="222" y="315" font-size="10.5" fill="#3e4753">原始扫描/日志落盘 Workspace / Artifact Store</text>
+<text x="222" y="333" font-size="10" fill="#64748b">窗内只留总条数、阻断摘要与带版本分页引用</text>
+<text x="222" y="348" font-size="10" fill="#64748b">重复小批调用可再上程序化工具调用折叠</text>
+
+<!-- Merge to Right Quality Gate -->
+<path d="M488,89 L514,89 L514,174 L530,174" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M488,200 L530,200" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M488,315 L514,315 L514,226 L530,226" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-g)"/>
+
+<rect x="532" y="138" width="124" height="122" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="594" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">质量与成本复核</text>
+<text x="594" y="186" text-anchor="middle" font-size="10.5" fill="#3e4753">• 核对缓存命中账</text>
+<text x="594" y="205" text-anchor="middle" font-size="10.5" fill="#3e4753">• 关键事实零丢失</text>
+<text x="594" y="224" text-anchor="middle" font-size="10.5" fill="#3e4753">• 续行无行为漂移</text>
+<text x="594" y="244" text-anchor="middle" font-size="10" fill="#64748b">按需切 Reset</text>
+
+<text x="24" y="384" font-size="10.5" fill="#64748b">叠加顺序建议：① 提示缓存 → ② &gt;10 工具加搜索 → ③ 长对话加上下文编辑/压缩 → ④ 高频批调上代码编排</text>
+
 </svg>

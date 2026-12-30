@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img">
+  <title>零信任持续验证与最小权限四阶段生命周期</title>
+  <desc>展示零信任五大支柱如何决定是否放行请求，并与最小权限四阶段生命周期协同收缩访问范围</desc>
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#3b82d6"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect x="0" y="0" width="680" height="350" fill="#ffffff"/>
+
+  <!-- Top block: Zero Trust 5 pillars -->
+  <rect x="24" y="20" width="632" height="140" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="40" y="44" font-size="13" font-weight="600" fill="#1d5494">零信任准入层：回答“此次请求该不该放行？”（永不信任，始终验证 · 默认入侵）</text>
+
+  <rect x="40" y="62" width="110" height="78" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+  <text x="95" y="90" font-size="12" font-weight="600" fill="#1d5494" text-anchor="middle">身份</text>
+  <text x="95" y="110" font-size="10.5" fill="#3e4753" text-anchor="middle">IAM / SSO / MFA</text>
+  <text x="95" y="126" font-size="10.5" fill="#64748b" text-anchor="middle">透传用户权限</text>
+
+  <rect x="163" y="62" width="110" height="78" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="218" y="90" font-size="12" font-weight="600" fill="#1f2937" text-anchor="middle">设备</text>
+  <text x="218" y="110" font-size="10.5" fill="#3e4753" text-anchor="middle">受控端点清单</text>
+  <text x="218" y="126" font-size="10.5" fill="#64748b" text-anchor="middle">合规状态校验</text>
+
+  <rect x="286" y="62" width="110" height="78" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+  <text x="341" y="90" font-size="12" font-weight="600" fill="#1d5494" text-anchor="middle">网络</text>
+  <text x="341" y="110" font-size="10.5" fill="#3e4753" text-anchor="middle">ZTNA / 微分段</text>
+  <text x="341" y="126" font-size="10.5" fill="#64748b" text-anchor="middle">沙箱阻断横向</text>
+
+  <rect x="409" y="62" width="110" height="78" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="464" y="90" font-size="12" font-weight="600" fill="#1f2937" text-anchor="middle">应用与负载</text>
+  <text x="464" y="110" font-size="10.5" fill="#3e4753" text-anchor="middle">动态重验 API</text>
+  <text x="464" y="126" font-size="10.5" fill="#64748b" text-anchor="middle">MCP 范围鉴权</text>
+
+  <rect x="532" y="62" width="108" height="78" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="586" y="90" font-size="12" font-weight="600" fill="#1f2937" text-anchor="middle">数据</text>
+  <text x="586" y="110" font-size="10.5" fill="#3e4753" text-anchor="middle">AES-256 加密</text>
+  <text x="586" y="126" font-size="10.5" fill="#64748b" text-anchor="middle">分级动态授权</text>
+
+  <!-- Connector down -->
+  <path d="M340,160 L340,188" fill="none" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- Bottom block: PoLP 4-stage lifecycle -->
+  <rect x="24" y="192" width="632" height="138" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+  <text x="40" y="216" font-size="13" font-weight="600" fill="#1d5494">最小权限周期：回答“放行后最多给多大范围、持续多久？”（默认拒绝 · RBAC/ABAC + JIT）</text>
+
+  <rect x="40" y="234" width="134" height="78" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+  <text x="107" y="260" font-size="12" font-weight="600" fill="#1d5494" text-anchor="middle">1. 供应</text>
+  <text x="107" y="280" font-size="10.5" fill="#3e4753" text-anchor="middle">按任务配最小基线</text>
+  <text x="107" y="296" font-size="10.5" fill="#64748b" text-anchor="middle">只读草稿不碰定本</text>
+
+  <rect x="198" y="234" width="134" height="78" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+  <text x="265" y="260" font-size="12" font-weight="600" fill="#1d5494" text-anchor="middle">2. 主动使用</text>
+  <text x="265" y="280" font-size="10.5" fill="#3e4753" text-anchor="middle">硬拦截越界调用</text>
+  <text x="265" y="296" font-size="10.5" fill="#64748b" text-anchor="middle">JIT 限时提权+OAuth</text>
+
+  <rect x="356" y="234" width="134" height="78" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="423" y="260" font-size="12" font-weight="600" fill="#1f2937" text-anchor="middle">3. 访问审查</text>
+  <text x="423" y="280" font-size="10.5" fill="#3e4753" text-anchor="middle">定期审计职责匹配</text>
+  <text x="423" y="296" font-size="10.5" fill="#64748b" text-anchor="middle">清除权限蔓延残余</text>
+
+  <rect x="514" y="234" width="126" height="78" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="577" y="260" font-size="12" font-weight="600" fill="#1f2937" text-anchor="middle">4. 注销撤权</text>
+  <text x="577" y="280" font-size="10.5" fill="#3e4753" text-anchor="middle">离职/退役即收回</text>
+  <text x="577" y="296" font-size="10.5" fill="#64748b" text-anchor="middle">消灭休眠僵尸账号</text>
+
+  <path d="M174,273 L194,273" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <path d="M332,273 L352,273" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+  <path d="M490,273 L510,273" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+</svg>

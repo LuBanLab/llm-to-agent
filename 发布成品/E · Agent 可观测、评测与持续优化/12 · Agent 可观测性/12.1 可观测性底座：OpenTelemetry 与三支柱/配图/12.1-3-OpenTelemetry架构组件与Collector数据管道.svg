@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" role="img" aria-labelledby="t d">
+<title id="t">OpenTelemetry 核心组件与 Collector 流水线架构</title>
+<desc id="d">展示应用服务如何通过自动检测或手动调用 OTel API 与 SDK 生成标准化遥测，经 OTLP 送入 OpenTelemetry Collector 的接收器、处理器、导出器流水线，解耦分发到多个后端存储与分析平台。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="360" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">OpenTelemetry 架构组件：采集标准与后端存储彻底解耦</text>
+
+<!-- Zone 1: Application Process -->
+<rect x="24" y="48" width="192" height="248" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="120" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">应用进程（多语言服务）</text>
+
+<rect x="38" y="84" width="164" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="120" y="105" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">自动检测 / 手动埋点</text>
+<text x="120" y="124" text-anchor="middle" font-size="10" fill="#64748b">HTTP / DB / 智能体框架</text>
+
+<line x1="120" y1="138" x2="120" y2="154" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="38" y="158" width="164" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="120" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">OTel 语言 API</text>
+<text x="120" y="197" text-anchor="middle" font-size="10" fill="#64748b">供应商中立接口定义</text>
+
+<line x1="120" y1="208" x2="120" y2="224" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="38" y="228" width="164" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="120" y="249" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">OTel 语言 SDK</text>
+<text x="120" y="267" text-anchor="middle" font-size="10" fill="#3e4753">采样、关联上下文、分批</text>
+
+<!-- Arrow App -> Collector -->
+<line x1="216" y1="255" x2="254" y2="255" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+<text x="235" y="246" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">OTLP</text>
+
+<!-- Zone 2: OTel Collector -->
+<rect x="258" y="48" width="214" height="248" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="365" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">OpenTelemetry Collector</text>
+
+<rect x="274" y="84" width="182" height="54" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="365" y="105" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 接收器（Receivers）</text>
+<text x="365" y="124" text-anchor="middle" font-size="10" fill="#64748b">OTLP / Prometheus / Jaeger</text>
+
+<line x1="365" y1="138" x2="365" y2="154" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="274" y="158" width="182" height="54" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="365" y="179" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">2. 处理器（Processors）</text>
+<text x="365" y="197" text-anchor="middle" font-size="10" fill="#64748b">过滤、脱敏、采样、批处理</text>
+
+<line x1="365" y1="212" x2="365" y2="228" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="274" y="232" width="182" height="50" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="365" y="253" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">3. 导出器（Exporters）</text>
+<text x="365" y="271" text-anchor="middle" font-size="10" fill="#64748b">协议转换与多路冗余分发</text>
+
+<!-- Arrows Collector -> Backends -->
+<path d="M472,255 L494,255 L494,104 L512,104" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M472,255 L494,255 L494,174 L512,174" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M472,255 L512,255" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Zone 3: External Backends -->
+<rect x="516" y="48" width="140" height="248" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="586" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">外部存储与展示后端</text>
+
+<rect x="528" y="84" width="116" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="586" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">指标库</text>
+<text x="586" y="121" text-anchor="middle" font-size="9.5" fill="#64748b">如 Prometheus</text>
+
+<rect x="528" y="151" width="116" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="586" y="171" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">分布式追踪库</text>
+<text x="586" y="188" text-anchor="middle" font-size="9.5" fill="#64748b">如 Jaeger / Zipkin</text>
+
+<rect x="528" y="232" width="116" height="48" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="586" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">AI / Agent 平台</text>
+<text x="586" y="269" text-anchor="middle" font-size="9.5" fill="#64748b">MLflow / Langfuse</text>
+
+<!-- Bottom Boundary Note -->
+<rect x="24" y="308" width="632" height="36" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="340" y="330" text-anchor="middle" font-size="11" fill="#3e4753">职责边界：OTel 只管采集、加工与导出（左+中），故意不绑定存储与界面（右）；切换后端只改配置不改代码。</text>
+</svg>

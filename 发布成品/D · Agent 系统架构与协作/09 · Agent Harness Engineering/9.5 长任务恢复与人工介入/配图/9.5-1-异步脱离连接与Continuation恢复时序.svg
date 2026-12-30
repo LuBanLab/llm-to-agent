@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">异步长任务脱离连接与 Continuation 跨副本恢复时序</title>
+<desc id="d">时序图展示 Client/Channel 提交校勘任务获得稳定 task_id 后断开连接，Harness 发起耗时工具并写入 Continuation 进入 WAITING_EVENT 释放算力，外部完成事件唤醒新实例凭状态指针、检查点、事件重放与执行租约无缝接续。</desc>
+<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">异步长任务脱离连接与 Continuation 跨副本恢复时序</text>
+
+<!-- Actor headers -->
+<rect x="28" y="44" width="136" height="36" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="96" y="66" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">Client / Channel</text>
+
+<rect x="196" y="44" width="136" height="36" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="264" y="66" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">Harness（实例 A→B）</text>
+
+<rect x="364" y="44" width="136" height="36" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="432" y="66" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">Runtime &amp; State</text>
+
+<rect x="532" y="44" width="124" height="36" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="594" y="66" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">Tool / Subagent</text>
+
+<!-- Lifelines -->
+<line x1="96" y1="80" x2="96" y2="338" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="264" y1="80" x2="264" y2="338" stroke="#3b82d6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="432" y1="80" x2="432" y2="338" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="594" y1="80" x2="594" y2="338" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+<!-- Step 1: Submit task -->
+<line x1="96" y1="104" x2="262" y2="104" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="179" y="98" text-anchor="middle" font-size="10" fill="#1f2937">1. 提交《泊船瓜洲》校勘任务</text>
+
+<!-- Step 2: Return task_id + cursor -->
+<line x1="264" y1="130" x2="98" y2="130" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#ag)"/>
+<text x="179" y="124" text-anchor="middle" font-size="10" fill="#64748b">2. 返回稳定 task_id + 游标（可断开）</text>
+
+<!-- Step 3: Trigger async tool -->
+<line x1="264" y1="156" x2="592" y2="156" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="428" y="150" text-anchor="middle" font-size="10" fill="#1f2937">3. 发起书影比对或外校后台评审（携带幂等键）</text>
+
+<!-- Step 4: Save WAITING_EVENT + Continuation -->
+<line x1="264" y1="184" x2="430" y2="184" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="347" y="178" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">4. 写 WAITING_EVENT + Continuation</text>
+
+<!-- Compute Released Band -->
+<rect x="196" y="196" width="304" height="24" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+<text x="348" y="212" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">等待期释放实例 A 算力（任务脱离连接与单机存活）</text>
+
+<!-- Step 5: Async callback -->
+<line x1="594" y1="244" x2="434" y2="244" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="514" y="238" text-anchor="middle" font-size="10" fill="#1f2937">5. 回传完成事件</text>
+
+<!-- Step 6: Wake up Instance B with lease + pointer -->
+<line x1="432" y1="274" x2="266" y2="274" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="349" y="268" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">6. 授予新租约，唤醒实例 B</text>
+
+<!-- Step 7: Rebuild context -->
+<rect x="182" y="286" width="164" height="30" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="264" y="299" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">读最新 Checkpoint + 重放事件</text>
+<text x="264" y="311" text-anchor="middle" font-size="9" fill="#64748b">复查目标 / 权限 / 工作区 / 预算</text>
+
+<!-- Step 8: Push progress & artifacts -->
+<line x1="264" y1="332" x2="98" y2="332" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="179" y="326" text-anchor="middle" font-size="10" fill="#1f2937">7. 推送进度、产物与完成证据</text>
+
+<!-- Bottom Summary Strip -->
+<rect x="24" y="350" width="632" height="46" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="369" font-size="11" font-weight="600" fill="#1f2937">Durable Execution 三件套：状态指针 + 快照加增量重放 + 带围栏版本号的执行租约</text>
+<text x="38" y="386" font-size="10" fill="#64748b">Context Reset 同样依托 Continuation 在新上下文窗口重建任务视图；取消沿父子传播但保留已生效外部副作用事实</text>
+</svg>

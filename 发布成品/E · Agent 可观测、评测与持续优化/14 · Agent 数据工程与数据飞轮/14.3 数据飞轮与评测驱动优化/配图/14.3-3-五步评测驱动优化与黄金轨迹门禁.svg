@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 404" role="img" aria-labelledby="t d">
+<title id="t">五步结构化评估流程与版本发布门禁</title>
+<desc id="d">上半部分展示定义目标指标、准备代表性测试数据、多环境逐步骤测试、规则与 LLM-as-a-Judge 双轨分析以及定向优化迭代的五步评估闭环；下半部分展示尽早常测、均衡测试集、黄金参考轨迹与结构化人机回圈四项发布门禁。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="404" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">五步结构化评估闭环与版本发布四项门禁</text>
+
+<!-- Upper: 5-Step Structured Evaluation -->
+<rect x="24" y="44" width="632" height="148" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="65" font-size="12" font-weight="600" fill="#475569">五步评测驱动优化闭环（每次改提示、调检索或微调后必须重跑）</text>
+
+<rect x="38" y="78" width="106" height="72" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="91" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 定目标指标</text>
+<text x="91" y="118" text-anchor="middle" font-size="10" fill="#64748b">性能 / 交互体验</text>
+<text x="91" y="134" text-anchor="middle" font-size="10" fill="#64748b">伦理 / 系统效率</text>
+
+<line x1="144" y1="114" x2="160" y2="114" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="162" y="78" width="108" height="72" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="216" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">2. 备代表数据</text>
+<text x="216" y="118" text-anchor="middle" font-size="10" fill="#64748b">真实输入与仿真</text>
+<text x="216" y="134" text-anchor="middle" font-size="10" fill="#64748b">拆分步骤与路径</text>
+
+<line x1="270" y1="114" x2="286" y2="114" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="288" y="78" width="106" height="72" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="341" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">3. 多环境测试</text>
+<text x="341" y="118" text-anchor="middle" font-size="10" fill="#64748b">跨基座逐步骤跑</text>
+<text x="341" y="134" text-anchor="middle" font-size="10" fill="#64748b">盯检索与接口返回</text>
+
+<line x1="394" y1="114" x2="410" y2="114" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="412" y="78" width="108" height="72" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="466" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">4. 双轨分析</text>
+<text x="466" y="118" text-anchor="middle" font-size="10" fill="#3e4753">规则查格式参数</text>
+<text x="466" y="134" text-anchor="middle" font-size="10" fill="#3e4753">Judge 评语义事实</text>
+
+<line x1="520" y1="114" x2="536" y2="114" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="538" y="78" width="104" height="72" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="590" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">5. 定向优化</text>
+<text x="590" y="118" text-anchor="middle" font-size="10" fill="#3e4753">调提示与编排逻辑</text>
+<text x="590" y="134" text-anchor="middle" font-size="10" fill="#3e4753">降延迟与资源开销</text>
+
+<!-- Loop back from Step 5 to Step 3 -->
+<path d="M590,150 L590,174 L341,174 L341,152" fill="none" stroke="#3b82d6" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+<text x="466" y="169" text-anchor="middle" font-size="10" fill="#1d5494">改完回流重测，确认无退化后再放行</text>
+
+<!-- Lower: 4 Release Gating Best Practices -->
+<rect x="24" y="210" width="632" height="178" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="232" font-size="12" font-weight="600" fill="#475569">防“只修好新投诉、却改崩老功能”的四项持续测试门禁</text>
+
+<rect x="38" y="246" width="292" height="60" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="50" y="267" font-size="11.5" font-weight="600" fill="#1f2937">1. 尽早且经常测试</text>
+<text x="50" y="287" font-size="10.5" fill="#64748b">搭建前先定成功标准 · 改提示或增工具即触发回归</text>
+
+<rect x="350" y="246" width="292" height="60" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="362" y="267" font-size="11.5" font-weight="600" fill="#1d5494">2. 均衡测试集</text>
+<text x="362" y="287" font-size="10.5" fill="#3e4753">覆盖应/不应路径 · 单多步 · 口语改写与对抗空输入</text>
+
+<rect x="38" y="316" width="292" height="60" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="50" y="337" font-size="11.5" font-weight="600" fill="#1d5494">3. 高质量数据与黄金参考轨迹</text>
+<text x="50" y="357" font-size="10.5" fill="#3e4753">测试集版本化审计 · 多步任务逐节点对标黄金轨迹</text>
+
+<rect x="350" y="316" width="292" height="60" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="362" y="337" font-size="11.5" font-weight="600" fill="#1f2937">4. 维持结构化人机回圈</text>
+<text x="362" y="357" font-size="10.5" fill="#64748b">多层级抽样人审敏感场景 · 辨别合理推理与碰巧蒙对</text>
+</svg>

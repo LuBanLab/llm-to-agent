@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">CI/CD 离线回归门禁、线上双轨验证与模型衰减监控闭环</title>
+<desc id="d">展示变更触发 CI/CD 离线回归与管道检查、线上 A/B 测试与冠军挑战者双轨对照，以及上线后持续检测数据偏移与概念偏移并触发报警的完整闭环。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">持续防退化链路：离线 CI/CD 门禁 → 线上双轨验证 → 衰减监控</text>
+
+<!-- Stage 1: CI/CD Offline Gate -->
+<rect x="24" y="48" width="194" height="206" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="121" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">一、发布前：CI/CD 门禁</text>
+<text x="121" y="88" text-anchor="middle" font-size="9.5" fill="#64748b">改提示 / 增工具 / 升级即触发</text>
+<line x1="38" y1="98" x2="204" y2="98" stroke="#e2e8f0"/>
+
+<rect x="38" y="108" width="166" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="121" y="124" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">回归与轨迹断言</text>
+<text x="121" y="139" text-anchor="middle" font-size="9.5" fill="#64748b">查旧能力、工具与路由</text>
+
+<rect x="38" y="156" width="166" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="121" y="172" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">ETL / 特征 / 负载检查</text>
+<text x="121" y="187" text-anchor="middle" font-size="9.5" fill="#64748b">数据质量、无泄露与并发</text>
+
+<rect x="38" y="204" width="166" height="38" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1"/>
+<text x="121" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#c84b31">安全与红队红线</text>
+<text x="121" y="234" text-anchor="middle" font-size="9" fill="#3e4753">提示注入 · 幻觉 · 合规</text>
+
+<line x1="218" y1="151" x2="240" y2="151" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Stage 2: Online Dual-Track Validation -->
+<rect x="244" y="48" width="194" height="206" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="341" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">二、放量中：线上双轨</text>
+<text x="341" y="88" text-anchor="middle" font-size="9.5" fill="#3e4753">控制风险再全量替换</text>
+<line x1="258" y1="98" x2="424" y2="98" stroke="#bfdbfe"/>
+
+<rect x="258" y="108" width="166" height="62" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="341" y="126" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">A/B 测试</text>
+<text x="341" y="143" text-anchor="middle" font-size="9.5" fill="#3e4753">真实流量按比例并行分流</text>
+<text x="341" y="158" text-anchor="middle" font-size="9.5" fill="#64748b">同期对比体验与业务指标</text>
+
+<rect x="258" y="180" width="166" height="62" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="341" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">冠军挑战者</text>
+<text x="341" y="215" text-anchor="middle" font-size="9.5" fill="#3e4753">稳定现役版本为“冠军”</text>
+<text x="341" y="230" text-anchor="middle" font-size="9.5" fill="#64748b">新候选胜出且达标才晋升</text>
+
+<line x1="438" y1="151" x2="460" y2="151" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Stage 3: Production Decay Monitoring -->
+<rect x="464" y="48" width="192" height="206" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="560" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">三、上线后：衰减监控</text>
+<text x="560" y="88" text-anchor="middle" font-size="9.5" fill="#64748b">监视整体健康度（非变更测）</text>
+<line x1="478" y1="98" x2="642" y2="98" stroke="#e2e8f0"/>
+
+<rect x="478" y="108" width="164" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="560" y="126" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">数据偏移（Data Drift）</text>
+<text x="560" y="143" text-anchor="middle" font-size="9.5" fill="#64748b">输入分布变化使旧模型过时</text>
+<text x="560" y="157" text-anchor="middle" font-size="9" fill="#3b82d6">如突然涌入大批冷僻词牌</text>
+
+<rect x="478" y="176" width="164" height="66" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1"/>
+<text x="560" y="194" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">概念偏移（Concept Drift）</text>
+<text x="560" y="211" text-anchor="middle" font-size="9.5" fill="#3e4753">外部条件变了，映射关系失效</text>
+<text x="560" y="226" text-anchor="middle" font-size="9" fill="#64748b">如竞品冲击或校勘口径修订</text>
+
+<!-- Bottom feedback bar -->
+<path d="M560,254 L560,312 L121,312 L121,258" fill="none" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+
+<rect x="174" y="294" width="332" height="36" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="340" y="310" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">偏移统计 + 实时站点合成探活 + 用户赞/踩反馈</text>
+<text x="340" y="324" text-anchor="middle" font-size="9.5" fill="#3e4753">触发运维告警 → 调查根因 → 补充新回归集进入下一轮 CI</text>
+
+<text x="24" y="366" font-size="10" fill="#64748b">分工界限：测试负责在实施变更前评估潜在改动是否放行；监视负责上线后持续观察系统运行状况。</text>
+</svg>

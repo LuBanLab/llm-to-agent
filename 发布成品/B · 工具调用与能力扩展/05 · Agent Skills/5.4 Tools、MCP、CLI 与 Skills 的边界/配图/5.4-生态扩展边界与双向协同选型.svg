@@ -1,6 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img">
-<title>智能体本地生态中，CLAUDE.md、Skills、MCP Skill、子代理与 Hook 按加载时机、执行隔离与强制级别各司其职。</title><desc>常驻指令/每次都要遵循/项目约定 按需技能/任务触发/装入校勘流程 独立执行/给足任务条件/交给子代理</desc>
-<defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
-<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="960" height="482" rx="6" fill="white" stroke="none" stroke-width="1.5"/><path d="M75 119v86" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><circle cx="75" cy="91" r="27" fill="#eaf3fc"/><text x="75" y="101" data-max="900" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">1</text><text x="132" y="102" data-max="200" font-size="32" fill="#17283e" font-weight="600" text-anchor="start">常驻指令</text><rect x="361" y="42" width="560" height="98" rx="6" fill="#f5f8fc" stroke="none" stroke-width="1.5"/><text x="495" y="100" data-max="239" font-size="28" fill="#546780" font-weight="500" text-anchor="middle">每次都要遵循</text><path d="M626 91h40" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="794" y="100" data-max="221" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">项目约定</text><path d="M75 267v86" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><circle cx="75" cy="239" r="27" fill="#eaf3fc"/><text x="75" y="249" data-max="900" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">2</text><text x="132" y="250" data-max="200" font-size="32" fill="#17283e" font-weight="600" text-anchor="start">按需技能</text><rect x="361" y="190" width="560" height="98" rx="6" fill="#f5f8fc" stroke="none" stroke-width="1.5"/><text x="495" y="248" data-max="239" font-size="28" fill="#546780" font-weight="500" text-anchor="middle">任务触发</text><path d="M626 239h40" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="794" y="248" data-max="221" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">装入校勘流程</text><circle cx="75" cy="387" r="27" fill="#3b82d6"/><text x="75" y="397" data-max="900" font-size="29" fill="white" font-weight="600" text-anchor="middle">3</text><text x="132" y="398" data-max="200" font-size="32" fill="#17283e" font-weight="600" text-anchor="start">独立执行</text><rect x="361" y="338" width="560" height="98" rx="6" fill="#f5f8fc" stroke="none" stroke-width="1.5"/><text x="495" y="396" data-max="239" font-size="28" fill="#546780" font-weight="500" text-anchor="middle">给足任务条件</text><path d="M626 387h40" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="794" y="396" data-max="221" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">交给子代理</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">智能体本地生态五类扩展机制的职责边界</title>
+<desc id="d">对比 CLAUDE.md、Skills、MCP Skill、子代理与 Hook 五类机制在加载时机、执行隔离、远端限制和强制级别上的分工。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">智能体生态五类扩展机制：按加载时机、隔离度与强制力划界</text>
+
+<!-- Row 1: 3 cards -->
+<rect x="24" y="52" width="200" height="148" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="76" font-size="12.5" font-weight="600" fill="#1f2937">1. CLAUDE.md</text>
+<text x="38" y="95" font-size="10.5" fill="#1d5494">每次会话常驻加载</text>
+<line x1="38" y1="106" x2="210" y2="106" stroke="#cbd5e1" stroke-width="1"/>
+<text x="38" y="126" font-size="11" fill="#3e4753">• 放全局常驻项目事实</text>
+<text x="38" y="145" font-size="11" fill="#3e4753">• 跨任务通用约束与目录</text>
+<text x="38" y="164" font-size="10.5" fill="#64748b">膨胀成多步程序时</text>
+<text x="38" y="180" font-size="10.5" fill="#64748b">应拆出改写为 Skill</text>
+
+<rect x="240" y="52" width="200" height="148" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="254" y="76" font-size="12.5" font-weight="600" fill="#1d5494">2. Agent Skills</text>
+<text x="254" y="95" font-size="10.5" fill="#1d5494">触发时按需读入正文</text>
+<line x1="254" y1="106" x2="426" y2="106" stroke="#b6d4f4" stroke-width="1"/>
+<text x="254" y="126" font-size="11" fill="#3e4753">• 封装多步流程与参考资源</text>
+<text x="254" y="145" font-size="11" fill="#3e4753">• 跨产品打包仅认 6 个标准键</text>
+<text x="254" y="164" font-size="10.5" fill="#64748b">软指导：核心约束写顶部</text>
+<text x="254" y="180" font-size="10.5" fill="#64748b">防压缩截断，旧命令已并入</text>
+
+<rect x="456" y="52" width="200" height="148" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="470" y="76" font-size="12.5" font-weight="600" fill="#1f2937">3. MCP Skill（远端）</text>
+<text x="470" y="95" font-size="10.5" fill="#64748b">服务端提供，资源按需读</text>
+<line x1="470" y1="106" x2="642" y2="106" stroke="#cbd5e1" stroke-width="1"/>
+<text x="470" y="126" font-size="11" fill="#3e4753">• 远端隔离，忽略多项本地键</text>
+<text x="470" y="145" font-size="10.5" fill="#64748b">  hooks/context/agent/shell 等</text>
+<text x="470" y="164" font-size="11" fill="#3e4753">• 禁用 ! 命令与 @ 文件引用</text>
+<text x="470" y="180" font-size="10.5" fill="#64748b">  及本地环境变量替换</text>
+
+<!-- Row 2: 2 wide cards -->
+<rect x="24" y="220" width="308" height="162" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="40" y="245" font-size="12.5" font-weight="600" fill="#1d5494">4. 子代理（Subagent）与上下文隔离</text>
+<text x="40" y="264" font-size="10.5" fill="#64748b">独立执行窗口 · 区分“隔离运行”与“对话分叉”</text>
+<line x1="40" y1="275" x2="316" y2="275" stroke="#cbd5e1" stroke-width="1"/>
+<text x="40" y="296" font-size="11" fill="#3e4753">• 技能配 context: fork → 不可见先前对话</text>
+<text x="40" y="315" font-size="10.5" fill="#64748b">  任务说明必须自包含（含篇名、范围、输出格式）</text>
+<text x="40" y="338" font-size="11" fill="#3e4753">• 分叉当前对话 → 保留分叉前完整讨论历史</text>
+<text x="40" y="357" font-size="10.5" fill="#64748b">  适合需要承接前文上下文的深挖子任务</text>
+
+<rect x="348" y="220" width="308" height="162" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="364" y="245" font-size="12.5" font-weight="600" fill="#c84b31">5. Hook（事件钩子）· 强制硬规则</text>
+<text x="364" y="264" font-size="10.5" fill="#3e4753">注册在 hooks.json · 命中事件必执行</text>
+<line x1="364" y1="275" x2="640" y2="275" stroke="#f0c8c0" stroke-width="1"/>
+<text x="364" y="296" font-size="11" fill="#3e4753">• 每次必成立的安全/合规底线交 Hook</text>
+<text x="364" y="315" font-size="10.5" fill="#64748b">  不依赖模型多轮之后是否仍记得 Skill 说明</text>
+<text x="364" y="338" font-size="11" fill="#3e4753">• 需结合语境灵活判断的软指导留在 Skill</text>
+<text x="364" y="357" font-size="10.5" fill="#64748b">  与底层存储校验共同守住防绕过红线</text>
+
 </svg>

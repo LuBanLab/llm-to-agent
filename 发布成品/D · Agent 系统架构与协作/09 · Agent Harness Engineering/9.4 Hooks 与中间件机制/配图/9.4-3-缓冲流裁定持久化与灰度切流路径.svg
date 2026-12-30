@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">缓冲流式输出、裁定持久化时机与 evaluate_only 影子灰度路径</title>
+<desc id="d">上方对比标准运行后持久化（等待 output 裁定）与按模型调用实时持久化（须在 post_model_call 设防）的缓冲流时序；下方展示新策略从 evaluate_only 影子记录到 enforce 强制拦截的灰度切流路径。</desc>
+<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">缓冲流、裁定持久化时机与 evaluate_only 影子灰度切流</text>
+
+<!-- Top Section: Buffered Stream & Verdict-Gated Persistence -->
+<rect x="24" y="46" width="632" height="176" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="67" font-size="12" font-weight="600" fill="#1f2937">一、缓冲流式输出与两类持久化裁定时机（以首字延迟换失败关闭）</text>
+
+<rect x="38" y="80" width="122" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="99" y="101" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">模型流式输出</text>
+<text x="99" y="118" text-anchor="middle" font-size="9.5" fill="#64748b">框架先完整攒齐</text>
+<text x="99" y="131" text-anchor="middle" font-size="9.5" fill="#64748b">不提前透出半句</text>
+
+<line x1="160" y1="109" x2="184" y2="109" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="186" y="80" width="136" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="254" y="101" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">post_model_call</text>
+<text x="254" y="118" text-anchor="middle" font-size="9.5" fill="#3e4753">审查模型响应</text>
+<text x="254" y="131" text-anchor="middle" font-size="9.5" fill="#c84b31">按调用落库须在此拦截</text>
+
+<line x1="322" y1="109" x2="346" y2="109" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="348" y="80" width="136" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="416" y="101" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">output 裁定</text>
+<text x="416" y="118" text-anchor="middle" font-size="9.5" fill="#3e4753">ALLOW / TRANSFORM</text>
+<text x="416" y="131" text-anchor="middle" font-size="9.5" fill="#3e4753">DENY 则零输出不落库</text>
+
+<line x1="484" y1="109" x2="508" y2="109" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="510" y="80" width="132" height="58" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="576" y="101" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">放流给调用方</text>
+<text x="576" y="118" text-anchor="middle" font-size="9.5" fill="#64748b">同步执行默认</text>
+<text x="576" y="131" text-anchor="middle" font-size="9.5" fill="#64748b">运行后历史持久化</text>
+
+<!-- Persistence note strip inside top box -->
+<rect x="38" y="152" width="604" height="56" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="50" y="172" font-size="10.5" fill="#3e4753">· <tspan font-weight="600" fill="#1f2937">默认模式</tspan>：历史落库等待 output 裁定，被拒响应不留痕，脱敏后文本按改写结果入库。</text>
+<text x="50" y="194" font-size="10.5" fill="#3e4753">· <tspan font-weight="600" fill="#c84b31">按调用实时持久化模式</tspan>：每次交换过 post_model_call 即落库，后续 output 拒绝无法回滚已存记录。</text>
+
+<!-- Bottom Section: Shadow Rollout -->
+<rect x="24" y="236" width="632" height="140" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="258" font-size="12" font-weight="600" fill="#1f2937">二、策略安全上线路径：影子评估 → 核验误报 → 强制拦截</text>
+
+<rect x="38" y="274" width="182" height="86" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="129" y="296" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">阶段 1：evaluate_only</text>
+<text x="129" y="315" text-anchor="middle" font-size="10" fill="#64748b">真实运行拦截器逻辑</text>
+<text x="129" y="331" text-anchor="middle" font-size="10" fill="#64748b">不阻断、不改写业务流</text>
+<text x="129" y="348" text-anchor="middle" font-size="9.5" fill="#c84b31">不可宣称为已强制治理</text>
+
+<line x1="220" y1="317" x2="246" y2="317" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="248" y="274" width="184" height="86" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="340" y="296" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">阶段 2：record_sink 审计</text>
+<text x="340" y="315" text-anchor="middle" font-size="10" fill="#64748b">收集无原文负载的记录</text>
+<text x="340" y="331" text-anchor="middle" font-size="10" fill="#64748b">含裁定 / 原因 / 身份 / 序号</text>
+<text x="340" y="348" text-anchor="middle" font-size="9.5" fill="#1d5494">核对误杀率与拦截延迟</text>
+
+<line x1="432" y1="317" x2="458" y2="317" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="460" y="274" width="182" height="86" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="551" y="296" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">阶段 3：mode="enforce"</text>
+<text x="551" y="315" text-anchor="middle" font-size="10" fill="#3e4753">置于 middleware 列表首位</text>
+<text x="551" y="331" text-anchor="middle" font-size="10" fill="#3e4753">单智能体单捆绑包强制生效</text>
+<text x="551" y="348" text-anchor="middle" font-size="9.5" fill="#3e4753">注意：托管工具绕过本地工具层</text>
+</svg>

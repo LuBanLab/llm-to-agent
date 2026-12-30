@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">LLM Wiki 双层并发控制与混合召回架构</title>
+<desc id="d">展示 LLM Wiki 在编译侧通过规划串行占位和发布层 If-Match 乐观锁消除 38% 语义重复，在查询侧以确定性目录并集 BM25 旁路并叠加 Prompt Caching 提升召回与降本。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">LLM Wiki 企业工程化：编译期双层并发 + 查询期确定性并集</text>
+
+<!-- Top: Compile Pipeline -->
+<rect x="24" y="46" width="632" height="156" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="68" font-size="12.5" font-weight="600" fill="#475569">第一道坎 · 编译侧双层并发控制（消除 38% 语义空间页面重复）</text>
+
+<rect x="38" y="84" width="114" height="74" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="95" y="107" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">Parse 并发</text>
+<text x="95" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">无状态文档解析</text>
+<text x="95" y="143" text-anchor="middle" font-size="10.5" fill="#64748b">可高并发吞吐</text>
+
+<line x1="152" y1="121" x2="174" y2="121" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="176" y="84" width="144" height="74" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="248" y="107" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">Plan 串行占位</text>
+<text x="248" y="126" text-anchor="middle" font-size="10.5" fill="#3e4753">立即写 status: planned</text>
+<text x="248" y="143" text-anchor="middle" font-size="10.5" fill="#64748b">~20s/份 · 零语义重名</text>
+
+<line x1="320" y1="121" x2="342" y2="121" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="344" y="84" width="128" height="74" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="408" y="107" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">Generate 并发</text>
+<text x="408" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">草稿记 base_version</text>
+<text x="408" y="143" text-anchor="middle" font-size="10.5" fill="#64748b">产物级人工审 Diff</text>
+
+<line x1="472" y1="121" x2="494" y2="121" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="496" y="84" width="146" height="74" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="569" y="107" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">发布层乐观锁</text>
+<text x="569" y="126" text-anchor="middle" font-size="10.5" fill="#3e4753">对象存储条件写 If-Match</text>
+<text x="569" y="143" text-anchor="middle" font-size="10.5" fill="#c84b31">版本变更抛 StaleDraft</text>
+
+<text x="38" y="186" font-size="10.5" fill="#64748b">原则：按状态依赖划并发边界（规划改目录须串行，解析与生成保持并行；过期草稿触发 rebase 重审）</text>
+
+<!-- Bottom: Query Path -->
+<rect x="24" y="218" width="632" height="170" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="240" font-size="12.5" font-weight="600" fill="#475569">第二道坎 · 查询侧确定性并集（150 题实测命中率 70.0% → 92.7%，0 题退化）</text>
+
+<rect x="38" y="286" width="88" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82" y="311" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">用户提问</text>
+<text x="82" y="329" text-anchor="middle" font-size="10.5" fill="#64748b">并行触发两路</text>
+
+<path d="M126,302 L144,302 L144,284 L162,284" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M126,326 L144,326 L144,348 L162,348" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+<!-- Path 1: Directory + Prompt Cache -->
+<rect x="164" y="254" width="256" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="292" y="276" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">路径 1 · 全目录导航 + Prompt Caching</text>
+<text x="292" y="295" text-anchor="middle" font-size="10" fill="#3e4753">2.8 万词元确定性前缀 · 命中 100%，成本 −90%</text>
+
+<!-- Path 2: BM25 Bypass -->
+<rect x="164" y="320" width="256" height="56" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="292" y="342" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">路径 2 · BM25 全文索引旁路</text>
+<text x="292" y="360" text-anchor="middle" font-size="10" fill="#64748b">免向量库增量维护 · Top-2 直达数字与小众术语</text>
+
+<path d="M420,284 L438,284 L438,304 L454,304" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M420,348 L438,348 L438,324 L454,324" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+<!-- Deterministic Union -->
+<rect x="456" y="274" width="186" height="82" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="549" y="298" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">确定性并集（≤ 7 页）</text>
+<text x="549" y="317" text-anchor="middle" font-size="10.5" fill="#3e4753">Directory ∪ BM25 Top-2</text>
+<text x="549" y="336" text-anchor="middle" font-size="10" fill="#64748b">不交 LLM 重排，守住召回下界</text>
+<text x="549" y="351" text-anchor="middle" font-size="10" fill="#64748b">直读完整 Wiki 页生成引文答复</text>
+</svg>

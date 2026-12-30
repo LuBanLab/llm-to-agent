@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="t d">
+<title id="t">RAG 三元组责任拆分与 IR 排序指标定位视图</title>
+<desc id="d">展示用户提问、检索上下文与生成答案构成的 RAG 三元组三角诊断关系，以及检索环节 Precision@k、Recall@k、MRR 与 MAP 排序指标的核算对比。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="400" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">RAG 三元组排障定位与传统 IR 排序指标手算对照</text>
+
+<!-- Left: RAG Triad -->
+<rect x="24" y="48" width="322" height="334" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12" font-weight="600" fill="#475569">RAG 三元组：把错答责任拆到具体环节</text>
+
+<!-- Top Node: Query -->
+<rect x="115" y="90" width="140" height="42" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="185" y="109" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">用户提问（Query）</text>
+<text x="185" y="124" text-anchor="middle" font-size="9.5" fill="#64748b">问“望帝”典故及作者</text>
+
+<!-- Bottom Left Node: Context -->
+<rect x="38" y="254" width="132" height="46" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="104" y="274" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">检索上下文</text>
+<text x="104" y="290" text-anchor="middle" font-size="9.5" fill="#3e4753">Retriever 返回片段</text>
+
+<!-- Bottom Right Node: Answer -->
+<rect x="200" y="254" width="132" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="266" y="274" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">生成答案</text>
+<text x="266" y="290" text-anchor="middle" font-size="9.5" fill="#64748b">Generator 最终输出</text>
+
+<!-- Triad Lines -->
+<line x1="145" y1="132" x2="104" y2="250" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="170" y1="277" x2="196" y2="277" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="225" y1="132" x2="266" y2="250" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Triad Edge Labels (clean white pills, zero overlap) -->
+<rect x="44" y="172" width="112" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="100" y="187" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">1. 上下文相关性</text>
+<text x="100" y="201" text-anchor="middle" font-size="9" fill="#64748b">诊断检索器噪声</text>
+
+<rect x="214" y="172" width="112" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="270" y="187" text-anchor="middle" font-size="10" font-weight="600" fill="#1f2937">3. 答案相关性</text>
+<text x="270" y="201" text-anchor="middle" font-size="9" fill="#64748b">诊断端到端切题</text>
+
+<rect x="115" y="314" width="140" height="38" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="185" y="330" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">2. 忠实度 / 基础性</text>
+<text x="185" y="344" text-anchor="middle" font-size="9" fill="#64748b">拆声明核验是否幻觉</text>
+
+<line x1="185" y1="286" x2="185" y2="312" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+
+<!-- Right: IR Ranking Metrics Worked Example -->
+<rect x="360" y="48" width="296" height="334" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="374" y="70" font-size="12" font-weight="600" fill="#475569">检索排序指标对比（Top-4，各 2 条相关）</text>
+
+<!-- Query 1 Bar -->
+<rect x="374" y="86" width="268" height="86" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="386" y="105" font-size="11" font-weight="600" fill="#1f2937">查询 1：“望帝”典源（第 2、3 位命中）</text>
+<rect x="386" y="114" width="54" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="413" y="130" text-anchor="middle" font-size="9.5" fill="#64748b">#1 无关</text>
+<rect x="448" y="114" width="54" height="24" rx="3" fill="#eaf3fc" stroke="#3b82d6"/>
+<text x="475" y="130" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">#2 相关</text>
+<rect x="510" y="114" width="54" height="24" rx="3" fill="#eaf3fc" stroke="#3b82d6"/>
+<text x="537" y="130" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">#3 相关</text>
+<rect x="572" y="114" width="54" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="599" y="130" text-anchor="middle" font-size="9.5" fill="#64748b">#4 无关</text>
+<text x="386" y="159" font-size="10" fill="#3e4753">P@4=0.50 · R@4=1.00 · RR=0.50 · AP≈0.583</text>
+
+<!-- Query 2 Bar -->
+<rect x="374" y="184" width="268" height="86" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="386" y="203" font-size="11" font-weight="600" fill="#1f2937">查询 2：“春风又绿”注（第 1、4 位命中）</text>
+<rect x="386" y="212" width="54" height="24" rx="3" fill="#eaf3fc" stroke="#3b82d6"/>
+<text x="413" y="228" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">#1 相关</text>
+<rect x="448" y="212" width="54" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="475" y="228" text-anchor="middle" font-size="9.5" fill="#64748b">#2 无关</text>
+<rect x="510" y="212" width="54" height="24" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="537" y="228" text-anchor="middle" font-size="9.5" fill="#64748b">#3 无关</text>
+<rect x="572" y="212" width="54" height="24" rx="3" fill="#eaf3fc" stroke="#3b82d6"/>
+<text x="599" y="228" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">#4 相关</text>
+<text x="386" y="257" font-size="10" fill="#3e4753">P@4=0.50 · R@4=1.00 · RR=1.00 · AP=0.750</text>
+
+<!-- Summary Box -->
+<rect x="374" y="284" width="268" height="82" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="388" y="305" font-size="11.5" font-weight="600" fill="#1d5494">跨查询汇总（|Q| = 2）</text>
+<text x="388" y="325" font-size="10.5" fill="#1f2937">MRR = (0.50 + 1.00) / 2 = 0.750</text>
+<text x="388" y="343" font-size="10.5" fill="#1f2937">MAP = (7/12 + 3/4) / 2 ≈ 0.667</text>
+<text x="388" y="359" font-size="9.5" fill="#475569">P@4/R@4 相同，MRR/MAP 量化排位优劣</text>
+</svg>

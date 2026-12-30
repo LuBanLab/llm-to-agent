@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" role="img" aria-labelledby="t d">
+<title id="t">从单条轨迹归因到 AgentOps 全生命周期运维闭环</title>
+<desc id="d">展示三层演进结构：上层由单条会话重播扩展到多轨迹漂移监测与基于代理的自主排障，下层接入 AgentOps 开发、测试沙盒、监控、反馈与治理五阶段闭环。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="370" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">从单条排障到规模化治理：漂移监测、自主排障与 AgentOps 五阶段</text>
+
+<!-- Upper Layer: 3 escalation stages -->
+<rect x="24" y="48" width="194" height="122" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="121" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">1. 单条会话重播</text>
+<text x="38" y="94" font-size="10.5" fill="#3e4753">• 逐帧核查文档、工具与入参</text>
+<text x="38" y="114" font-size="10.5" fill="#3e4753">• 定位首次语义偏差节点</text>
+<text x="38" y="134" font-size="10.5" fill="#3e4753">• 核算单步延迟与跨云成本</text>
+<text x="38" y="154" font-size="10" fill="#64748b">适用：个案报错与路由冲突</text>
+
+<line x1="218" y1="109" x2="239" y2="109" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="243" y="48" width="194" height="122" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="340" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">2. 多轨迹漂移分析</text>
+<text x="257" y="94" font-size="10.5" fill="#1f2937">• 按 Baggage 聚合相似会话</text>
+<text x="257" y="114" font-size="10.5" fill="#1f2937">• 监测响应模式与质量滑坡</text>
+<text x="257" y="134" font-size="10.5" fill="#1f2937">• 盯幻觉率/一致性/相关性</text>
+<text x="257" y="154" font-size="10" fill="#1d5494">适用：识别静默退化与新路由</text>
+
+<line x1="437" y1="109" x2="458" y2="109" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="462" y="48" width="194" height="122" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="559" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">3. 代理自主排障</text>
+<text x="476" y="94" font-size="10.5" fill="#3e4753">• 实时检测 + AI 根因归纳</text>
+<text x="476" y="114" font-size="10.5" fill="#3e4753">• 预置策略自动止血与降级</text>
+<text x="476" y="134" font-size="10.5" fill="#3e4753">• 预测性维护 + 持续学习</text>
+<text x="476" y="154" font-size="10" fill="#c84b31">边界：高风险定本仍须人工复核</text>
+
+<!-- Downward connector into AgentOps lifecycle -->
+<line x1="340" y1="170" x2="340" y2="202" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Lower Layer: AgentOps 5-Stage Lifecycle -->
+<rect x="24" y="206" width="632" height="142" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="38" y="228" font-size="12" font-weight="600" fill="#1d5494">AgentOps 全生命周期闭环（底层 OTel 埋点 · 中层可扩展分析平台 · 顶层 AI 多轨迹探索）</text>
+
+<!-- 5 Stage Boxes -->
+<rect x="38" y="244" width="108" height="66" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="92" y="266" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 开发</text>
+<text x="92" y="284" text-anchor="middle" font-size="9.5" fill="#64748b">定目标与约束</text>
+<text x="92" y="299" text-anchor="middle" font-size="9.5" fill="#64748b">规划依赖管道</text>
+
+<line x1="146" y1="277" x2="160" y2="277" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="162" y="244" width="108" height="66" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="216" y="266" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">2. 测试</text>
+<text x="216" y="284" text-anchor="middle" font-size="9.5" fill="#64748b">受控沙盒试跑</text>
+<text x="216" y="299" text-anchor="middle" font-size="9.5" fill="#64748b">上线前轨迹验真</text>
+
+<line x1="270" y1="277" x2="284" y2="277" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="286" y="244" width="108" height="66" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="340" y="266" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">3. 监控</text>
+<text x="340" y="284" text-anchor="middle" font-size="9.5" fill="#3e4753">会话/追踪/跨度</text>
+<text x="340" y="299" text-anchor="middle" font-size="9.5" fill="#3e4753">实时延迟与开销</text>
+
+<line x1="394" y1="277" x2="408" y2="277" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="410" y="244" width="108" height="66" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="464" y="266" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">4. 反馈</text>
+<text x="464" y="284" text-anchor="middle" font-size="9.5" fill="#64748b">错答与不一致登记</text>
+<text x="464" y="299" text-anchor="middle" font-size="9.5" fill="#64748b">驱动下轮改进</text>
+
+<line x1="518" y1="277" x2="532" y2="277" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="534" y="244" width="108" height="66" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="588" y="266" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">5. 治理</text>
+<text x="588" y="284" text-anchor="middle" font-size="9.5" fill="#64748b">法规与伦理策略</text>
+<text x="588" y="299" text-anchor="middle" font-size="9.5" fill="#64748b">持续约束行为</text>
+
+<!-- Loopback arrow Feedback/Governance -> Dev -->
+<path d="M588,310 L588,334 L92,334 L92,314" fill="none" stroke="#3b82d6" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+<rect x="256" y="324" width="168" height="18" rx="3" fill="#ffffff"/>
+<text x="340" y="337" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">反馈与合规策略回流至下一版迭代</text>
+</svg>

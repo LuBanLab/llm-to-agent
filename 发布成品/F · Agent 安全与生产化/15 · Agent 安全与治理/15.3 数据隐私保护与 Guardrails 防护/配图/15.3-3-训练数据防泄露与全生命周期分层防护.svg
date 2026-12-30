@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img">
+  <title>训练数据防泄露与全生命周期三层安全防护全景</title>
+  <desc>展示覆盖数据采集治理、预训练与对齐底座、运行时三层护栏与权限边界的全生命周期分层防护，体现 AI Safety 与 AI Security 协同</desc>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#3b82d6"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect x="0" y="0" width="680" height="340" fill="#ffffff"/>
+
+  <!-- Top Banner: Layer 0 Governance -->
+  <rect x="24" y="18" width="632" height="44" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="340" y="45" font-size="13" font-weight="600" fill="#1d5494" text-anchor="middle">第零层底座：AI 治理、血缘编目、DSAR 同意权与持续合规审计</text>
+
+  <!-- 3 Lifecycle Columns -->
+  <rect x="24" y="84" width="194" height="162" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="121" y="110" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">阶段一：数据采集与治理</text>
+  <text x="38" y="138" font-size="11" fill="#3e4753">• 数据最小化与敏感分级</text>
+  <text x="38" y="160" font-size="11" fill="#3e4753">• 扫描清除密钥与 PII</text>
+  <text x="38" y="182" font-size="11" fill="#3e4753">• 版权核验与来源隔离</text>
+  <text x="38" y="204" font-size="11" fill="#64748b">• 堵住训练阶段敏感混入</text>
+  <text x="38" y="226" font-size="11" fill="#1d5494">• 差分隐私 / 受控合成</text>
+
+  <rect x="243" y="84" width="194" height="162" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="340" y="110" font-size="13" font-weight="600" fill="#1d5494" text-anchor="middle">阶段二：模型架构与训练</text>
+  <text x="257" y="138" font-size="11" fill="#3e4753">• 安全逻辑前置进预训练</text>
+  <text x="257" y="160" font-size="11" fill="#3e4753">• DP-SGD 防记忆泄漏</text>
+  <text x="257" y="182" font-size="11" fill="#3e4753">• 分布式梯度/参数加密</text>
+  <text x="257" y="204" font-size="11" fill="#64748b">• 克服训练后对齐脆弱性</text>
+  <text x="257" y="226" font-size="11" fill="#1d5494">• 偏差检测与稳健性对齐</text>
+
+  <rect x="462" y="84" width="194" height="162" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="559" y="110" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">阶段三：部署与运行时</text>
+  <text x="476" y="138" font-size="11" fill="#3e4753">• 输入/工具/输出三层护栏</text>
+  <text x="476" y="160" font-size="11" fill="#3e4753">• RAG 检索上下文入模清洗</text>
+  <text x="476" y="182" font-size="11" fill="#3e4753">• RBAC/ABAC/SoD 与限流</text>
+  <text x="476" y="204" font-size="11" fill="#64748b">• 监测链式提取与在途窃听</text>
+  <text x="476" y="226" font-size="11" fill="#1d5494">• 动态前沿风险评估与红队</text>
+
+  <path d="M218,165 L239,165" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M437,165 L458,165" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Bottom dual bars: AI Safety vs AI Security -->
+  <rect x="24" y="268" width="308" height="52" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+  <text x="178" y="290" font-size="12" font-weight="600" fill="#1d5494" text-anchor="middle">AI Safety（内生安全与价值对齐）</text>
+  <text x="178" y="309" font-size="10.5" fill="#3e4753" text-anchor="middle">防偏见、失控、幻觉与前沿系统性伤害</text>
+
+  <rect x="348" y="268" width="308" height="52" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="502" y="290" font-size="12" font-weight="600" fill="#1f2937" text-anchor="middle">AI Security（外部攻防与数据保护）</text>
+  <text x="502" y="309" font-size="10.5" fill="#3e4753" text-anchor="middle">防注入、越狱、模型逆向、凭据盗窃与泄密</text>
+</svg>

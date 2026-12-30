@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img">
+  <title>AI透明度披露与XAI三层解释方法图谱</title>
+  <desc>展示AI透明度、可解读性与可解释性的三问边界，以及全局、群组、局部三层次和事后与内在两类XAI工程方法</desc>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#3b82d6"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect x="0" y="0" width="680" height="350" fill="#ffffff"/>
+
+  <!-- Top row: 3 conceptual boundaries -->
+  <rect x="24" y="20" width="198" height="90" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="123" y="46" font-size="13" font-weight="600" fill="#1d5494" text-anchor="middle">AI 透明度</text>
+  <text x="123" y="68" font-size="11" fill="#3e4753" text-anchor="middle">怎么造、用何数据、如何决策</text>
+  <text x="123" y="88" font-size="10.5" fill="#64748b" text-anchor="middle">SDoC 活文档 / AI 交互与内容标记</text>
+
+  <rect x="241" y="20" width="198" height="90" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="340" y="46" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">AI 可解读性</text>
+  <text x="340" y="68" font-size="11" fill="#3e4753" text-anchor="middle">模型整体按何底层逻辑决策</text>
+  <text x="340" y="88" font-size="10.5" fill="#64748b" text-anchor="middle">衡量人类预测模型行为的把握度</text>
+
+  <rect x="458" y="20" width="198" height="90" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="557" y="46" font-size="13" font-weight="600" fill="#1d5494" text-anchor="middle">AI 可解释性（XAI）</text>
+  <text x="557" y="68" font-size="11" fill="#3e4753" text-anchor="middle">为何得出“这一个”具体结果</text>
+  <text x="557" y="88" font-size="10.5" fill="#64748b" text-anchor="middle">提供可核验的特征贡献与依据</text>
+
+  <!-- Connector down to XAI methods -->
+  <path d="M557,110 L557,138" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M340,110 L340,138" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+
+  <!-- Middle: 3 Granularity Levels -->
+  <rect x="24" y="142" width="632" height="58" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="128" y="166" font-size="12" font-weight="600" fill="#1f2937" text-anchor="middle">全局可解释性</text>
+  <text x="128" y="186" font-size="10.5" fill="#64748b" text-anchor="middle">宏观揭示整体关键驱动特征</text>
+  <line x1="234" y1="154" x2="234" y2="188" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="340" y="166" font-size="12" font-weight="600" fill="#1f2937" text-anchor="middle">群组可解释性</text>
+  <text x="340" y="186" font-size="10.5" fill="#64748b" text-anchor="middle">排查特定子集或人群偏差原因</text>
+  <line x1="446" y1="154" x2="446" y2="188" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="552" y="166" font-size="12" font-weight="600" fill="#1d5494" text-anchor="middle">局部可解释性</text>
+  <text x="552" y="186" font-size="10.5" fill="#3e4753" text-anchor="middle">复盘单次预测并监控精度退化</text>
+
+  <!-- Bottom: 2 Technical Families + Limits -->
+  <rect x="24" y="218" width="212" height="110" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+  <text x="130" y="242" font-size="12.5" font-weight="600" fill="#1d5494" text-anchor="middle">事后黑箱解释方法</text>
+  <text x="40" y="266" font-size="11" fill="#3e4753">• LIME：局部代理模型拟合</text>
+  <text x="40" y="286" font-size="11" fill="#3e4753">• SHAP：博弈论特征边际贡献</text>
+  <text x="40" y="306" font-size="11" fill="#3e4753">• PDP 部分依赖 / DeepLIFT</text>
+
+  <rect x="252" y="218" width="204" height="110" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="354" y="242" font-size="12.5" font-weight="600" fill="#1f2937" text-anchor="middle">内在与内部剖析方法</text>
+  <text x="268" y="266" font-size="11" fill="#3e4753">• 表达力强的布尔公式</text>
+  <text x="268" y="286" font-size="11" fill="#3e4753">• 集成梯度（插值路径积分）</text>
+  <text x="268" y="306" font-size="11" fill="#3e4753">• 可解释提升机（EBM）</text>
+
+  <rect x="472" y="218" width="184" height="110" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+  <text x="564" y="242" font-size="12.5" font-weight="600" fill="#9b2c1a" text-anchor="middle">落地边界与警惕项</text>
+  <text x="486" y="266" font-size="10.5" fill="#3e4753">• 透明度 vs 知识产权/防漏洞</text>
+  <text x="486" y="286" font-size="10.5" fill="#3e4753">• 事后解释易受对抗干扰</text>
+  <text x="486" y="306" font-size="10.5" fill="#9b2c1a">• 存在多解歧义须交叉审计</text>
+</svg>

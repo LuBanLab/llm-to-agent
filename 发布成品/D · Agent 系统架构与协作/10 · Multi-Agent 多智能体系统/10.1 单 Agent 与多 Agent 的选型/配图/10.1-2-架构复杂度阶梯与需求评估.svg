@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 395" role="img" aria-labelledby="t d">
+<title id="t">从直接模型调用到多智能体编排的五级复杂度阶梯</title>
+<desc id="d">展示五级架构由低到高依次为直接模型调用、预定义工作流、单智能体配工具、主从子智能体与多智能体编排，以及右侧四项选型评估维度。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="395" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">架构复杂度阶梯：始终选择能可靠满足需求的最低层级</text>
+
+<!-- Vertical progression axis on left -->
+<line x1="42" y1="342" x2="42" y2="68" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+<text x="34" y="210" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494" transform="rotate(-90 34 210)">自主性 · 协调开销 · 故障面递增</text>
+
+<!-- 5 ladder steps (bottom to top) -->
+<!-- Step 5 (top) -->
+<rect x="64" y="54" width="386" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="80" y="75" font-size="12" font-weight="600" fill="#1d5494">5. 多智能体编排（Multi-Agent）</text>
+<text x="80" y="93" font-size="10.5" fill="#3e4753">多角色分工协商、跨权限域与多视角复核（全卷选本校勘）</text>
+
+<!-- Step 4 -->
+<rect x="64" y="114" width="386" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="80" y="135" font-size="12" font-weight="600" fill="#1d5494">4. 主从子智能体（Subagents）</text>
+<text x="80" y="153" font-size="10.5" fill="#3e4753">主 Agent 控计划与终审，委派隔离 Subagent 并行检索</text>
+
+<!-- Step 3 -->
+<rect x="64" y="174" width="386" height="50" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="80" y="195" font-size="12" font-weight="600" fill="#1f2937">3. 单智能体配工具（默认起点）</text>
+<text x="80" y="213" font-size="10.5" fill="#64748b">单模型循环规划、动态调工具与 ReAct 探索（查缺页换源）</text>
+
+<!-- Step 2 -->
+<rect x="64" y="234" width="386" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="80" y="255" font-size="12" font-weight="600" fill="#1f2937">2. 预定义工作流（Workflow）</text>
+<text x="80" y="273" font-size="10.5" fill="#64748b">代码固定串联模型与脚本步骤，延迟和费用完全可预测</text>
+
+<!-- Step 1 (bottom) -->
+<rect x="64" y="294" width="386" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="80" y="315" font-size="12" font-weight="600" fill="#1f2937">1. 直接模型调用（Direct LLM）</text>
+<text x="80" y="333" font-size="10.5" fill="#64748b">单次提示完成分类、摘要或单句原字核对，无工具无循环</text>
+
+<!-- Right panel: 4 decision dimensions -->
+<rect x="470" y="54" width="186" height="290" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="486" y="78" font-size="12" font-weight="600" fill="#1f2937">动工前四项需求评估</text>
+<line x1="486" y1="88" x2="640" y2="88" stroke="#cbd5e1" stroke-width="1"/>
+
+<rect x="484" y="100" width="158" height="52" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="494" y="120" font-size="11" font-weight="600" fill="#1d5494">1. 任务特征</text>
+<text x="494" y="138" font-size="10" fill="#64748b">固定步骤 vs 开放探索</text>
+
+<rect x="484" y="160" width="158" height="52" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="494" y="180" font-size="11" font-weight="600" fill="#1d5494">2. 延迟与性能</text>
+<text x="494" y="198" font-size="10" fill="#64748b">实时互动 vs 离线深查</text>
+
+<rect x="484" y="220" width="158" height="52" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="494" y="240" font-size="11" font-weight="600" fill="#1d5494">3. 推理费用预算</text>
+<text x="494" y="258" font-size="10" fill="#64748b">能否承受多倍模型调用</text>
+
+<rect x="484" y="280" width="158" height="52" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="494" y="300" font-size="11" font-weight="600" fill="#1d5494">4. 人工参与要求</text>
+<text x="494" y="318" font-size="10" fill="#64748b">是否含高危或主观审批</text>
+
+<!-- Bottom tip -->
+<rect x="64" y="356" width="592" height="26" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="360" y="373" text-anchor="middle" font-size="10.5" fill="#3e4753">工程原则：先从单智能体起步做基线，只有确认触碰硬瓶颈并经 POC 验证收益后，才升格到多智能体。</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 416" role="img" aria-labelledby="t d">
+<title id="t">模型辅助标注闭环与合成数据防崩溃门禁</title>
+<desc id="d">上半部分展示按置信度分流的模型辅助自动标注与多标记者共识审计闭环；下半部分展示真实样本与合成数据按健康比例混合、经质量与隐私门禁校验入库，并对比纯合成自循环引发的模型崩溃风险。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="416" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">模型辅助自动标注闭环与受控合成防崩溃门禁</text>
+
+<!-- Top Half: Auto-Labeling Loop -->
+<rect x="24" y="44" width="632" height="162" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="64" font-size="12" font-weight="600" fill="#475569">模型辅助自动标注（高置信自动贴标 · 低置信转多人共识与审计）</text>
+
+<rect x="38" y="92" width="108" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="92" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">无标签样本</text>
+<text x="92" y="135" text-anchor="middle" font-size="10" fill="#64748b">主动学习优先挑难例</text>
+
+<line x1="146" y1="121" x2="170" y2="121" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="172" y="92" width="118" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="231" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">标注模型预测</text>
+<text x="231" y="135" text-anchor="middle" font-size="10" fill="#3e4753">评估标签置信度</text>
+
+<!-- Branch High Confidence -->
+<path d="M290,108 L320,108 L320,90 L348,90" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<rect x="350" y="70" width="176" height="40" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="438" y="94" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">高置信度 → 自动应用标签</text>
+
+<!-- Branch Low Confidence -->
+<path d="M290,134 L320,134 L320,148 L348,148" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<rect x="350" y="124" width="176" height="48" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="438" y="144" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">低置信度 → 人工标记者</text>
+<text x="438" y="162" text-anchor="middle" font-size="10" fill="#64748b">多人共识（IAA）+ 抽检审计</text>
+
+<!-- Merge to Ground Truth -->
+<path d="M526,90 L544,90 L544,121 L556,121" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M526,148 L544,148 L544,121" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+
+<rect x="558" y="92" width="84" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="600" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">标准答案</text>
+<text x="600" y="135" text-anchor="middle" font-size="10" fill="#3e4753">Ground Truth</text>
+
+<!-- Feedback loop under model -->
+<path d="M438,172 L438,192 L231,192 L231,152" fill="none" stroke="#3b82d6" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+<text x="334" y="187" text-anchor="middle" font-size="10" fill="#1d5494">人工新标签回流训练标注模型，持续扩大自动覆盖率</text>
+
+<!-- Bottom Half: Controlled Synthetic Data -->
+<rect x="24" y="222" width="632" height="178" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="243" font-size="12" font-weight="600" fill="#475569">受控合成数据与防模型崩溃门禁（真实为主 · 合成补稀缺与边界）</text>
+
+<rect x="38" y="258" width="142" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="109" y="280" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">真实样本池</text>
+<text x="109" y="299" text-anchor="middle" font-size="10" fill="#3e4753">保留真实分布与离群值</text>
+
+<rect x="38" y="326" width="142" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="109" y="348" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">合成数据生成</text>
+<text x="109" y="366" text-anchor="middle" font-size="9.5" fill="#64748b">统计 / GAN / VAE / LLM / ABM</text>
+<text x="109" y="379" text-anchor="middle" font-size="9.5" fill="#64748b">全合成 · 部分合成 · 混合</text>
+
+<path d="M180,285 L202,285 L202,316 L216,316" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M180,355 L202,355 L202,316" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+
+<rect x="218" y="274" width="156" height="84" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="296" y="298" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">健康配比与分布检查</text>
+<text x="296" y="317" text-anchor="middle" font-size="10" fill="#3e4753">真实 + 合成受控混合</text>
+<text x="296" y="333" text-anchor="middle" font-size="10" fill="#3e4753">难度 3∶5∶2 · 边界 5%～10%</text>
+<text x="296" y="349" text-anchor="middle" font-size="10" fill="#3e4753">单任务 ≤40% · 交叉验缺口</text>
+
+<!-- Pass path -->
+<path d="M374,296 L406,296" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<rect x="408" y="264" width="234" height="58" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="525" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">隐私与质量校验 → 版本化打包</text>
+<text x="525" y="305" text-anchor="middle" font-size="10" fill="#3e4753">核查偏见与精度权衡 · SHA256 不可变入库</text>
+
+<!-- Failure path (Model Collapse) -->
+<path d="M374,344 L392,344 L392,360 L406,360" fill="none" stroke="#c84b31" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>
+<rect x="408" y="334" width="234" height="52" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="525" y="355" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c84b31">警示：纯合成数据反复自循环</text>
+<text x="525" y="374" text-anchor="middle" font-size="10" fill="#3e4753">尾部信息持续丢失 → 引发模型崩溃</text>
+</svg>

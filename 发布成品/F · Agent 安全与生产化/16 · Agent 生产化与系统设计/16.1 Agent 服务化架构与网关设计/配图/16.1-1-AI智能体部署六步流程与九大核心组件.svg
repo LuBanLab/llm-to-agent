@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="t d">
+<title id="t">AI 智能体部署六步流程与九大核心组件</title>
+<desc id="d">上半部分展示从前置验证到持续管理的 AI 智能体六步部署流程，下半部分展示生产级智能体的九大核心组件协同层次。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="430" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">AI 智能体部署六步流程与九大核心组件</text>
+
+<!-- Top: 6-step Deployment Flow -->
+<rect x="24" y="42" width="632" height="162" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="61" font-size="12" font-weight="600" fill="#475569">前置验证通过后 · 六步生产部署流程（持续迭代闭环）</text>
+
+<!-- Row 1: Steps 1-3 -->
+<rect x="38" y="72" width="186" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="131" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 设计部署架构</text>
+<text x="131" y="110" text-anchor="middle" font-size="10" fill="#64748b">拓扑/模型/回退/状态/路由/检索</text>
+
+<line x1="224" y1="97" x2="246" y2="97" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="248" y="72" width="186" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="341" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">2. 选型基础设施与运行时</text>
+<text x="341" y="110" text-anchor="middle" font-size="10" fill="#64748b">云/私有/混合 · 容器 · K8s 编排</text>
+
+<line x1="434" y1="97" x2="456" y2="97" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="458" y="72" width="184" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="550" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">3. 连接数据源与业务系统</text>
+<text x="550" y="110" text-anchor="middle" font-size="10" fill="#64748b">API/SDK · 工具边界 · 依赖梳理</text>
+
+<!-- Step 3 down to Step 4 -->
+<path d="M550 122 L550 132 L131 132 L131 140" fill="none" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-g)"/>
+
+<!-- Row 2: Steps 4-6 -->
+<rect x="38" y="142" width="186" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="131" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">4. 实施安全与治理控制</text>
+<text x="131" y="180" text-anchor="middle" font-size="10" fill="#64748b">独立身份 · RBAC · 护栏 · 人审</text>
+
+<line x1="224" y1="167" x2="246" y2="167" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="248" y="142" width="186" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="341" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">5. CI/CD 发布与五维监控</text>
+<text x="341" y="180" text-anchor="middle" font-size="10" fill="#3e4753">延迟/可用/完成率/工具/重试</text>
+
+<line x1="434" y1="167" x2="456" y2="167" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="458" y="142" width="184" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="550" y="162" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">6. 持续管理与演进</text>
+<text x="550" y="180" text-anchor="middle" font-size="10" fill="#3e4753">调优提示 · 扩展集成 · 重估指标</text>
+
+<!-- Bottom: 9 Core Components Grid (3x3) -->
+<rect x="24" y="218" width="632" height="198" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="38" y="237" font-size="12" font-weight="600" fill="#1d5494">已部署 AI 智能体的九大核心生产组件</text>
+
+<!-- Row A -->
+<rect x="38" y="248" width="194" height="46" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="135" y="267" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">1. AI 模型</text>
+<text x="135" y="284" text-anchor="middle" font-size="10" fill="#3e4753">基础 LLM / 垂域微调推理引擎</text>
+
+<rect x="243" y="248" width="194" height="46" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="340" y="267" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">2. AI 智能体编排</text>
+<text x="340" y="284" text-anchor="middle" font-size="10" fill="#3e4753">多步工具调用与多智能体路由</text>
+
+<rect x="448" y="248" width="194" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="545" y="267" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">3. 检索系统</text>
+<text x="545" y="284" text-anchor="middle" font-size="10" fill="#64748b">知识库/文档库实时访问与优先级</text>
+
+<!-- Row B -->
+<rect x="38" y="303" width="194" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="135" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">4. 外部集成</text>
+<text x="135" y="339" text-anchor="middle" font-size="10" fill="#64748b">API / SDK 对接古籍库与业务流</text>
+
+<rect x="243" y="303" width="194" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="340" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">5. 记忆系统</text>
+<text x="340" y="339" text-anchor="middle" font-size="10" fill="#64748b">短期对话上下文与长期任务历史</text>
+
+<rect x="448" y="303" width="194" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="545" y="322" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">6. 部署框架</text>
+<text x="545" y="339" text-anchor="middle" font-size="10" fill="#64748b">可复用工作流与状态跟踪模板</text>
+
+<!-- Row C -->
+<rect x="38" y="358" width="194" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="135" y="377" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">7. 运行时基础设施</text>
+<text x="135" y="394" text-anchor="middle" font-size="10" fill="#64748b">算力/网络/K8s 扩缩与故障恢复</text>
+
+<rect x="243" y="358" width="194" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="340" y="377" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">8. 访问管理</text>
+<text x="340" y="394" text-anchor="middle" font-size="10" fill="#64748b">认证授权 · 角色权限 · 运营护栏</text>
+
+<rect x="448" y="358" width="194" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="545" y="377" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">9. 监控系统</text>
+<text x="545" y="394" text-anchor="middle" font-size="10" fill="#64748b">延迟/任务率/决策轨迹深度观测</text>
+</svg>

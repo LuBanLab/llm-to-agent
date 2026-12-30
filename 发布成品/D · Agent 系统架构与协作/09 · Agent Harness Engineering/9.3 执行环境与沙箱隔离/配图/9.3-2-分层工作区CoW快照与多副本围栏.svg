@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">分层工作区、Copy-on-Write 快照分支、多副本围栏与不可变产物库</title>
+<desc id="d">展示只读基础层、共享数据层与任务私有可写层的三层叠加结构，借助 Copy-on-Write 低成本创建实验分支与检查点快照，借执行租约与围栏拦截旧副本并发覆盖，并将验收通过的成果升格入不可变 Artifact Store。</desc>
+<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">分层工作区、CoW 快照分支、多副本围栏与 Artifact Store</text>
+
+<!-- Left: Layered Workspace + CoW -->
+<rect x="24" y="46" width="290" height="256" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="68" font-size="12" font-weight="600" fill="#1f2937">一、分层工作区（共享不变，隔离变化）</text>
+
+<!-- Top layer: Task Writable -->
+<rect x="38" y="82" width="124" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="100" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">任务私有可写层 A</text>
+<text x="100" y="119" text-anchor="middle" font-size="9.5" fill="#3e4753">校注草稿 / 增量块</text>
+<text x="100" y="133" text-anchor="middle" font-size="9.5" fill="#3e4753">CoW 写时复制</text>
+
+<rect x="176" y="82" width="124" height="58" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="238" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">实验分支 B</text>
+<text x="238" y="119" text-anchor="middle" font-size="9.5" fill="#64748b">秒级派生新口径</text>
+<text x="238" y="133" text-anchor="middle" font-size="9.5" fill="#64748b">复用底层未改块</text>
+
+<!-- Middle layer: Shared Layer -->
+<rect x="38" y="156" width="262" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="169" y="175" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">租户 / 任务共享数据层（只读引用）</text>
+<text x="169" y="191" text-anchor="middle" font-size="10" fill="#64748b">宋明刻本影印底本 · 校勘规则模板</text>
+
+<!-- Bottom layer: Base Image -->
+<rect x="38" y="212" width="262" height="44" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="169" y="231" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">平台公共基础只读层</text>
+<text x="169" y="247" text-anchor="middle" font-size="10" fill="#64748b">运行镜像 · Python / OCR 公共依赖</text>
+
+<!-- Snapshot binding note -->
+<text x="38" y="278" font-size="10" fill="#3e4753">Checkpoint 绑定工作区快照引用 → 恢复对齐进度与文件</text>
+<text x="38" y="294" font-size="9.5" fill="#64748b">注：本地工作区回滚不撤销已提交到外部系统的操作</text>
+
+<!-- Right Top: Multi-Replica Fencing -->
+<rect x="334" y="46" width="322" height="126" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="348" y="67" font-size="12" font-weight="600" fill="#1f2937">二、多副本并发恢复：执行租约与围栏</text>
+
+<rect x="348" y="80" width="114" height="36" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="405" y="96" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">新实例（代次 #2）</text>
+<text x="405" y="110" text-anchor="middle" font-size="9.5" fill="#3e4753">持最新租约</text>
+
+<rect x="348" y="124" width="114" height="36" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="405" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">旧实例（代次 #1）</text>
+<text x="405" y="154" text-anchor="middle" font-size="9.5" fill="#64748b">仍握旧文件句柄</text>
+
+<line x1="462" y1="98" x2="516" y2="98" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+<text x="489" y="92" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">放行</text>
+
+<line x1="462" y1="142" x2="516" y2="142" stroke="#c84b31" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#ar)"/>
+<text x="489" y="136" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c84b31">围栏拒写</text>
+
+<rect x="518" y="80" width="124" height="80" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="580" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">Fencing 写入闸</text>
+<text x="580" y="120" text-anchor="middle" font-size="9.5" fill="#64748b">校验执行代次 /</text>
+<text x="580" y="135" text-anchor="middle" font-size="9.5" fill="#64748b">独占挂载 / 撤旧权</text>
+<text x="580" y="150" text-anchor="middle" font-size="9.5" fill="#64748b">防双写盖花文件</text>
+
+<!-- Right Bottom: Artifact Store -->
+<rect x="334" y="186" width="322" height="116" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="348" y="208" font-size="12" font-weight="600" fill="#1d5494">三、不可变 Artifact Store（正式成果升格）</text>
+<text x="348" y="229" font-size="10.5" fill="#3e4753">· 可寻址：稳定 ID + 版本号（修改生新版，不原地覆盖）</text>
+<text x="348" y="248" font-size="10.5" fill="#3e4753">· 可保留：区分一次性草稿与合规留存的正式修订单</text>
+<text x="348" y="267" font-size="10.5" fill="#3e4753">· 独立元数据索引：来源任务 / 输入依据 / 审批与权限</text>
+<text x="348" y="286" font-size="10.5" fill="#3e4753">· 经校验确认后，方可进一步提取至知识库或长期记忆</text>
+
+<!-- Arrow from Task Writable to Artifact Store -->
+<path d="M100,82 L100,38 L322,38 L322,238 L332,238" fill="none" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ab)"/>
+
+<!-- Bottom Storage Tiers Strip -->
+<rect x="24" y="316" width="632" height="60" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="337" font-size="11.5" font-weight="600" fill="#1f2937">底层三类存储协同与规模化治理（对 Agent 呈现为统一逻辑空间）</text>
+<text x="38" y="357" font-size="10.5" fill="#64748b">共享文件存储（高频目录） + 对象存储（大文件与归档） + 近端加速缓存（热点低延迟） ｜ 冷热分层 + 多租户隔离</text>
+</svg>

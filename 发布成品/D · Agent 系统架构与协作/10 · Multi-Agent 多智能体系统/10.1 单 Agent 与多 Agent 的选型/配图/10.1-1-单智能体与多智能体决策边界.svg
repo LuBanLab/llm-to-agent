@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">单智能体配多工具与多智能体协作的决策边界对比</title>
+<desc id="d">左侧展示单个智能体在单一决策循环内依次调用多种外部工具；右侧展示多智能体系统中版本、典故、复核三个独立决策主体通过协议与共享环境协同校勘并汇聚结果。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">单智能体配多工具 vs 多智能体系统：分水岭在决策主体数量</text>
+
+<!-- Left panel: Single Agent + Multi Tools -->
+<rect x="24" y="48" width="294" height="320" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="40" y="72" font-size="12.5" font-weight="600" fill="#1f2937">单智能体系统（单一决策循环）</text>
+<text x="40" y="90" font-size="10.5" fill="#64748b">工具多、甚至调辅助 Agent，但由同一大脑控流</text>
+
+<rect x="52" y="108" width="238" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="171" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">单一校勘智能体（唯一决策者）</text>
+<text x="171" y="152" text-anchor="middle" font-size="10.5" fill="#3e4753">统一系统提示 · 共享单一上下文窗口</text>
+
+<!-- arrows down to tools -->
+<line x1="94" y1="170" x2="94" y2="210" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-g)"/>
+<line x1="171" y1="170" x2="171" y2="210" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-g)"/>
+<line x1="248" y1="170" x2="248" y2="210" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-g)"/>
+
+<rect x="44" y="214" width="76" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="82" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">书影 OCR</text>
+<text x="82" y="256" text-anchor="middle" font-size="10" fill="#64748b">被动工具</text>
+
+<rect x="133" y="214" width="76" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="171" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">注本检索</text>
+<text x="171" y="256" text-anchor="middle" font-size="10" fill="#64748b">被动工具</text>
+
+<rect x="222" y="214" width="76" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="260" y="238" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">异文比对</text>
+<text x="260" y="256" text-anchor="middle" font-size="10" fill="#64748b">被动工具</text>
+
+<rect x="44" y="294" width="254" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="171" y="317" text-anchor="middle" font-size="11" font-weight="600" fill="#3e4753">边界特征：无外部独立智能体反馈</text>
+<text x="171" y="336" text-anchor="middle" font-size="10.5" fill="#64748b">中间探索记录全部堆进主上下文，纠偏靠人工</text>
+
+<!-- Right panel: Multi-Agent System -->
+<rect x="338" y="48" width="318" height="320" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="354" y="72" font-size="12.5" font-weight="600" fill="#1d5494">多智能体系统（多独立决策主体协同）</text>
+<text x="354" y="90" font-size="10.5" fill="#64748b">各有局部目标、上下文与权限，靠协议持续互动</text>
+
+<!-- 3 autonomous agents -->
+<rect x="354" y="108" width="90" height="82" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="399" y="130" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">版本 Agent</text>
+<text x="399" y="149" text-anchor="middle" font-size="10" fill="#3e4753">独立规划查书</text>
+<text x="399" y="166" text-anchor="middle" font-size="10" fill="#3e4753">缺页自主换源</text>
+<text x="399" y="182" text-anchor="middle" font-size="9.5" fill="#64748b">只读底本库</text>
+
+<rect x="454" y="108" width="90" height="82" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="499" y="130" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">典故 Agent</text>
+<text x="499" y="149" text-anchor="middle" font-size="10" fill="#3e4753">独立考证出处</text>
+<text x="499" y="166" text-anchor="middle" font-size="10" fill="#3e4753">核对历代诗话</text>
+<text x="499" y="182" text-anchor="middle" font-size="9.5" fill="#64748b">只读文献库</text>
+
+<rect x="554" y="108" width="88" height="82" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="598" y="130" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">复核 Agent</text>
+<text x="598" y="149" text-anchor="middle" font-size="10" fill="#3e4753">独立质询分歧</text>
+<text x="598" y="166" text-anchor="middle" font-size="10" fill="#3e4753">交叉验证依据</text>
+<text x="598" y="182" text-anchor="middle" font-size="9.5" fill="#64748b">不同模型/视角</text>
+
+<!-- peer communication bus -->
+<line x1="399" y1="190" x2="399" y2="218" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<line x1="499" y1="190" x2="499" y2="218" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<line x1="598" y1="190" x2="598" y2="218" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<rect x="354" y="222" width="288" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="498" y="243" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">协作协议 / 共享环境与经验反馈</text>
+<text x="498" y="261" text-anchor="middle" font-size="10.5" fill="#64748b">消息传递 · 目标/计划建模 · 冲突裁决与全局汇聚</text>
+
+<line x1="498" y1="272" x2="498" y2="292" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="354" y="294" width="288" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="498" y="317" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">涌现集体智能（COIN）输出</text>
+<text x="498" y="336" text-anchor="middle" font-size="10.5" fill="#3e4753">整合《山居秋暝》《七哀诗》异文与分歧清单</text>
+</svg>

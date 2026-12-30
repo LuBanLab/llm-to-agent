@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="t d">
+<title id="t">向量数据库四层架构与索引算法权衡</title>
+<desc id="d">左侧展示向量数据库服务层、查询层、索引层与存储层四层架构，右侧对比 Flat、IVF、HNSW 与 PQ 量化在延迟、召回与内存上的工程权衡。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="400" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">向量数据库四层架构与主流 ANN 索引算法权衡</text>
+
+<!-- Left: 4-Layer Architecture -->
+<rect x="24" y="48" width="248" height="328" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12.5" font-weight="600" fill="#475569">向量数据库四层架构</text>
+
+<rect x="38" y="84" width="220" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="106" font-size="12" font-weight="600" fill="#1f2937">服务层（Service）</text>
+<text x="52" y="125" font-size="10.5" fill="#64748b">客户端连接、鉴权、监控与日志</text>
+
+<rect x="38" y="156" width="220" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="178" font-size="12" font-weight="600" fill="#1f2937">查询层（Query）</text>
+<text x="52" y="197" font-size="10.5" fill="#64748b">混合查询、元数据过滤与相似度打分</text>
+
+<rect x="38" y="228" width="220" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="52" y="250" font-size="12" font-weight="600" fill="#1d5494">索引层（Index · ANN 核心）</text>
+<text x="52" y="269" font-size="10.5" fill="#3e4753">HNSW / IVF / LSH / 树索引维护与加速</text>
+
+<rect x="38" y="300" width="220" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52" y="322" font-size="12" font-weight="600" fill="#1f2937">存储层（Storage）</text>
+<text x="52" y="341" font-size="10.5" fill="#64748b">高维浮点向量、量化编码与元数据落盘</text>
+
+<!-- Downward connectors -->
+<line x1="148" y1="142" x2="148" y2="154" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="148" y1="214" x2="148" y2="226" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="148" y1="286" x2="148" y2="298" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Right: Index Algorithm Comparison -->
+<rect x="290" y="48" width="366" height="328" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="306" y="70" font-size="12.5" font-weight="600" fill="#475569">四类典型索引与压缩算法结构对照</text>
+
+<!-- Flat -->
+<rect x="306" y="84" width="334" height="60" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="320" y="106" font-size="12" font-weight="600" fill="#1f2937">Flat（精确暴力扫描 · 如 IndexFlatL2）</text>
+<text x="320" y="126" font-size="10.5" fill="#64748b">100% 精确召回 · 零索引构建 · 适合万级小库或评测基线</text>
+
+<!-- IVF -->
+<rect x="306" y="154" width="334" height="60" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="320" y="176" font-size="12" font-weight="600" fill="#1f2937">IVF（倒排聚类文件索引）</text>
+<text x="320" y="196" font-size="10.5" fill="#64748b">先聚类分桶再桶内精搜 · 构建快于 HNSW · 适于高频更新</text>
+
+<!-- HNSW -->
+<rect x="306" y="224" width="334" height="66" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="320" y="246" font-size="12" font-weight="600" fill="#1d5494">HNSW（分层可导航小世界图 · 在线主流）</text>
+<text x="320" y="264" font-size="10.5" fill="#3e4753">上层长程跳跃 + 底层密集精搜 · 毫秒级高召回平衡最优</text>
+<text x="320" y="280" font-size="10.5" fill="#64748b">代价：图结构常驻内存开销较高，构建较慢</text>
+
+<!-- PQ / Disk Hybrid -->
+<rect x="306" y="300" width="334" height="60" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="320" y="322" font-size="12" font-weight="600" fill="#1f2937">PQ 乘积量化 + 磁盘混合索引</text>
+<text x="320" y="342" font-size="10.5" fill="#64748b">浮点压缩为短编码省数倍内存 · 支撑十亿级低成本部署</text>
+
+<!-- Bridge from Index Layer to Right Panel -->
+<line x1="258" y1="257" x2="290" y2="257" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+</svg>

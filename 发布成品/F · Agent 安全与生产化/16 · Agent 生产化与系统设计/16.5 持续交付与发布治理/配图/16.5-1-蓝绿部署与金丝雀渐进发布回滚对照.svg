@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">蓝绿部署与金丝雀渐进发布回滚对照</title>
+<desc id="d">上半部分展示蓝绿部署通过负载均衡器在两套一致生产环境间瞬间切换与秒级回滚；下半部分展示金丝雀与混合模式小流量渐进验证放量路径。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">蓝绿部署与金丝雀/混合渐进发布及回滚对照</text>
+
+<!-- Top: Blue-Green Deployment -->
+<rect x="24" y="44" width="632" height="156" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="64" font-size="12" font-weight="600" fill="#1f2937">策略一：蓝绿部署（双套一致环境 · 负载均衡器瞬间切换与秒级回滚）</text>
+
+<rect x="38" y="98" width="96" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="86" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">生产流量</text>
+<text x="86" y="140" text-anchor="middle" font-size="9.5" fill="#64748b">100% 线上请求</text>
+
+<line x1="134" y1="127" x2="168" y2="127" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="170" y="92" width="120" height="70" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="230" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">负载均衡器</text>
+<text x="230" y="135" text-anchor="middle" font-size="9.5" fill="#3e4753">瞬时切流（优于 DNS）</text>
+<text x="230" y="151" text-anchor="middle" font-size="9.5" fill="#64748b">零停机切换/回滚</text>
+
+<!-- Switch paths -->
+<path d="M290 112 L348 96" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+<text x="320" y="92" text-anchor="middle" font-size="9" fill="#64748b">原 100% / 回滚</text>
+
+<path d="M290 142 L348 158" fill="none" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arr-b)"/>
+<text x="320" y="168" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">切换 100%</text>
+
+<!-- Blue & Green Envs -->
+<rect x="350" y="74" width="166" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="433" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">蓝环境（旧稳定版）</text>
+<text x="433" y="114" text-anchor="middle" font-size="9.5" fill="#64748b">保留热备支持瞬时回退</text>
+
+<rect x="350" y="136" width="166" height="52" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="433" y="158" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">绿环境（CI/CD 新版本）</text>
+<text x="433" y="176" text-anchor="middle" font-size="9.5" fill="#3e4753">安全扫描与性能验毕切流</text>
+
+<!-- Rollback indicator -->
+<rect x="530" y="84" width="112" height="94" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="586" y="106" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">关键约束</text>
+<text x="586" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">· 双环境成本高</text>
+<text x="586" y="144" text-anchor="middle" font-size="9.5" fill="#c84b31">· 数据库须向后兼容</text>
+<text x="586" y="162" text-anchor="middle" font-size="9.5" fill="#64748b">· 有状态同步较难</text>
+
+<!-- Bottom: Canary & Hybrid Release -->
+<rect x="24" y="214" width="632" height="162" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="38" y="234" font-size="12" font-weight="600" fill="#1d5494">策略二：金丝雀部署与混合渐进发布（小流量真实试错 → 观测无异常逐步放量）</text>
+
+<!-- Stage 1 -->
+<rect x="38" y="250" width="130" height="82" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="103" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">阶段 1：1% 灰度</text>
+<text x="103" y="290" text-anchor="middle" font-size="9.5" fill="#1d5494">新版本 1% · 旧版 99%</text>
+<text x="103" y="307" text-anchor="middle" font-size="9.5" fill="#64748b">观察错误率/延迟</text>
+<text x="103" y="323" text-anchor="middle" font-size="9.5" fill="#64748b">与幻觉退化信号</text>
+
+<line x1="168" y1="291" x2="192" y2="291" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Stage 2 -->
+<rect x="194" y="250" width="130" height="82" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="259" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">阶段 2：25% 扩量</text>
+<text x="259" y="290" text-anchor="middle" font-size="9.5" fill="#1d5494">新版本 25% · 旧版 75%</text>
+<text x="259" y="307" text-anchor="middle" font-size="9.5" fill="#64748b">核验任务完成率</text>
+<text x="259" y="323" text-anchor="middle" font-size="9.5" fill="#64748b">与工具调用稳定性</text>
+
+<line x1="324" y1="291" x2="348" y2="291" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Stage 3 -->
+<rect x="350" y="250" width="130" height="82" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="415" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">阶段 3：100% 全量</text>
+<text x="415" y="290" text-anchor="middle" font-size="9.5" fill="#3e4753">全站流量切入新版</text>
+<text x="415" y="307" text-anchor="middle" font-size="9.5" fill="#3e4753">适合高频微服务</text>
+<text x="415" y="323" text-anchor="middle" font-size="9.5" fill="#64748b">单环境最省成本</text>
+
+<!-- Exception Rollback Box -->
+<line x1="480" y1="291" x2="504" y2="291" stroke="#c84b31" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>
+
+<rect x="506" y="250" width="136" height="82" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="574" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#c84b31">异常触发回滚</text>
+<text x="574" y="290" text-anchor="middle" font-size="9.5" fill="#1f2937">任一阶段指标下滑</text>
+<text x="574" y="307" text-anchor="middle" font-size="9.5" fill="#1f2937">即刻截流退回旧版</text>
+<text x="574" y="323" text-anchor="middle" font-size="9.5" fill="#64748b">混合模式可一键撤回</text>
+
+<text x="340" y="360" text-anchor="middle" font-size="10" fill="#64748b">混合模式：蓝绿双环境 + 1% 先导流量，兼得金丝雀真实用户反馈与蓝绿瞬时回滚安全网</text>
+</svg>

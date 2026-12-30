@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">基于 OpenTelemetry 的 Agent 执行追踪树与三层测试定位分工</title>
+<desc id="d">左侧展示共享同一 Trace ID 的系统级与推理周期追踪树，定位检索工具参数无据导致的叠加错页；右侧展示组件测试、轨迹测试与端到端测试三层防御分工。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">Agent 执行追踪树（OpenTelemetry）与三层故障定位</text>
+
+<!-- Left Panel: Trace Tree -->
+<rect x="24" y="44" width="406" height="346" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="66" font-size="12" font-weight="600" fill="#475569">一次完整会话追踪（共享同一 Trace ID · 父子 Span 树）</text>
+
+<!-- Root Span -->
+<rect x="38" y="78" width="378" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="50" y="99" font-size="11.5" font-weight="600" fill="#1d5494">Root · Trace ID: tr-guazhou-019（系统级追踪）</text>
+<text x="50" y="117" font-size="10.5" fill="#3e4753">用户提问：查《泊船瓜洲》甲本“绿”字注在第几页？</text>
+
+<!-- Tree Spine -->
+<path d="M58,128 L58,334 M58,175 L80,175 M58,255 L80,255 M58,334 L80,334" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+
+<!-- Span 1 -->
+<rect x="82" y="144" width="334" height="62" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="94" y="165" font-size="11.5" font-weight="600" fill="#1f2937">Span 1 · AGENT / CHAIN 意图与路由</text>
+<text x="94" y="183" font-size="10.5" fill="#64748b">记录：思考步骤与工具规划</text>
+<text x="94" y="198" font-size="10.5" fill="#64748b">隐患：路由未锁定甲本元数据过滤条件</text>
+
+<!-- Span 2 (Error Source) -->
+<rect x="82" y="222" width="334" height="66" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+<text x="94" y="243" font-size="11.5" font-weight="600" fill="#c84b31">Span 2 · TOOL 校注检索调用（错误源头）</text>
+<text x="94" y="261" font-size="10.5" fill="#3e4753">入参：edition="B"（格式合法，但参数值无据）</text>
+<text x="94" y="277" font-size="10.5" fill="#c84b31">返回：命中乙本第 18 页注疏，接口未报异常</text>
+
+<!-- Span 3 (Compounding) -->
+<rect x="82" y="304" width="334" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="94" y="325" font-size="11.5" font-weight="600" fill="#1f2937">Span 3 · LLM 综合答复（叠加错误放大）</text>
+<text x="94" y="343" font-size="10.5" fill="#64748b">依据上游错页证据生成流畅答复“第 18 页”</text>
+<text x="94" y="359" font-size="10.5" fill="#64748b">服务端 HTTP 200，仅靠指标与日志无法定位</text>
+
+<!-- Right Panel: Three-Tier Testing -->
+<rect x="454" y="44" width="202" height="346" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="468" y="66" font-size="12" font-weight="600" fill="#475569">三层测试防御体系</text>
+
+<rect x="468" y="82" width="174" height="84" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="555" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">1. 组件测试</text>
+<text x="555" y="123" text-anchor="middle" font-size="10.5" fill="#64748b">独立验收单工具/检索单元</text>
+<text x="555" y="140" text-anchor="middle" font-size="10.5" fill="#64748b">快测缺参、越界与限流</text>
+<text x="555" y="156" text-anchor="middle" font-size="10" fill="#64748b">执行快 · 调试成本低</text>
+
+<rect x="468" y="182" width="174" height="90" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="555" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">2. 轨迹测试</text>
+<text x="555" y="223" text-anchor="middle" font-size="10.5" fill="#3e4753">审查完整推理与工具序列</text>
+<text x="555" y="240" text-anchor="middle" font-size="10.5" fill="#3e4753">抓出“调对推错”涌现故障</text>
+<text x="555" y="257" text-anchor="middle" font-size="10" fill="#1d5494">对标黄金标准轨迹</text>
+
+<rect x="468" y="288" width="174" height="84" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="555" y="310" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">3. 端到端测试</text>
+<text x="555" y="329" text-anchor="middle" font-size="10.5" fill="#64748b">仿真或真实多轮对话环境</text>
+<text x="555" y="346" text-anchor="middle" font-size="10.5" fill="#64748b">注入模糊意图与对抗输入</text>
+<text x="555" y="362" text-anchor="middle" font-size="10" fill="#64748b">自动评估 + 结构化人审</text>
+
+<!-- Cross-panel routing lines -->
+<path d="M416,244 L442,244 L442,124 L466,124" fill="none" stroke="#c84b31" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>
+<line x1="416" y1="255" x2="466" y2="255" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="416" y1="336" x2="466" y2="336" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+</svg>

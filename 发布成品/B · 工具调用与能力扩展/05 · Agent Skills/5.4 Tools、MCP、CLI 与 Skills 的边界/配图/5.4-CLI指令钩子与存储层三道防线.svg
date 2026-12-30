@@ -1,6 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img">
-<title>操作自研 CLI 时，技能说明负责提供调用步骤，工具钩子覆盖全量编辑入口，存储层最终校验版本号形成三道防线。</title><desc>技能说明/给出更新步骤/请求带版本号 编辑钩子/核对写入入口/拦下违规操作 存储层/核对当前版本/拒绝过期写入</desc>
-<defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
-<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="960" height="482" rx="6" fill="white" stroke="none" stroke-width="1.5"/><rect x="29" y="43" width="223" height="104" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/><text x="140" y="106" data-max="202" font-size="31" fill="#1d5494" font-weight="600" text-anchor="middle">技能说明</text><path d="M252 95H320" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="320" cy="95" r="5" fill="#3b82d6"/><text x="463" y="105" data-max="258" font-size="28" fill="#17283e" font-weight="500" text-anchor="middle">给出更新步骤</text><path d="M610 95h56" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="805" y="105" data-max="249" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">请求带版本号</text><path d="M291 168H934" fill="none" stroke="#c7d3e1" stroke-width="1"/><rect x="29" y="188" width="223" height="104" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="140" y="251" data-max="202" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">编辑钩子</text><path d="M252 240H320" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="320" cy="240" r="5" fill="#3b82d6"/><text x="463" y="250" data-max="258" font-size="28" fill="#17283e" font-weight="500" text-anchor="middle">核对写入入口</text><path d="M610 240h56" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="805" y="250" data-max="249" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">拦下违规操作</text><path d="M291 313H934" fill="none" stroke="#c7d3e1" stroke-width="1"/><rect x="29" y="333" width="223" height="104" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="140" y="396" data-max="202" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">存储层</text><path d="M252 385H320" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="320" cy="385" r="5" fill="#3b82d6"/><text x="463" y="395" data-max="258" font-size="28" fill="#17283e" font-weight="500" text-anchor="middle">核对当前版本</text><path d="M610 385h56" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="805" y="395" data-max="249" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">拒绝过期写入</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="t d">
+<title id="t">操作自研 CLI 的三道安全防线</title>
+<desc id="d">展示智能体操作内部 CLI 时，通过技能说明软引导、覆盖全编辑入口的工具钩子拦截和存储层版本号硬校验构成三道纵深防线。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="380" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">操作自研 CLI 的三道防线：指令引导 + 钩子拦截 + 存储硬校验</text>
+
+<!-- Defense 1 -->
+<rect x="24" y="58" width="184" height="148" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="116" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">第 1 道 · 技能说明</text>
+<text x="116" y="103" text-anchor="middle" font-size="11" fill="#64748b">软引导（不保证必执行）</text>
+<line x1="40" y1="115" x2="192" y2="115" stroke="#cbd5e1" stroke-width="1"/>
+<text x="38" y="136" font-size="11" fill="#3e4753">• 交代自研 CLI 语法与参数</text>
+<text x="38" y="156" font-size="11" fill="#3e4753">• 提示更新须携带版本号</text>
+<text x="38" y="176" font-size="11" fill="#3e4753">• 常驻规范放 CLAUDE.md</text>
+<text x="38" y="195" font-size="10.5" fill="#64748b">细节按需放入 Skill 正文</text>
+
+<line x1="208" y1="132" x2="244" y2="132" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Defense 2 -->
+<rect x="248" y="58" width="194" height="148" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="345" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">第 2 道 · 工具钩子与权限</text>
+<text x="345" y="103" text-anchor="middle" font-size="11" fill="#3e4753">运行时强制拦截</text>
+<line x1="264" y1="115" x2="426" y2="115" stroke="#b6d4f4" stroke-width="1"/>
+<text x="262" y="136" font-size="11" fill="#3e4753">• 覆盖全部同类编辑工具</text>
+<text x="262" y="155" font-size="10.5" fill="#1d5494">  write_file + apply_diff 等</text>
+<text x="262" y="175" font-size="11" fill="#3e4753">• Shell 命令单独设白名单</text>
+<text x="262" y="194" font-size="10.5" fill="#64748b">• 用越权写入测试主动验阻断</text>
+
+<line x1="442" y1="132" x2="478" y2="132" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Defense 3 -->
+<rect x="482" y="58" width="174" height="148" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="569" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">第 3 道 · 存储层校验</text>
+<text x="569" y="103" text-anchor="middle" font-size="11" fill="#3e4753">最终硬兜底</text>
+<line x1="498" y1="115" x2="640" y2="115" stroke="#cbd5e1" stroke-width="1"/>
+<text x="496" y="136" font-size="11" fill="#3e4753">• 写入前独立核验版本号</text>
+<text x="496" y="156" font-size="11" fill="#3e4753">• 版本冲突直接拒绝落盘</text>
+<text x="496" y="176" font-size="11" fill="#3e4753">• 即使模型遗忘规则也安全</text>
+<text x="496" y="195" font-size="10.5" fill="#64748b">不依赖提示词自觉遵守</text>
+
+<!-- Bottom Real-world Bypass Lesson -->
+<rect x="24" y="238" width="632" height="118" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="40" y="264" font-size="12.5" font-weight="600" fill="#c84b31">典型绕过教训：单工具挂钩被同类编辑入口穿透</text>
+<text x="40" y="288" font-size="11.5" fill="#3e4753">仅给 write_file 挂检查钩子 → 智能体改调 apply_diff 同时改源码与测试 → 测试全绿但策略已被绕过</text>
+<text x="40" y="312" font-size="11" fill="#64748b">工程整改：① 钩子须按“写文件/改代码/跑 Shell”能力类全量覆盖  ② 关键写操作在存储后端复验版本与权限</text>
+<text x="40" y="334" font-size="11" fill="#64748b">③ 上线前构造越权写测试用例，确认拦截链路真实触发并记入审计日志</text>
+
+<line x1="345" y1="238" x2="345" y2="210" stroke="#c84b31" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>
+
 </svg>

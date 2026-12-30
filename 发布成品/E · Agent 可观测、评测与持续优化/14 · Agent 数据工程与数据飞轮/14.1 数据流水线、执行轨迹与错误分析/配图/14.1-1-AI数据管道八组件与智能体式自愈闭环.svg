@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="t d">
+<title id="t">AI 数据管道八大核心组件与智能体式自愈闭环</title>
+<desc id="d">展示 AI 数据管道的摄取、预处理、特征工程、模型训练、数据存储、模型部署、上下文工程与数据治理八大组件，以及底部智能体式 AI 数据工程的声明式创建、动态执行与监控自愈闭环。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="430" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">AI 数据管道八大核心组件与智能体式自愈闭环</text>
+
+<!-- Main 8-component Pipeline Container -->
+<rect x="24" y="44" width="632" height="252" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="64" font-size="12" font-weight="600" fill="#475569">AI 数据管道（靠近数据源“左移”处理 · 整合结构化与非结构化原稿）</text>
+
+<!-- Row 1: 1-4 -->
+<rect x="38" y="76" width="134" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="105" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">1. 数据摄取</text>
+<text x="105" y="114" text-anchor="middle" font-size="10.5" fill="#64748b">Kafka 事件流 / API</text>
+<text x="105" y="130" text-anchor="middle" font-size="10.5" fill="#64748b">跨云接入多源原稿</text>
+
+<line x1="172" y1="109" x2="192" y2="109" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="194" y="76" width="134" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="261" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">2. 数据预处理</text>
+<text x="261" y="114" text-anchor="middle" font-size="10.5" fill="#64748b">文本提取与清洗</text>
+<text x="261" y="130" text-anchor="middle" font-size="10.5" fill="#64748b">非结构化转向量嵌入</text>
+
+<line x1="328" y1="109" x2="348" y2="109" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="350" y="76" width="134" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="417" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">3. 特征工程</text>
+<text x="417" y="114" text-anchor="middle" font-size="10.5" fill="#64748b">筛选任务相关维度</text>
+<text x="417" y="130" text-anchor="middle" font-size="10.5" fill="#64748b">转为模型可读特征</text>
+
+<line x1="484" y1="109" x2="504" y2="109" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="506" y="76" width="136" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="574" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">4. 模型训练</text>
+<text x="574" y="114" text-anchor="middle" font-size="10.5" fill="#64748b">训练/验证/测试划分</text>
+<text x="574" y="130" text-anchor="middle" font-size="10.5" fill="#64748b">按需标注与迭代重训</text>
+
+<!-- Row 2: 5-6 + cross-cutting 7-8 -->
+<rect x="38" y="160" width="290" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="183" y="182" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">5. AI 数据存储</text>
+<text x="183" y="201" text-anchor="middle" font-size="10.5" fill="#64748b">对象存储 · 并行文件系统 · 向量库 · 数据湖 / 湖仓一体</text>
+
+<line x1="328" y1="189" x2="348" y2="189" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="350" y="160" width="292" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="496" y="182" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">6. 模型部署与推理服务</text>
+<text x="496" y="201" text-anchor="middle" font-size="10.5" fill="#3e4753">在线实时推理（低延迟） / 批量异步推理（低成本）</text>
+
+<!-- Vertical connectors from Row 1 to Row 2 -->
+<line x1="261" y1="142" x2="261" y2="158" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-g)"/>
+<line x1="574" y1="142" x2="574" y2="158" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Cross-cutting Layer: 7 & 8 -->
+<rect x="38" y="232" width="290" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="183" y="253" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">7. 上下文工程（贯穿全链路）</text>
+<text x="183" y="271" text-anchor="middle" font-size="10.5" fill="#3e4753">语义模型 · 元数据丰富化 · 跨系统实体映射</text>
+
+<rect x="350" y="232" width="292" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="496" y="253" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">8. 数据治理（贯穿全链路）</text>
+<text x="496" y="271" text-anchor="middle" font-size="10.5" fill="#3e4753">权限与合规策略 · 血缘追踪 · 异常与偏差检测</text>
+
+<!-- Agentic AI Data Engineering Layer -->
+<rect x="24" y="316" width="632" height="98" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="38" y="336" font-size="12" font-weight="600" fill="#1d5494">智能体式 AI 数据工程（自主规划、执行与自愈 · 受治理护栏约束）</text>
+
+<rect x="38" y="348" width="184" height="52" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="130" y="369" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">声明式管道创建</text>
+<text x="130" y="387" text-anchor="middle" font-size="10" fill="#64748b">自然语言 / Python SDK 生成</text>
+
+<line x1="222" y1="374" x2="244" y2="374" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="246" y="348" width="188" height="52" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="340" y="369" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">动态作业执行与优化</text>
+<text x="340" y="387" text-anchor="middle" font-size="10" fill="#64748b">工具调用 · 择优流批 · RL 反馈</text>
+
+<line x1="434" y1="374" x2="456" y2="374" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="458" y="348" width="184" height="52" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="550" y="369" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">持续监控与自愈</text>
+<text x="550" y="387" text-anchor="middle" font-size="10" fill="#3e4753">模式变更回填 · 重试扩容重路由</text>
+
+<!-- Feedback arrows between Governance and Agentic Ops -->
+<line x1="496" y1="282" x2="496" y2="314" stroke="#3b82d6" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+<line x1="183" y1="316" x2="183" y2="284" stroke="#3b82d6" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="t d">
+<title id="t">GraphRAG 离线构图与本地全局双搜索架构</title>
+<desc id="d">展示 GraphRAG 离线构建实体关系图与 Leiden 层级社区摘要，以及在线按问题类型分流本地搜索与全局搜索再融合证据生成的流程。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="420" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">GraphRAG：离线构图与社区摘要 + 在线本地/全局双路检索</text>
+
+<!-- Offline Panel -->
+<rect x="24" y="46" width="632" height="132" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="68" font-size="12.5" font-weight="600" fill="#475569">离线索引阶段（资源密集，面向跨文档结构化建库）</text>
+
+<rect x="38" y="82" width="128" height="80" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="102" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">多源文档与切块</text>
+<text x="102" y="126" text-anchor="middle" font-size="11" fill="#64748b">原诗、校注、诗话</text>
+<text x="102" y="144" text-anchor="middle" font-size="11" fill="#64748b">保留来源与时间戳</text>
+
+<line x1="166" y1="122" x2="192" y2="122" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="194" y="82" width="144" height="80" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="266" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">抽取与实体对齐</text>
+<text x="266" y="126" text-anchor="middle" font-size="11" fill="#64748b">NER + 关系抽取</text>
+<text x="266" y="144" text-anchor="middle" font-size="11" fill="#64748b">消歧、去重、入图库</text>
+
+<line x1="338" y1="122" x2="364" y2="122" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="366" y="82" width="136" height="80" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="434" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">Leiden 社区检测</text>
+<text x="434" y="126" text-anchor="middle" font-size="11" fill="#3e4753">聚类紧密关联节点</text>
+<text x="434" y="144" text-anchor="middle" font-size="11" fill="#3e4753">构建多层主题社区</text>
+
+<line x1="502" y1="122" x2="526" y2="122" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="528" y="82" width="114" height="80" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="585" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">双层存储产物</text>
+<text x="585" y="126" text-anchor="middle" font-size="11" fill="#64748b">层级社区摘要</text>
+<text x="585" y="144" text-anchor="middle" font-size="11" fill="#64748b">图谱 + 向量索引</text>
+
+<!-- Online Panel -->
+<rect x="24" y="196" width="632" height="202" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="218" font-size="12.5" font-weight="600" fill="#475569">在线查询与证据融合阶段</text>
+
+<!-- Query Processor -->
+<rect x="38" y="264" width="112" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="94" y="290" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">查询处理器</text>
+<text x="94" y="309" text-anchor="middle" font-size="11" fill="#64748b">识别实体与意图</text>
+<text x="94" y="325" text-anchor="middle" font-size="11" fill="#64748b">判断局部 / 全局</text>
+
+<!-- Branch arrows -->
+<path d="M150,286 L176,286 L176,264 L196,264" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M150,314 L176,314 L176,342 L196,342" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+<!-- Local Search -->
+<rect x="194" y="232" width="204" height="66" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="296" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">本地搜索（Local Search）</text>
+<text x="296" y="272" text-anchor="middle" font-size="10.5" fill="#3e4753">锚定实体 → 多跳子图 + 原文切片</text>
+<text x="296" y="288" text-anchor="middle" font-size="10" fill="#64748b">例：查《山居秋暝》清代校注谱系</text>
+
+<!-- Global Search -->
+<rect x="194" y="310" width="204" height="66" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="296" y="332" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">全局搜索（Global Search）</text>
+<text x="296" y="350" text-anchor="middle" font-size="10.5" fill="#3e4753">整合层级社区摘要，按需下钻原文</text>
+<text x="296" y="366" text-anchor="middle" font-size="10" fill="#64748b">例：总结唐宋明月诗的心境共性</text>
+
+<!-- Merge arrows -->
+<path d="M398,264 L418,264 L418,286 L436,286" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M398,342 L418,342 L418,314 L436,314" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+<!-- Organizer -->
+<rect x="438" y="264" width="94" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="485" y="289" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">组织器</text>
+<text x="485" y="308" text-anchor="middle" font-size="11" fill="#64748b">图修剪去噪</text>
+<text x="485" y="324" text-anchor="middle" font-size="11" fill="#64748b">重排与融合</text>
+
+<line x1="532" y1="300" x2="554" y2="300" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Generator -->
+<rect x="556" y="264" width="86" height="72" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="599" y="289" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">增强生成</text>
+<text x="599" y="308" text-anchor="middle" font-size="11" fill="#3e4753">路径 + 原文</text>
+<text x="599" y="324" text-anchor="middle" font-size="11" fill="#3e4753">引用图证据</text>
+
+<!-- Vertical link from offline to online -->
+<line x1="585" y1="162" x2="585" y2="196" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+</svg>

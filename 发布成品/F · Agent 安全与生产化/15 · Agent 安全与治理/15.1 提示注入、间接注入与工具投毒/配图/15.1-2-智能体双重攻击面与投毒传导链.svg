@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img">
+  <title>智能体双重攻击面与八类漏洞级联传导图</title>
+  <desc>展示智能体决策层与工具层的双重攻击面，以及注入如何经记忆中毒、工具滥用与多智能体协作放大风险</desc>
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#3b82d6"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#c84b31"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect x="0" y="0" width="680" height="350" fill="#ffffff"/>
+
+  <!-- Top group: Surface 1 Autonomous Decision Manipulation -->
+  <rect x="24" y="20" width="632" height="148" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="40" y="44" font-size="13" font-weight="600" fill="#1d5494">攻击面一：操纵智能体自主决策链</text>
+
+  <rect x="40" y="60" width="136" height="86" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+  <text x="108" y="88" font-size="12.5" font-weight="600" fill="#9b2c1a" text-anchor="middle">注入与投毒入口</text>
+  <text x="108" y="109" font-size="11" fill="#3e4753" text-anchor="middle">外部书页 / 网页</text>
+  <text x="108" y="126" font-size="11" fill="#64748b" text-anchor="middle">目标操纵与劫持</text>
+
+  <rect x="206" y="60" width="136" height="86" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="274" y="88" font-size="12.5" font-weight="600" fill="#1d5494" text-anchor="middle">持久记忆中毒</text>
+  <text x="274" y="109" font-size="11" fill="#3e4753" text-anchor="middle">篡改历史操作记录</text>
+  <text x="274" y="126" font-size="11" fill="#64748b" text-anchor="middle">跨会话持续扭曲规划</text>
+
+  <rect x="372" y="60" width="128" height="86" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="436" y="88" font-size="12.5" font-weight="600" fill="#1f2937" text-anchor="middle">工具与 API 滥用</text>
+  <text x="436" y="109" font-size="11" fill="#3e4753" text-anchor="middle">越权读库 / 外发</text>
+  <text x="436" y="126" font-size="11" fill="#64748b" text-anchor="middle">发起 DDoS 或 RCE</text>
+
+  <rect x="528" y="60" width="112" height="86" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+  <text x="584" y="88" font-size="12.5" font-weight="600" fill="#9b2c1a" text-anchor="middle">多智能体级联</text>
+  <text x="584" y="109" font-size="11" fill="#3e4753" text-anchor="middle">污染下游节点</text>
+  <text x="584" y="126" font-size="11" fill="#64748b" text-anchor="middle">系统过载瘫痪</text>
+
+  <path d="M176,103 L202,103" fill="none" stroke="#c84b31" stroke-width="1.5" marker-end="url(#arr-red)"/>
+  <path d="M342,103 L368,103" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M500,103 L524,103" fill="none" stroke="#c84b31" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+  <!-- Bottom group: Surface 2 Direct Tool, Supply Chain & Identity Attacks -->
+  <rect x="24" y="190" width="632" height="140" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="40" y="214" font-size="13" font-weight="600" fill="#1f2937">攻击面二：直击外部工具、供应链与凭据边界</text>
+
+  <rect x="40" y="232" width="184" height="80" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="132" y="258" font-size="12.5" font-weight="600" fill="#1f2937" text-anchor="middle">数据投毒与 Slopsquatting</text>
+  <text x="132" y="278" font-size="11" fill="#3e4753" text-anchor="middle">抢注仿冒代码库名称</text>
+  <text x="132" y="295" font-size="11" fill="#64748b" text-anchor="middle">污染外部参考源与训练语料</text>
+
+  <rect x="248" y="232" width="184" height="80" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="340" y="258" font-size="12.5" font-weight="600" fill="#1f2937" text-anchor="middle">权限泄露与认证欺骗</text>
+  <text x="340" y="278" font-size="11" fill="#3e4753" text-anchor="middle">窃取凭据冒充智能体身份</text>
+  <text x="340" y="295" font-size="11" fill="#64748b" text-anchor="middle">借高速自动化快速横向移动</text>
+
+  <rect x="456" y="232" width="184" height="80" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="548" y="258" font-size="12.5" font-weight="600" fill="#1d5494" text-anchor="middle">推理交互层三道防线</text>
+  <text x="548" y="278" font-size="11" fill="#3e4753" text-anchor="middle">提示强化 + 提示/参数验证</text>
+  <text x="548" y="295" font-size="11" fill="#3e4753" text-anchor="middle">对抗性训练与外部数据隔离</text>
+
+  <!-- Vertical connection showing cross-surface risk amplification -->
+  <path d="M436,146 L436,178 L340,178 L340,228" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+  <path d="M548,232 L548,178 L466,178 L466,150" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+</svg>

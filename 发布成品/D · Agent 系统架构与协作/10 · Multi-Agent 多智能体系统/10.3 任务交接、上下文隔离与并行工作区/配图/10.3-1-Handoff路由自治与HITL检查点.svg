@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="t d">
+<title id="t">Handoff 路由拓扑、四种自治模式与 HITL 持久化检查点恢复流</title>
+<desc id="d">上方展示 HandoffBuilder 在网状同步拓扑上施加的有向交接规则及四种自治模式配置；下方展示高危工具触发人工审批挂起、检查点落盘持久化及跨进程无损恢复流程。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="420" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">HandoffBuilder 路由、四种自治模式与 HITL 持久化检查点</text>
+
+<!-- Top Left: Directed Handoff Routing -->
+<rect x="24" y="48" width="340" height="176" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12" font-weight="600" fill="#1f2937">网状上下文同步 + add_handoff 有向路由</text>
+
+<rect x="42" y="106" width="84" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="84" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">分诊 Agent</text>
+<text x="84" y="147" text-anchor="middle" font-size="9.5" fill="#3e4753">with_start</text>
+
+<rect x="166" y="84" width="84" height="40" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="208" y="108" text-anchor="middle" font-size="10.5" fill="#1f2937">版本/订单组</text>
+
+<rect x="166" y="146" width="84" height="40" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="208" y="170" text-anchor="middle" font-size="10.5" fill="#1f2937">退改/典故组</text>
+
+<rect x="278" y="146" width="74" height="40" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="315" y="170" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">刊行/退款</text>
+
+<!-- directed arrows -->
+<line x1="126" y1="122" x2="164" y2="106" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<line x1="126" y1="144" x2="164" y2="162" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<line x1="250" y1="166" x2="276" y2="166" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<!-- return dashed line back to triage -->
+<path d="M315,146 L315,74 L84,74 L84,104" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+<text x="38" y="210" font-size="10" fill="#64748b">未调交接工具则发 request_info 挂起等待用户输入</text>
+
+<!-- Top Right: 4 Autonomy Modes -->
+<rect x="380" y="48" width="276" height="176" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="394" y="70" font-size="12" font-weight="600" fill="#1d5494">四种自治模式（with_autonomous_mode）</text>
+
+<rect x="394" y="82" width="120" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="454" y="102" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">autonomous</text>
+<text x="454" y="119" text-anchor="middle" font-size="9.5" fill="#64748b">全局自动注入默认</text>
+<text x="454" y="133" text-anchor="middle" font-size="9.5" fill="#64748b">响应推进对话</text>
+
+<rect x="522" y="82" width="120" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="582" y="102" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">partially_auto</text>
+<text x="582" y="119" text-anchor="middle" font-size="9.5" fill="#64748b">仅指定 agents 子集</text>
+<text x="582" y="133" text-anchor="middle" font-size="9.5" fill="#64748b">开启无人工延续</text>
+
+<rect x="394" y="150" width="120" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="454" y="170" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">custom prompts</text>
+<text x="454" y="187" text-anchor="middle" font-size="9.5" fill="#64748b">按智能体定制离线</text>
+<text x="454" y="201" text-anchor="middle" font-size="9.5" fill="#64748b">判断与续行准则</text>
+
+<rect x="522" y="150" width="120" height="58" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="582" y="170" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">limited turns</text>
+<text x="582" y="187" text-anchor="middle" font-size="9.5" fill="#3e4753">默认 50 轮防失控</text>
+<text x="582" y="201" text-anchor="middle" font-size="9.5" fill="#3e4753">设 0 则立即还人工</text>
+
+<!-- Bottom: HITL Tool Approval + Durable Checkpoint -->
+<rect x="24" y="242" width="632" height="158" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="38" y="264" font-size="12" font-weight="600" fill="#1d5494">敏感动作 HITL 工具审批与持久化检查点（跨进程挂起与恢复）</text>
+
+<rect x="38" y="280" width="112" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="94" y="302" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">1. 调用敏感工具</text>
+<text x="94" y="320" text-anchor="middle" font-size="9.5" fill="#64748b">approval_mode=</text>
+<text x="94" y="335" text-anchor="middle" font-size="9.5" fill="#64748b">"always_require"</text>
+
+<line x1="150" y1="316" x2="170" y2="316" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="172" y="280" width="122" height="72" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="233" y="302" text-anchor="middle" font-size="11" font-weight="600" fill="#c84b31">2. 暂停并发审批</text>
+<text x="233" y="320" text-anchor="middle" font-size="9.5" fill="#3e4753">function_approval</text>
+<text x="233" y="335" text-anchor="middle" font-size="9.5" fill="#3e4753">_request 挂起队列</text>
+
+<line x1="294" y1="316" x2="314" y2="316" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="316" y="280" width="118" height="72" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="375" y="302" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">3. 检查点落盘</text>
+<text x="375" y="320" text-anchor="middle" font-size="9.5" fill="#3e4753">checkpoint_storage</text>
+<text x="375" y="335" text-anchor="middle" font-size="9.5" fill="#3e4753">进程可退出数天</text>
+
+<line x1="434" y1="316" x2="454" y2="316" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="456" y="280" width="186" height="72" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="549" y="302" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">4. 按 checkpoint_id 续跑</text>
+<text x="549" y="320" text-anchor="middle" font-size="9.5" fill="#64748b">重载待批项 → 回传 approved=True</text>
+<text x="549" y="335" text-anchor="middle" font-size="9.5" fill="#64748b">跳过已完成步骤直至输出终稿</text>
+
+<text x="38" y="382" font-size="10" fill="#64748b">与普通用户输入（HandoffAgentUserRequest）共用同一挂起事件循环，统一分发响应。</text>
+</svg>

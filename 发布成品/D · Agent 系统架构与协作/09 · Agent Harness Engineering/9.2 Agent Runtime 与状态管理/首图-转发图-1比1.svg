@@ -1,6 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img">
-<title>一次请求结束，Agent 的任务也结束了吗？</title><desc>运行时的状态转换与预算控制</desc>
+<title>长任务中断后，状态存在哪？</title><desc>三平面架构、十态任务机与事件日志</desc>
 <defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="720" height="720" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1.5"/><text x="56" y="77" data-max="900" font-size="28" fill="#1d5494" font-weight="600" text-anchor="start">从 LLM 到 Agent   /   9.2</text><path d="M56 108H664" fill="none" stroke="#c7d3e1" stroke-width="2"/><g transform="translate(236 425)"><path d="M34 98H125V26H213M125 98V174H213M125 98H213" fill="none" stroke="#3b82d6" stroke-width="3"/><rect x="8" y="76" width="52" height="44" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/><rect x="187" y="4" width="52" height="44" rx="6" fill="white" stroke="#546780" stroke-width="1.5"/><rect x="187" y="76" width="52" height="44" rx="6" fill="white" stroke="#546780" stroke-width="1.5"/><rect x="187" y="152" width="52" height="44" rx="6" fill="white" stroke="#546780" stroke-width="1.5"/></g><text x="52" y="198" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">请求结束后</text><text x="52" y="291" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">任务还在运行</text><text x="57" y="364" data-max="607" font-size="31" fill="#546780" font-weight="500" text-anchor="start">运行时的状态转换与预算控制</text>
+<rect x="0" y="0" width="720" height="720" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1.5"/>
+<text x="56" y="77" data-max="900" font-size="28" fill="#1d5494" font-weight="600" text-anchor="start">从 LLM 到 Agent   /   9.2</text>
+<path d="M56 108H664" fill="none" stroke="#c7d3e1" stroke-width="2"/>
+<g transform="translate(236 430)">
+  <rect x="16" y="20" width="216" height="44" rx="6" fill="white" stroke="#546780" stroke-width="2"/>
+  <rect x="16" y="84" width="216" height="44" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="2.5"/>
+  <rect x="16" y="148" width="216" height="44" rx="6" fill="white" stroke="#546780" stroke-width="2"/>
+  <circle cx="48" cy="42" r="7" fill="#546780"/>
+  <circle cx="48" cy="106" r="8" fill="#3b82d6"/>
+  <circle cx="48" cy="170" r="7" fill="#17283e"/>
+  <path d="M74 42H206M74 106H206M74 170H206" fill="none" stroke="#17283e" stroke-width="3"/>
+</g>
+<text x="52" y="198" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">长任务中断后</text>
+<text x="52" y="291" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">状态存在哪</text>
+<text x="57" y="364" data-max="607" font-size="31" fill="#546780" font-weight="500" text-anchor="start">三平面架构、十态任务机与事件日志</text>
 </svg>

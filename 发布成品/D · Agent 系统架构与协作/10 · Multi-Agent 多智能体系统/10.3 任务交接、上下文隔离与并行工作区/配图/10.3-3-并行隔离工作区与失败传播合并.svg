@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="t d">
+<title id="t">主从并行隔离工作区协同与四类失败传播合并闸口</title>
+<desc id="d">展示主智能体调度只读探索、隔离分支/容器沙箱可写执行与固定差异独立评审三类子任务，所有产物必须经 Schema、版本时效核验及四类失败传播策略处理后才能进入权威状态。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="420" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">并行隔离工作区协同：写操作隔离、固定差异评审与合并闸口</text>
+
+<!-- Top: Parent Agent -->
+<rect x="190" y="48" width="300" height="48" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="340" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">主智能体（维护计划、预算、委派契约与最终责任）</text>
+<text x="340" y="86" text-anchor="middle" font-size="10" fill="#3e4753">不向下属自动让渡全局上下文与全量权限</text>
+
+<!-- 3 branches down -->
+<path d="M240,96 L240,114 L124,114 L124,126" fill="none" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<line x1="340" y1="96" x2="340" y2="126" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<path d="M440,96 L440,114 L556,114 L556,126" fill="none" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<!-- Stage 1: Read-only Analysis -->
+<rect x="24" y="128" width="200" height="106" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="124" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 探索与分析 Subagent</text>
+<text x="124" y="168" text-anchor="middle" font-size="10" fill="#1d5494">只读 · 可多路并行</text>
+<text x="124" y="188" text-anchor="middle" font-size="9.5" fill="#64748b">工具：[read_file, grep]</text>
+<text x="124" y="205" text-anchor="middle" font-size="9.5" fill="#64748b">输出版本影响报告与基线</text>
+<text x="124" y="222" text-anchor="middle" font-size="9.5" fill="#64748b">无写权限，不污染工作区</text>
+
+<!-- Stage 2: Isolated Writable Sandbox -->
+<rect x="240" y="128" width="200" height="106" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="340" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">2. 执行与修改 Subagent</text>
+<text x="340" y="168" text-anchor="middle" font-size="10" fill="#1d5494">隔离分支 / Docker 沙箱</text>
+<text x="340" y="188" text-anchor="middle" font-size="9.5" fill="#3e4753">分支 A 改《山居秋暝》</text>
+<text x="340" y="205" text-anchor="middle" font-size="9.5" fill="#3e4753">分支 B 改《七哀诗》</text>
+<text x="340" y="222" text-anchor="middle" font-size="9.5" fill="#c84b31">无生产凭证 · 仅取回补丁</text>
+
+<!-- Stage 3: Independent Reviewer -->
+<rect x="456" y="128" width="200" height="106" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="556" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">3. 独立评审 Subagent</text>
+<text x="556" y="168" text-anchor="middle" font-size="10" fill="#1d5494">只读 · 基于固定差异</text>
+<text x="556" y="188" text-anchor="middle" font-size="9.5" fill="#64748b">仅审已提交 Diff 与测试</text>
+<text x="556" y="205" text-anchor="middle" font-size="9.5" fill="#64748b">不共享执行者中间草稿</text>
+<text x="556" y="222" text-anchor="middle" font-size="9.5" fill="#64748b">按阻断/一般/缺口输出</text>
+
+<!-- Converge into Observation Gate -->
+<path d="M124,234 L124,252 L340,252 L340,266" fill="none" stroke="#3b82d6" stroke-width="1.3"/>
+<line x1="340" y1="234" x2="340" y2="266" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<path d="M556,234 L556,252 L340,252" fill="none" stroke="#3b82d6" stroke-width="1.3"/>
+
+<!-- Merge & Verification Gate -->
+<rect x="24" y="268" width="632" height="134" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="38" y="290" font-size="12" font-weight="600" fill="#1d5494">合并与验证闸口：所有子产物视为新 Observation，须过三检 + 四类失败语义</text>
+
+<rect x="38" y="302" width="184" height="84" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="130" y="322" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">三道准入核验</text>
+<text x="50" y="341" font-size="9.5" fill="#3e4753">1. Schema 结构合法性校验</text>
+<text x="50" y="358" font-size="9.5" fill="#3e4753">2. 底本版本号与证据时效</text>
+<text x="50" y="375" font-size="9.5" fill="#3e4753">3. 对照契约验收条件合并</text>
+
+<!-- 4 failure semantics boxes -->
+<rect x="234" y="302" width="98" height="84" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1"/>
+<text x="283" y="322" text-anchor="middle" font-size="10" font-weight="600" fill="#c84b31">FAIL_FAST</text>
+<text x="283" y="342" text-anchor="middle" font-size="9.5" fill="#3e4753">关键依据失败</text>
+<text x="283" y="358" text-anchor="middle" font-size="9.5" fill="#3e4753">立即中断下游</text>
+<text x="283" y="374" text-anchor="middle" font-size="9.5" fill="#64748b">阻断交付</text>
+
+<rect x="340" y="302" width="98" height="84" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="389" y="322" text-anchor="middle" font-size="10" font-weight="600" fill="#1f2937">BEST_EFFORT</text>
+<text x="389" y="342" text-anchor="middle" font-size="9.5" fill="#3e4753">非关键探索</text>
+<text x="389" y="358" text-anchor="middle" font-size="9.5" fill="#3e4753">保留成功部分</text>
+<text x="389" y="374" text-anchor="middle" font-size="9.5" fill="#64748b">标明缺口交付</text>
+
+<rect x="446" y="302" width="98" height="84" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+<text x="495" y="322" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">RETRY/REASSIGN</text>
+<text x="495" y="342" text-anchor="middle" font-size="9.5" fill="#3e4753">瞬时网络故障</text>
+<text x="495" y="358" text-anchor="middle" font-size="9.5" fill="#3e4753">退避重试或</text>
+<text x="495" y="374" text-anchor="middle" font-size="9.5" fill="#3e4753">改派备用成员</text>
+
+<rect x="552" y="302" width="90" height="84" rx="4" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1"/>
+<text x="597" y="322" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">ESCALATE</text>
+<text x="597" y="342" text-anchor="middle" font-size="9.5" fill="#3e4753">需业务裁定</text>
+<text x="597" y="358" text-anchor="middle" font-size="9.5" fill="#3e4753">或版本冲突</text>
+<text x="597" y="374" text-anchor="middle" font-size="9.5" fill="#64748b">升级人工审批</text>
+</svg>

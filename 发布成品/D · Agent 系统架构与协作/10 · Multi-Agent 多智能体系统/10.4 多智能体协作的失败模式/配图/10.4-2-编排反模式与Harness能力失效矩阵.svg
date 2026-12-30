@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="t d">
+<title id="t">Harness 编排层七项核心能力与 Agent Runtime 语义物理边界</title>
+<desc id="d">上方列出 Harness 编排层负责任务语义决策的七项核心能力及各自缺失对应的典型失效模式；下方展示 Agent Runtime 负责的物理执行保障与两者以任务和状态解耦的接口边界。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="420" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">Harness 编排层能力缺口失效映射与 Runtime 职责边界</text>
+
+<!-- Top Container: Harness Orchestration Layer (Semantic Decisions) -->
+<rect x="24" y="46" width="632" height="248" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="38" y="68" font-size="12" font-weight="600" fill="#1d5494">Harness 编排层（任务语义决策：做什么 · 看什么 · 何时停 · 怎么验）</text>
+
+<!-- 7 Capability -> Failure cards in 2 columns (4 left, 3 right + Evolution note) -->
+<!-- Left col: x=38, w=294 -->
+<rect x="38" y="80" width="294" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="98" font-size="10.5" font-weight="600" fill="#1f2937">1. Agent Loop 与终止条件</text>
+<text x="48" y="115" font-size="9.5" fill="#c84b31">缺失失效：任务不收敛、无限循环或预算失控</text>
+
+<rect x="38" y="132" width="294" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="150" font-size="10.5" font-weight="600" fill="#1f2937">2. Instruction 与上下文工程</text>
+<text x="48" y="167" font-size="9.5" fill="#c84b31">缺失失效：关键约束被淹没，长链中偏离目标</text>
+
+<rect x="38" y="184" width="294" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="202" font-size="10.5" font-weight="600" fill="#1f2937">3. Planning 与 Delegation</text>
+<text x="48" y="219" font-size="9.5" fill="#c84b31">缺失失效：缺阶段划分，失败后无法定位与续接</text>
+
+<rect x="38" y="236" width="294" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="254" font-size="10.5" font-weight="600" fill="#1f2937">4. Tool 与 Skill 管理</text>
+<text x="48" y="271" font-size="9.5" fill="#c84b31">缺失失效：工具挤占窗口，工具报错误判为模型错</text>
+
+<!-- Right col: x=346, w=296 -->
+<rect x="346" y="80" width="296" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="356" y="98" font-size="10.5" font-weight="600" fill="#1f2937">5. Middleware 与策略钩子</text>
+<text x="356" y="115" font-size="9.5" fill="#c84b31">缺失失效：安全仅靠提示词软劝说，易被绕过</text>
+
+<rect x="346" y="132" width="296" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="356" y="150" font-size="10.5" font-weight="600" fill="#1f2937">6. Compaction 与 Continuation</text>
+<text x="356" y="167" font-size="9.5" fill="#c84b31">缺失失效：窗口耗尽中断，或压缩篡改任务事实</text>
+
+<rect x="346" y="184" width="296" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="356" y="202" font-size="10.5" font-weight="600" fill="#1f2937">7. Steering、HITL 与终态验证</text>
+<text x="356" y="219" font-size="9.5" fill="#c84b31">缺失失效：高危缺审批，看似完成但结果不可信</text>
+
+<rect x="346" y="236" width="296" height="44" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="356" y="254" font-size="10" font-weight="600" fill="#1d5494">共同演进原则（非静态脚手架）</text>
+<text x="356" y="271" font-size="9.5" fill="#3e4753">随强模型做减法；模型固定时靠 Trace/循环检测调优</text>
+
+<!-- Decoupled Interface Bar -->
+<rect x="130" y="302" width="420" height="24" rx="12" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="340" y="318" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">标准化任务与状态接口（禁止耦合 Runtime 底层内存结构）</text>
+
+<!-- Bottom Container: Agent Runtime (Physical Guarantees) -->
+<rect x="24" y="334" width="632" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="356" font-size="12" font-weight="600" fill="#1f2937">Agent Runtime（物理执行保障）</text>
+
+<rect x="38" y="366" width="144" height="28" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="110" y="384" text-anchor="middle" font-size="10" fill="#3e4753">实例调度与隔离</text>
+
+<rect x="192" y="366" width="144" height="28" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="264" y="384" text-anchor="middle" font-size="10" fill="#3e4753">任务排队与限流</text>
+
+<rect x="346" y="366" width="144" height="28" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="418" y="384" text-anchor="middle" font-size="10" fill="#3e4753">Checkpoint 崩溃恢复</text>
+
+<rect x="500" y="366" width="142" height="28" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="571" y="384" text-anchor="middle" font-size="10" fill="#3e4753">资源与配额回收</text>
+</svg>

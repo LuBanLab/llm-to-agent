@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img">
+  <title>红队演练与持续自动化红队测试的纵深防御闭环</title>
+  <desc>展示传统周期红队演练向持续自动化红队测试（CART）演进，并与蓝队防御加固形成持续闭环</desc>
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#3b82d6"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect x="0" y="0" width="680" height="310" fill="#ffffff"/>
+
+  <!-- Top flow: Red Team & CART Engine -->
+  <rect x="24" y="24" width="144" height="86" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="96" y="52" font-size="12.5" font-weight="600" fill="#1f2937" text-anchor="middle">1. 侦察与资产发现</text>
+  <text x="96" y="74" font-size="11" fill="#3e4753" text-anchor="middle">梳理模型/数据集/插件</text>
+  <text x="96" y="92" font-size="11" fill="#64748b" text-anchor="middle">CART 持续扫描新入口</text>
+
+  <rect x="196" y="24" width="152" height="86" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+  <text x="272" y="52" font-size="12.5" font-weight="600" fill="#9b2c1a" text-anchor="middle">2. 模拟 TTP 攻击</text>
+  <text x="272" y="74" font-size="11" fill="#3e4753" text-anchor="middle">注入载荷 / 共享投毒</text>
+  <text x="272" y="92" font-size="11" fill="#64748b" text-anchor="middle">渗透 / 社工 / 凭据探测</text>
+
+  <rect x="376" y="24" width="136" height="86" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="444" y="52" font-size="12.5" font-weight="600" fill="#1d5494" text-anchor="middle">3. 蓝队对抗拦截</text>
+  <text x="444" y="74" font-size="11" fill="#3e4753" text-anchor="middle">护栏 / WAF / EDR</text>
+  <text x="444" y="92" font-size="11" fill="#3e4753" text-anchor="middle">XDR / IDS / SOAR</text>
+
+  <rect x="540" y="24" width="116" height="86" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="598" y="52" font-size="12.5" font-weight="600" fill="#1f2937" text-anchor="middle">4. 复盘与加固</text>
+  <text x="598" y="74" font-size="11" fill="#3e4753" text-anchor="middle">漏洞分级排序</text>
+  <text x="598" y="92" font-size="11" fill="#64748b" text-anchor="middle">更新策略与规则</text>
+
+  <path d="M168,67 L192,67" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M348,67 L372,67" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M512,67 L536,67" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Bottom comparison bar: Periodic vs CART -->
+  <rect x="24" y="156" width="302" height="126" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="42" y="182" font-size="13" font-weight="600" fill="#1f2937">传统人工红队演习（周期快照）</text>
+  <text x="42" y="206" font-size="11.5" fill="#3e4753">• 周期长（数周至一月）、人力成本高</text>
+  <text x="42" y="228" font-size="11.5" fill="#3e4753">• 擅长深挖新颖间接注入与复杂业务链</text>
+  <text x="42" y="250" font-size="11.5" fill="#64748b">• 难以覆盖每周迭代的新插件与提示变更</text>
+
+  <rect x="354" y="156" width="302" height="126" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+  <text x="372" y="182" font-size="13" font-weight="600" fill="#1d5494">持续自动化红队测试 CART（常态流水线）</text>
+  <text x="372" y="206" font-size="11.5" fill="#3e4753">• 自动发现新资产、实时按风险排定优先级</text>
+  <text x="372" y="228" font-size="11.5" fill="#3e4753">• 复用专家维护的利用库做高频回归探测</text>
+  <text x="372" y="250" font-size="11.5" fill="#1d5494">• 释放专家精力专攻未知与多智能体对抗</text>
+
+  <!-- Loopback arrow from step 4 to step 1 -->
+  <path d="M598,110 L598,134 L96,134 L96,114" fill="none" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+  <text x="347" y="129" font-size="11" fill="#1d5494" text-anchor="middle">随版本发布持续回归，动态压紧攻击面</text>
+</svg>

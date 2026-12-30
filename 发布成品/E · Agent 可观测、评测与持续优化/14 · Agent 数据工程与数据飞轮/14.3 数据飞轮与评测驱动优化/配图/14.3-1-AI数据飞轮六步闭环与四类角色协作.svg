@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 416" role="img" aria-labelledby="t d">
+<title id="t">AI 数据飞轮六步闭环与四类人类协作者分工</title>
+<desc id="d">上半部分展示数据处理、模型定制、模型评估、AI 护栏实施、自定义模型部署与企业数据优化构成的六步连续飞轮；下半部分展示数据工程师、AI 软件开发者、IT 与 MLOps 及人机回圈四类协作者分工。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="416" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">AI 数据飞轮六步持续运转闭环与四类角色协作</text>
+
+<!-- Upper Flywheel Loop Container -->
+<rect x="24" y="44" width="632" height="254" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="65" font-size="12" font-weight="600" fill="#475569">六步持续改进循环（采集高信号数据 → 微调轻量化专用模型 → 优化 TCO）</text>
+
+<!-- Step 1 -->
+<rect x="38" y="78" width="180" height="68" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="128" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">1. 数据处理</text>
+<text x="128" y="118" text-anchor="middle" font-size="10.5" fill="#64748b">多模态提取与清洗</text>
+<text x="128" y="134" text-anchor="middle" font-size="10.5" fill="#64748b">剔除低质、PII 与有害</text>
+
+<line x1="218" y1="112" x2="248" y2="112" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<!-- Step 2 -->
+<rect x="250" y="78" width="180" height="68" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="340" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">2. 模型定制</text>
+<text x="340" y="118" text-anchor="middle" font-size="10.5" fill="#3e4753">DAPT / LoRA / SFT</text>
+<text x="340" y="134" text-anchor="middle" font-size="10.5" fill="#3e4753">注入机构知识与技能</text>
+
+<line x1="430" y1="112" x2="460" y2="112" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<!-- Step 3 -->
+<rect x="462" y="78" width="180" height="68" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="552" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">3. 模型评估</text>
+<text x="552" y="118" text-anchor="middle" font-size="10.5" fill="#64748b">验证输出满足业务标准</text>
+<text x="552" y="134" text-anchor="middle" font-size="10.5" fill="#64748b">与前两步迭代至达标</text>
+
+<!-- Right downward arrow 3 -> 4 -->
+<line x1="552" y1="146" x2="552" y2="188" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<!-- Center callout -->
+<rect x="218" y="156" width="244" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="340" y="172" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">部分场景迁至小模型可省超 98% 推理成本</text>
+
+<!-- Step 4 -->
+<rect x="462" y="190" width="180" height="68" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="552" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">4. AI 护栏实施</text>
+<text x="552" y="230" text-anchor="middle" font-size="10.5" fill="#64748b">兼顾隐私、系统安全</text>
+<text x="552" y="246" text-anchor="middle" font-size="10.5" fill="#64748b">与内容安全合规底线</text>
+
+<!-- Leftward arrow 4 -> 5 -->
+<line x1="462" y1="224" x2="432" y2="224" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<!-- Step 5 -->
+<rect x="250" y="190" width="180" height="68" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="340" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">5. 自定义模型部署</text>
+<text x="340" y="230" text-anchor="middle" font-size="10.5" fill="#3e4753">生产上线结合 RAG</text>
+<text x="340" y="246" text-anchor="middle" font-size="10.5" fill="#3e4753">运行时持续检索新知识</text>
+
+<!-- Leftward arrow 5 -> 6 -->
+<line x1="250" y1="224" x2="220" y2="224" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<!-- Step 6 -->
+<rect x="38" y="190" width="180" height="68" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="128" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">6. 企业数据优化</text>
+<text x="128" y="230" text-anchor="middle" font-size="10.5" fill="#3e4753">收集推理日志与人机反馈</text>
+<text x="128" y="246" text-anchor="middle" font-size="10.5" fill="#3e4753">更新机构知识回流第 1 步</text>
+
+<!-- Left upward arrow 6 -> 1 -->
+<line x1="128" y1="190" x2="128" y2="148" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<!-- Bottom: Four Human Collaborator Roles -->
+<rect x="24" y="312" width="632" height="88" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="333" font-size="12" font-weight="600" fill="#475569">多智能体飞轮扩展中的四类人类协作者职责</text>
+
+<rect x="38" y="344" width="144" height="44" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="110" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">数据工程师</text>
+<text x="110" y="378" text-anchor="middle" font-size="9.5" fill="#64748b">管护多模态高质量语料</text>
+
+<rect x="192" y="344" width="144" height="44" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="264" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">AI 软件开发者</text>
+<text x="264" y="378" text-anchor="middle" font-size="9.5" fill="#64748b">基于管护集定制微调</text>
+
+<rect x="346" y="344" width="144" height="44" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="418" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">IT 与 MLOps 团队</text>
+<text x="418" y="378" text-anchor="middle" font-size="9.5" fill="#64748b">安全部署与权限管控</text>
+
+<rect x="500" y="344" width="142" height="44" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="571" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">人机回圈与系统</text>
+<text x="571" y="378" text-anchor="middle" font-size="9.5" fill="#3e4753">审核知识并一致回馈</text>
+</svg>

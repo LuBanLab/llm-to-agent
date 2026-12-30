@@ -1,6 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img">
-<title>Agent 改文件时，沙箱到底隔离了什么？</title><desc>工作区、快照与执行权限</desc>
+<title>怎么给 Agent 划清沙箱边界？</title><desc>环境契约、CoW 快照与双进程 Docker 沙箱</desc>
 <defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="720" height="720" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1.5"/><text x="56" y="77" data-max="900" font-size="28" fill="#1d5494" font-weight="600" text-anchor="start">从 LLM 到 Agent   /   9.3</text><path d="M56 108H664" fill="none" stroke="#c7d3e1" stroke-width="2"/><g transform="translate(236 425)"><rect x="0" y="0" width="176" height="52" rx="6" fill="white" stroke="#c7d3e1" stroke-width="1.5"/><path d="M19 19h95m-95 14h132" fill="none" stroke="#546780" stroke-width="3"/><rect x="0" y="74" width="176" height="52" rx="6" fill="white" stroke="#c7d3e1" stroke-width="1.5"/><path d="M19 93h95m-95 14h132" fill="none" stroke="#3b82d6" stroke-width="3"/><rect x="0" y="148" width="176" height="52" rx="6" fill="white" stroke="#c7d3e1" stroke-width="1.5"/><path d="M19 167h95m-95 14h132" fill="none" stroke="#546780" stroke-width="3"/><path d="M182 26H214V174H182M182 100H244" fill="none" stroke="#3b82d6" stroke-width="3"/><circle cx="244" cy="100" r="10" fill="#3b82d6"/></g><text x="52" y="198" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">改一份诗稿</text><text x="52" y="291" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">隔离哪些资源</text><text x="57" y="364" data-max="607" font-size="31" fill="#546780" font-weight="500" text-anchor="start">工作区、快照与执行权限</text>
+<rect x="0" y="0" width="720" height="720" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1.5"/>
+<text x="56" y="77" data-max="900" font-size="28" fill="#1d5494" font-weight="600" text-anchor="start">从 LLM 到 Agent   /   9.3</text>
+<path d="M56 108H664" fill="none" stroke="#c7d3e1" stroke-width="2"/>
+<g transform="translate(236 430)">
+  <rect x="12" y="16" width="224" height="176" rx="8" fill="white" stroke="#546780" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="38" y="42" width="172" height="124" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="2.5"/>
+  <rect x="66" y="70" width="116" height="68" rx="4" fill="white" stroke="#17283e" stroke-width="2"/>
+  <path d="M88 96H160M88 116H140" fill="none" stroke="#3b82d6" stroke-width="4"/>
+</g>
+<text x="52" y="198" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">给智能体</text>
+<text x="52" y="291" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">划清沙箱边界</text>
+<text x="57" y="364" data-max="607" font-size="29" fill="#546780" font-weight="500" text-anchor="start">环境契约、CoW 快照与双进程 Docker 沙箱</text>
 </svg>

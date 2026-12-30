@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">工具调用七类错因与轨迹反哺闭环</title>
+<desc id="d">展示线上用户交互体验指标经 MLflow、Langfuse 与 LangSmith 关联追踪后，按五类规则校验错误与两类语义评判错误分拣，最终回流至测试集与数据清洗管线的反哺闭环。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">工具调用七类错误分类与轨迹反哺数据管线闭环</text>
+
+<!-- Top Row -->
+<rect x="24" y="46" width="190" height="68" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="119" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">线上交互与体验指标</text>
+<text x="119" y="87" text-anchor="middle" font-size="10.5" fill="#64748b">CSAT · 参与率</text>
+<text x="119" y="103" text-anchor="middle" font-size="10.5" fill="#64748b">对话流畅度 · 任务完成率</text>
+
+<line x1="214" y1="80" x2="238" y2="80" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="240" y="46" width="200" height="68" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="340" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">追踪与可观测分析平台</text>
+<text x="340" y="87" text-anchor="middle" font-size="10.5" fill="#3e4753">MLflow / Langfuse / LangSmith</text>
+<text x="340" y="103" text-anchor="middle" font-size="10.5" fill="#3e4753">关联 Trace · 延迟 · 词元 · 成本</text>
+
+<line x1="440" y1="80" x2="464" y2="80" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="466" y="46" width="190" height="68" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="561" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">边缘案例定位</text>
+<text x="561" y="87" text-anchor="middle" font-size="10.5" fill="#64748b">模型对比 · 主备格式冲突</text>
+<text x="561" y="103" text-anchor="middle" font-size="10.5" fill="#64748b">MCP 查询流程审计</text>
+
+<!-- Down connectors to taxonomy -->
+<path d="M340,114 L340,132 L192,132 L192,146" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M340,132 L516,132 L516,146" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Middle Left: 5 Rule-Based Errors -->
+<rect x="24" y="148" width="336" height="136" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="170" font-size="12" font-weight="600" fill="#1f2937">基于规则的硬校验（5 类函数调用错误）</text>
+
+<rect x="38" y="182" width="96" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="86" y="205" text-anchor="middle" font-size="11" fill="#3e4753">函数名称错误</text>
+
+<rect x="144" y="182" width="96" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="192" y="205" text-anchor="middle" font-size="11" fill="#3e4753">缺少必需参数</text>
+
+<rect x="250" y="182" width="96" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="298" y="205" text-anchor="middle" font-size="11" fill="#3e4753">参数类型错误</text>
+
+<rect x="38" y="232" width="146" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="111" y="255" text-anchor="middle" font-size="11" fill="#3e4753">允许的值越界（超枚举）</text>
+
+<rect x="196" y="232" width="150" height="38" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.1"/>
+<text x="271" y="255" text-anchor="middle" font-size="11" fill="#c84b31">幻觉参数（规范未定义）</text>
+
+<!-- Middle Right: 2 Semantic Errors -->
+<rect x="376" y="148" width="280" height="136" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="390" y="170" font-size="12" font-weight="600" fill="#1d5494">LLM-as-a-Judge 语义评判（2 类）</text>
+
+<rect x="390" y="182" width="252" height="42" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="402" y="200" font-size="11" font-weight="600" fill="#1d5494">参数值基础（Grounding）</text>
+<text x="402" y="216" font-size="10" fill="#3e4753">核查取值源自用户输入、上下文或规范默认值</text>
+
+<rect x="390" y="232" width="252" height="42" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="402" y="250" font-size="11" font-weight="600" fill="#1d5494">单位与格式转换</text>
+<text x="402" y="266" font-size="10" fill="#3e4753">核查上下文值与工具参数换算不偏离原意</text>
+
+<!-- Bottom Feedback Bar -->
+<line x1="192" y1="284" x2="192" y2="308" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="516" y1="284" x2="516" y2="308" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="24" y="310" width="632" height="62" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="340" y="334" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">反哺输出：结构化错例队列（输入 + Trace ID + 错因标签 + 黄金参考轨迹）</text>
+<text x="340" y="355" text-anchor="middle" font-size="10.5" fill="#3e4753">一路回流至组件/轨迹回归测试集，另一路送入 14.2 数据清洗、去重与质量治理流水线</text>
+</svg>

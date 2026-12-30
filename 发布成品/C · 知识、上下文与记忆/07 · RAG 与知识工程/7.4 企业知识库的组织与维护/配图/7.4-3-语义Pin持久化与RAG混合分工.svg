@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="t d">
+<title id="t">语义 Pin 持久化与 Wiki/RAG 混合分工</title>
+<desc id="d">展示人工修正以结构化语义 Pin 在重编译后分流自动存活、冲突转审与孤儿标记，以及企业生产中 Wiki-first、RAG fallback 的互补分工架构。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="400" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">语义层 Pin 保住人工修正 + Wiki-first、RAG fallback 混合治理</text>
+
+<!-- Top Panel: Pin Verification -->
+<rect x="24" y="46" width="632" height="168" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="68" font-size="12.5" font-weight="600" fill="#475569">第三道坎 · 语义 Pin 校验（受控测试 12 条：8 条存活、4 条冲突转审、静默丢失 0）</text>
+
+<rect x="38" y="88" width="144" height="106" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="110" y="111" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">新源触发整页重编译</text>
+<text x="110" y="131" text-anchor="middle" font-size="10.5" fill="#64748b">读取该页活跃 Pin</text>
+<text x="110" y="148" text-anchor="middle" font-size="10.5" fill="#1d5494">核对语义事实 claim</text>
+<text x="110" y="166" text-anchor="middle" font-size="10.5" fill="#64748b">不依赖行号与文本 Diff</text>
+<text x="110" y="183" text-anchor="middle" font-size="10.5" fill="#64748b">按 provenance 留存人审</text>
+
+<!-- 3 Pin outcomes -->
+<path d="M182,114 L214,114 L214,104 L238,104" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M182,141 L238,141" fill="none" stroke="#c84b31" stroke-width="1.5" marker-end="url(#arr-r)"/>
+<path d="M182,168 L214,168 L214,178 L238,178" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+<rect x="240" y="84" width="248" height="36" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="252" y="106" font-size="11.5" fill="#1d5494"><tspan font-weight="600">语义满足：</tspan>措辞全变仍自动存活（8/12）</text>
+
+<rect x="240" y="124" width="248" height="36" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="252" y="146" font-size="11.5" fill="#c84b31"><tspan font-weight="600">新源冲突：</tspan>阻断覆盖，转人工裁决（4/12）</text>
+
+<rect x="240" y="164" width="248" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="252" y="186" font-size="11.5" fill="#3e4753"><tspan font-weight="600">锚点消失：</tspan>标 orphan 提示重确认位置</text>
+
+<line x1="488" y1="142" x2="516" y2="142" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="518" y="92" width="124" height="98" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="580" y="117" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">产物级人工审核</text>
+<text x="580" y="137" text-anchor="middle" font-size="10.5" fill="#3e4753">从 Plan 后移至</text>
+<text x="580" y="153" text-anchor="middle" font-size="10.5" fill="#1d5494">Generate 之后</text>
+<text x="580" y="172" text-anchor="middle" font-size="10.5" fill="#64748b">直审终稿 Diff 发布</text>
+
+<!-- Bottom Panel: Wiki-first, RAG fallback -->
+<rect x="24" y="230" width="632" height="148" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="252" font-size="12.5" font-weight="600" fill="#475569">企业知识库混合分工：编译期分空间隔离密级，查询期 Wiki-first、RAG fallback</text>
+
+<rect x="38" y="268" width="286" height="94" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="52" y="291" font-size="12.5" font-weight="600" fill="#1d5494">优先命中：LLM Wiki（少而精、准而深）</text>
+<text x="52" y="311" font-size="11" fill="#3e4753">适用：政策合规、SOP、核心校勘与产品事实</text>
+<text x="52" y="329" font-size="11" fill="#3e4753">特征：计算与人审前移编译期，一次确认高频复用</text>
+<text x="52" y="347" font-size="10.5" fill="#64748b">治理：最小权限 IAM + append-only 审计 + 分空间隔离</text>
+
+<line x1="324" y1="315" x2="352" y2="315" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+<text x="338" y="305" text-anchor="middle" font-size="10" fill="#64748b">未中</text>
+
+<rect x="354" y="268" width="288" height="94" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="368" y="291" font-size="12.5" font-weight="600" fill="#1f2937">广域兜底：传统 RAG（广而新、入库即查）</text>
+<text x="368" y="311" font-size="11" fill="#3e4753">适用：数万至百万级文档、高频变动、探索调研</text>
+<text x="368" y="329" font-size="11" fill="#3e4753">特征：无编译等待瓶颈，宽泛覆盖长尾资料</text>
+<text x="368" y="347" font-size="10.5" fill="#64748b">交付：界面向用户明示两类来源的置信度差异</text>
+</svg>

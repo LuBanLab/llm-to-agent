@@ -1,6 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img">
-<title>三断点布局用 System 和 Tools 两个静态锚点兜底，即使某轮新增块数超过 20-block 回看窗口导致尾部断档，静态前缀依然稳稳命中。</title><desc>工具定义/稳定前缀/固定断点 系统指令/共享部分/固定断点 对话尾部/新增块数/移动断点</desc>
-<defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
-<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="960" height="482" rx="6" fill="white" stroke="none" stroke-width="1.5"/><path d="M75 119v86" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><circle cx="75" cy="91" r="27" fill="#eaf3fc"/><text x="75" y="101" data-max="900" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">1</text><text x="132" y="102" data-max="200" font-size="32" fill="#17283e" font-weight="600" text-anchor="start">工具定义</text><rect x="361" y="42" width="560" height="98" rx="6" fill="#f5f8fc" stroke="none" stroke-width="1.5"/><text x="495" y="100" data-max="239" font-size="28" fill="#546780" font-weight="500" text-anchor="middle">稳定前缀</text><path d="M626 91h40" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="794" y="100" data-max="221" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">固定断点</text><path d="M75 267v86" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><circle cx="75" cy="239" r="27" fill="#eaf3fc"/><text x="75" y="249" data-max="900" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">2</text><text x="132" y="250" data-max="200" font-size="32" fill="#17283e" font-weight="600" text-anchor="start">系统指令</text><rect x="361" y="190" width="560" height="98" rx="6" fill="#f5f8fc" stroke="none" stroke-width="1.5"/><text x="495" y="248" data-max="239" font-size="28" fill="#546780" font-weight="500" text-anchor="middle">共享部分</text><path d="M626 239h40" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="794" y="248" data-max="221" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">固定断点</text><circle cx="75" cy="387" r="27" fill="#3b82d6"/><text x="75" y="397" data-max="900" font-size="29" fill="white" font-weight="600" text-anchor="middle">3</text><text x="132" y="398" data-max="200" font-size="32" fill="#17283e" font-weight="600" text-anchor="start">对话尾部</text><rect x="361" y="338" width="560" height="98" rx="6" fill="#f5f8fc" stroke="none" stroke-width="1.5"/><text x="495" y="396" data-max="239" font-size="28" fill="#546780" font-weight="500" text-anchor="middle">新增块数</text><path d="M626 387h40" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="794" y="396" data-max="221" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">移动断点</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">三断点提示缓存布局与 20-block 回看窗口机制</title>
+<desc id="d">展示 tools → system → messages 连续前缀层级、三个缓存断点的安放位置，以及正常增量命中与单轮超 20 个内容块时回退静态锚点的机制。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">连续前缀提示缓存：三断点安全锚点与 20-block 回看窗口</text>
+
+<!-- Top: Prefix Hierarchy & 3 Checkpoints -->
+<rect x="24" y="50" width="632" height="114" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="71" font-size="12" font-weight="600" fill="#475569">前缀失效层级：tools → system → messages（前层改动会令后层全部失效）</text>
+
+<rect x="38" y="84" width="132" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="104" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">1. Tools 定义</text>
+<text x="104" y="124" text-anchor="middle" font-size="10" fill="#3e4753">末项挂 CP1 静态锚点</text>
+<text x="104" y="139" text-anchor="middle" font-size="9.5" fill="#64748b">defer_loading 不改前缀</text>
+
+<line x1="170" y1="115" x2="188" y2="115" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="190" y="84" width="132" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="256" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">2. System 指令</text>
+<text x="256" y="124" text-anchor="middle" font-size="10" fill="#3e4753">末尾挂 CP2 静态锚点</text>
+<text x="256" y="139" text-anchor="middle" font-size="9.5" fill="#64748b">稳定规则不中途改写</text>
+
+<line x1="322" y1="115" x2="340" y2="115" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="342" y="84" width="152" height="62" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="418" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">3. 历史 Messages</text>
+<text x="418" y="124" text-anchor="middle" font-size="10" fill="#64748b">U1 / A1 / ... / U(n-1)</text>
+<text x="418" y="139" text-anchor="middle" font-size="9.5" fill="#64748b">上轮移动断点所在处</text>
+
+<line x1="494" y1="115" x2="512" y2="115" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="514" y="84" width="128" height="62" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="578" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">本轮新增块</text>
+<text x="578" y="124" text-anchor="middle" font-size="10" fill="#3e4753">末项挂 CP3 移动断点</text>
+<text x="578" y="139" text-anchor="middle" font-size="9.5" fill="#c84b31">禁放思考块之后</text>
+
+<!-- Middle: Case A Normal (<= 20 blocks) -->
+<rect x="24" y="180" width="632" height="94" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="38" y="201" font-size="12" font-weight="600" fill="#1d5494">情形 A · 常规多轮（本轮新增 ≤ 20 个块）：向前 20 块内摸到上轮断点，整条历史全命中</text>
+
+<rect x="38" y="214" width="420" height="44" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="248" y="241" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">Cache Read（0.1×）：Tools + System + 全部已缓存历史（至第 100 轮）</text>
+
+<rect x="464" y="214" width="178" height="44" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="553" y="234" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">新增 2 块 → CP3</text>
+<text x="553" y="250" text-anchor="middle" font-size="10" fill="#64748b">仅新增部分计 Cache Write</text>
+
+<!-- Bottom: Case B Burst (> 20 blocks) -->
+<rect x="24" y="290" width="632" height="102" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="311" font-size="12" font-weight="600" fill="#c84b31">情形 B · 单轮突发 &gt; 20 个分散块（如 30 条 toolResult）：尾部断档，CP1 + CP2 静态锚点兜底</text>
+
+<rect x="38" y="324" width="214" height="52" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="145" y="346" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">Tools [CP1] + System [CP2]</text>
+<text x="145" y="364" text-anchor="middle" font-size="10" fill="#1d5494">依然稳稳命中 Cache Read</text>
+
+<rect x="258" y="324" width="176" height="52" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="346" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#c84b31">中间历史断档重算</text>
+<text x="346" y="364" text-anchor="middle" font-size="10" fill="#64748b">前摸 20 块够不到上轮断点</text>
+
+<rect x="440" y="324" width="202" height="52" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="541" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">30 条零散 toolResult → CP3</text>
+<text x="541" y="364" text-anchor="middle" font-size="10" fill="#64748b">按块数算，与单块词元数无关</text>
+
 </svg>

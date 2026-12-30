@@ -1,6 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img">
-<title>Context Builder 先鉴权后排序，经 GSSC 四步动态组装固定骨架输入并落盘可审计的 Context Manifest。</title><desc>候选材料/检索与汇集/按权限筛选 相关性/排序与配额/保留高分片段 上下文/结构化编排/记录来源清单</desc>
-<defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
-<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="960" height="482" rx="6" fill="white" stroke="none" stroke-width="1.5"/><rect x="29" y="43" width="223" height="104" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/><text x="140" y="106" data-max="202" font-size="31" fill="#1d5494" font-weight="600" text-anchor="middle">候选材料</text><path d="M252 95H320" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="320" cy="95" r="5" fill="#3b82d6"/><text x="463" y="105" data-max="258" font-size="28" fill="#17283e" font-weight="500" text-anchor="middle">检索与汇集</text><path d="M610 95h56" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="805" y="105" data-max="249" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">按权限筛选</text><path d="M291 168H934" fill="none" stroke="#c7d3e1" stroke-width="1"/><rect x="29" y="188" width="223" height="104" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="140" y="251" data-max="202" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">相关性</text><path d="M252 240H320" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="320" cy="240" r="5" fill="#3b82d6"/><text x="463" y="250" data-max="258" font-size="28" fill="#17283e" font-weight="500" text-anchor="middle">排序与配额</text><path d="M610 240h56" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="805" y="250" data-max="249" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">保留高分片段</text><path d="M291 313H934" fill="none" stroke="#c7d3e1" stroke-width="1"/><rect x="29" y="333" width="223" height="104" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="140" y="396" data-max="202" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">上下文</text><path d="M252 385H320" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="320" cy="385" r="5" fill="#3b82d6"/><text x="463" y="395" data-max="258" font-size="28" fill="#17283e" font-weight="500" text-anchor="middle">结构化编排</text><path d="M610 385h56" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="805" y="395" data-max="249" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">记录来源清单</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="t d">
+<title id="t">Context Builder 确定性管线与 GSSC 四阶段组装</title>
+<desc id="d">展示每次发请求前 Context Builder 先鉴权再排序，经 GSSC（汇集、选择、结构化、兜底压缩）拼装固定骨架输入并落盘 Context Manifest。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="400" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">Context Builder 确定性装配管线与 GSSC 四步组装</text>
+
+<!-- Row 1: Context Builder -->
+<rect x="24" y="48" width="632" height="122" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="69" font-size="12" font-weight="600" fill="#475569">生产级 Context Builder（每轮请求前确定性执行，先鉴权防跨租户污染）</text>
+
+<rect x="38" y="82" width="114" height="72" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="95" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 读状态与域</text>
+<text x="95" y="122" text-anchor="middle" font-size="10" fill="#64748b">Task State</text>
+<text x="95" y="138" text-anchor="middle" font-size="10" fill="#64748b">身份与作用域</text>
+
+<line x1="152" y1="118" x2="170" y2="118" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="172" y="82" width="128" height="72" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="236" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c84b31">2. 先鉴权过滤</text>
+<text x="236" y="122" text-anchor="middle" font-size="10" fill="#3e4753">权限 + 来源可信度</text>
+<text x="236" y="138" text-anchor="middle" font-size="10" fill="#64748b">越权候选项直接剔除</text>
+
+<line x1="300" y1="118" x2="318" y2="118" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="320" y="82" width="144" height="72" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="392" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">3. 七维排序与预算</text>
+<text x="392" y="122" text-anchor="middle" font-size="10" fill="#3e4753">约束/相关/时效/可信</text>
+<text x="392" y="138" text-anchor="middle" font-size="10" fill="#3e4753">依赖/增量/成本 + 留输出</text>
+
+<line x1="464" y1="118" x2="482" y2="118" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="484" y="82" width="158" height="72" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="563" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">4. 编译 + Manifest</text>
+<text x="563" y="122" text-anchor="middle" font-size="10" fill="#3e4753">输出模型输入与九类审计</text>
+<text x="563" y="138" text-anchor="middle" font-size="10" fill="#64748b">元数据（不存敏感原文）</text>
+
+<!-- Link down to GSSC detail -->
+<line x1="392" y1="154" x2="392" y2="194" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+
+<!-- Row 2: GSSC 4-Stage Pipeline -->
+<rect x="24" y="196" width="632" height="182" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="218" font-size="12" font-weight="600" fill="#475569">GSSC 四阶段动态组装流水线（封装为 ContextPacket，配合 Context Policy 版本化回放）</text>
+
+<rect x="38" y="232" width="136" height="128" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="106" y="255" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">G · Gather 汇集</text>
+<text x="48" y="276" font-size="10.5" fill="#3e4753">• 记忆库（三层）</text>
+<text x="48" y="294" font-size="10.5" fill="#3e4753">• 动态少样本示例</text>
+<text x="48" y="312" font-size="10.5" fill="#3e4753">• 知识与工具网关</text>
+<text x="48" y="330" font-size="10.5" fill="#3e4753">• 代码索引与前序结果</text>
+<text x="48" y="348" font-size="10" fill="#64748b">单源失败异常兜底</text>
+
+<line x1="174" y1="296" x2="192" y2="296" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="194" y="232" width="140" height="128" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="264" y="255" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">S · Select 选择</text>
+<text x="204" y="277" font-size="10.5" fill="#3e4753">相关性 × 权重 +</text>
+<text x="204" y="295" font-size="10.5" fill="#1d5494">新近性 exp(−0.1·h/24)</text>
+<text x="204" y="316" font-size="10.5" fill="#3e4753">• 滤除低阈值噪声</text>
+<text x="204" y="334" font-size="10.5" fill="#3e4753">• 降序贪心填充预算</text>
+<text x="204" y="350" font-size="10" fill="#64748b">保护系统指令高优先级</text>
+
+<line x1="334" y1="296" x2="352" y2="296" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="354" y="232" width="138" height="128" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="423" y="255" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">S · Structure 结构化</text>
+<text x="364" y="276" font-size="10.5" fill="#1d5494">[Role &amp; Policies]</text>
+<text x="364" y="293" font-size="10.5" fill="#3e4753">[Task]  [Evidence]</text>
+<text x="364" y="310" font-size="10.5" fill="#3e4753">[Context]  [Output]</text>
+<text x="364" y="332" font-size="10" fill="#64748b">固定五段骨架模板</text>
+<text x="364" y="348" font-size="10" fill="#64748b">便于 A/B 调试与排查</text>
+
+<line x1="492" y1="296" x2="510" y2="296" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="512" y="232" width="130" height="128" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="577" y="255" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">C · Compress 压缩</text>
+<text x="522" y="278" font-size="10.5" fill="#3e4753">• 超限时按分区截断</text>
+<text x="522" y="298" font-size="10.5" fill="#3e4753">• 或摘要兜底</text>
+<text x="522" y="318" font-size="10.5" fill="#3e4753">• 生产用真实分词器</text>
+<text x="522" y="338" font-size="10" fill="#64748b">替代粗略字符估算</text>
+
 </svg>

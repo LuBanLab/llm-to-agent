@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">三种 RAG 范式分层路由协同架构</title>
+<desc id="d">展示企业级混合架构如何前置查询分类器，将简单事实、多跳全局与复杂多源任务分别路由至传统向量 RAG、GraphRAG 与 Agentic RAG，并在成本与质量间平衡。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">企业级分层路由：按问题复杂度匹配三类 RAG 范式</text>
+
+<!-- Left: Query + Classifier -->
+<rect x="24" y="148" width="128" height="92" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="88" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="#1d5494">查询分类器</text>
+<text x="88" y="196" text-anchor="middle" font-size="11" fill="#3e4753">识别问题复杂度</text>
+<text x="88" y="213" text-anchor="middle" font-size="11" fill="#3e4753">与跨源依赖程度</text>
+<text x="88" y="230" text-anchor="middle" font-size="10.5" fill="#64748b">避免一律重型调用</text>
+
+<!-- 3 Routing Arrows -->
+<path d="M152,172 L180,172 L180,92 L204,92" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+<path d="M152,194 L204,194" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<path d="M152,216 L180,216 L180,296 L204,296" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Route 1: Traditional Vector RAG -->
+<rect x="206" y="54" width="308" height="76" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="220" y="77" font-size="12.5" font-weight="600" fill="#1f2937">简单事实型 → 传统向量 RAG</text>
+<text x="220" y="96" font-size="11" fill="#3e4753">单次混合检索 + 重排直接生成</text>
+<text x="220" y="114" font-size="10" fill="#64748b">特征：低延迟（~1.2s）、低词元（~800），覆盖高频单段查询</text>
+
+<!-- Route 2: GraphRAG -->
+<rect x="206" y="156" width="308" height="76" rx="6" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="220" y="179" font-size="12.5" font-weight="600" fill="#1d5494">多跳关系 / 全局型 → GraphRAG</text>
+<text x="220" y="198" font-size="11" fill="#3e4753">本地多跳子图或全局社区摘要 + 原文融合</text>
+<text x="220" y="216" font-size="10" fill="#64748b">特征：离线构图成本换高全面性，打通跨文档结构关联</text>
+
+<!-- Route 3: Agentic RAG -->
+<rect x="206" y="258" width="308" height="76" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="220" y="281" font-size="12.5" font-weight="600" fill="#1d5494">复杂多源推理型 → Agentic RAG</text>
+<text x="220" y="300" font-size="11" fill="#3e4753">自主组合 vector / kg / web / SQL 多轮自评改写</text>
+<text x="220" y="318" font-size="10" fill="#64748b">特征：高召回（+47%），以 ~5× 延迟词元换复杂查证质量</text>
+
+<!-- Right: Unified Output & Guardrails -->
+<path d="M514,92 L534,92 L534,172 L550,172" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<path d="M514,194 L550,194" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M514,296 L534,296 L534,216 L550,216" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="552" y="138" width="104" height="112" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="604" y="164" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">统一交付</text>
+<text x="604" y="185" text-anchor="middle" font-size="11" fill="#3e4753">归因引用</text>
+<text x="604" y="203" text-anchor="middle" font-size="11" fill="#3e4753">预算停机</text>
+<text x="604" y="221" text-anchor="middle" font-size="11" fill="#3e4753">无据拒答</text>
+<text x="604" y="239" text-anchor="middle" font-size="10.5" fill="#64748b">全链路评测</text>
+
+<!-- Bottom note -->
+<text x="24" y="366" font-size="11" fill="#64748b">注：延迟、词元与召回相对变化来自同知识库对照评测示例，实际数值随语料规模与模型配置变化。</text>
+</svg>

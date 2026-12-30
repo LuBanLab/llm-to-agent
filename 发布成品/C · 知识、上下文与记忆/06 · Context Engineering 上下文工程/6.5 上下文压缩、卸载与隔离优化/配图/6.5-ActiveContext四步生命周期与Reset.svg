@@ -1,6 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img">
-<title>先 Commit 落权威状态，再经过 Compact、Rebuild、Validate 四步维护活动上下文；大结果卸载为文件引用，跨大阶段通过 Continuation Package 重置新窗口。</title><desc>提交/保留权威状态/再压缩历史 重建/取回有效证据/装入新窗口 校验/核对目标约束/继续或纠正</desc>
-<defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
-<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="960" height="482" rx="6" fill="white" stroke="none" stroke-width="1.5"/><rect x="29" y="43" width="223" height="104" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/><text x="140" y="106" data-max="202" font-size="31" fill="#1d5494" font-weight="600" text-anchor="middle">提交</text><path d="M252 95H320" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="320" cy="95" r="5" fill="#3b82d6"/><text x="463" y="105" data-max="258" font-size="28" fill="#17283e" font-weight="500" text-anchor="middle">保留权威状态</text><path d="M610 95h56" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="805" y="105" data-max="249" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">再压缩历史</text><path d="M291 168H934" fill="none" stroke="#c7d3e1" stroke-width="1"/><rect x="29" y="188" width="223" height="104" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="140" y="251" data-max="202" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">重建</text><path d="M252 240H320" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="320" cy="240" r="5" fill="#3b82d6"/><text x="463" y="250" data-max="258" font-size="28" fill="#17283e" font-weight="500" text-anchor="middle">取回有效证据</text><path d="M610 240h56" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="805" y="250" data-max="249" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">装入新窗口</text><path d="M291 313H934" fill="none" stroke="#c7d3e1" stroke-width="1"/><rect x="29" y="333" width="223" height="104" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="140" y="396" data-max="202" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">校验</text><path d="M252 385H320" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="320" cy="385" r="5" fill="#3b82d6"/><text x="463" y="395" data-max="258" font-size="28" fill="#17283e" font-weight="500" text-anchor="middle">核对目标约束</text><path d="M610 385h56" fill="none" stroke="#3b82d6" stroke-width="2" marker-end="url(#arr)"/><text x="805" y="395" data-max="249" font-size="29" fill="#1d5494" font-weight="600" text-anchor="middle">继续或纠正</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">Active Context 四步生命周期与 Context Reset 接力</title>
+<desc id="d">展示先 Commit 落权威状态、再 Compact 结构化压缩、Rebuild 重建活动视图与 Validate 校验的四步闭环，以及大结果卸载和跨阶段 Continuation Package 重置机制。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">Active Context 四步闭环与跨阶段 Context Reset 接力</text>
+
+<!-- Top: 4-step lifecycle -->
+<rect x="24" y="48" width="632" height="162" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="69" font-size="12" font-weight="600" fill="#475569">铁律：任何影响后续行动的事实，先写入权威状态，再允许退出活动窗口</text>
+
+<rect x="38" y="84" width="136" height="108" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="106" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">1. Commit 提交</text>
+<text x="48" y="126" font-size="10.5" fill="#3e4753">• 审批与工具回执</text>
+<text x="48" y="144" font-size="10.5" fill="#3e4753">• 计划、产物与 ID</text>
+<text x="48" y="162" font-size="10.5" fill="#3e4753">• 落盘 Task State</text>
+<text x="48" y="180" font-size="10" fill="#1d5494">  与 Workspace</text>
+
+<line x1="174" y1="138" x2="192" y2="138" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="194" y="84" width="142" height="108" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="265" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">2. Compact 压缩</text>
+<text x="204" y="126" font-size="10.5" fill="#3e4753">• 按结构化 Schema</text>
+<text x="204" y="144" font-size="10.5" fill="#3e4753">  压缩叙述性历史</text>
+<text x="204" y="162" font-size="10.5" fill="#3e4753">• 守住八类要素</text>
+<text x="204" y="180" font-size="10" fill="#64748b">• 高风险事实确定提取</text>
+
+<line x1="336" y1="138" x2="354" y2="138" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="356" y="84" width="136" height="108" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="424" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">3. Rebuild 重建</text>
+<text x="366" y="126" font-size="10.5" fill="#3e4753">• 拼装新摘要 +</text>
+<text x="366" y="144" font-size="10.5" fill="#3e4753">  权威状态 + 近期原文</text>
+<text x="366" y="162" font-size="10.5" fill="#3e4753">• 保留纠偏与未解报错</text>
+<text x="366" y="180" font-size="10" fill="#64748b">• 核对核心约束仍在</text>
+
+<line x1="492" y1="138" x2="510" y2="138" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="512" y="84" width="130" height="108" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="577" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">4. Validate 校验</text>
+<text x="522" y="126" font-size="10.5" fill="#3e4753">• 查目标/未决/权限</text>
+<text x="522" y="144" font-size="10.5" fill="#3e4753">• 续行用例验无漂移</text>
+<text x="522" y="162" font-size="10.5" fill="#3e4753">• 盯五项硬指标</text>
+<text x="522" y="180" font-size="10" fill="#64748b">• 版本化进回归测试</text>
+
+<!-- Bottom: Offloading + Context Reset -->
+<rect x="24" y="232" width="298" height="154" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="256" font-size="12" font-weight="600" fill="#1f2937">大结果卸载（Tool Result Eviction）</text>
+<line x1="38" y1="266" x2="308" y2="266" stroke="#e2e8f0" stroke-width="1"/>
+<text x="38" y="288" font-size="11" fill="#3e4753">• 数万行日志/扫描全文落盘 Workspace</text>
+<text x="38" y="308" font-size="10.5" fill="#1d5494">  如 evidence/variant-scan.json@v3</text>
+<text x="38" y="328" font-size="11" fill="#3e4753">• 窗内仅留条数、阻断摘要与分页引用</text>
+<text x="38" y="348" font-size="10.5" fill="#64748b">• 按需按行号范围读取，免除每轮重复付费</text>
+<text x="38" y="368" font-size="10" fill="#64748b">• 避免大报文撑爆或稀释窗口注意力</text>
+
+<rect x="338" y="232" width="318" height="154" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="352" y="256" font-size="12" font-weight="600" fill="#1d5494">跨大阶段：Context Reset + Continuation Package</text>
+<line x1="352" y1="266" x2="642" y2="266" stroke="#b6d4f4" stroke-width="1"/>
+<text x="352" y="288" font-size="11" fill="#3e4753">• 多次压缩仍泥沙俱下 → 开启全新干净窗口</text>
+<text x="352" y="308" font-size="11" fill="#3e4753">• 文件式交接包：目标 / 已完成 / 阻塞 / 证据引用 / 下一步</text>
+<text x="352" y="328" font-size="11" fill="#3e4753">• 省去重放旧对话，直连权威产物继续推进</text>
+<text x="352" y="348" font-size="10.5" fill="#1d5494">• 五项验收：事实保留率 · 继续成功率 · 矛盾率</text>
+<text x="352" y="366" font-size="10.5" fill="#1d5494">  引用可用率 · 扣除压缩重读后的净成本收益</text>
+
+<line x1="106" y1="192" x2="106" y2="230" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+<line x1="577" y1="192" x2="577" y2="230" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+
 </svg>

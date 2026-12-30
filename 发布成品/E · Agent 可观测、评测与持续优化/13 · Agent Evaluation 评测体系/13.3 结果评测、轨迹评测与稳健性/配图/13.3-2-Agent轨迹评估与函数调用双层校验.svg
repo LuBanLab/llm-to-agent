@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">Agent 多步轨迹评估与函数调用“五规则 + 两语义”双层校验</title>
+<desc id="d">展示智能体多步执行轨迹与黄金参考轨迹的对标过程，以及函数调用环节五项基于规则的硬检查和两项 LLM-as-a-Judge 语义校验。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">轨迹评估与函数调用校验：防止“结论碰巧对，过程绕远路”</text>
+
+<!-- Top: Trajectory Comparison -->
+<rect x="24" y="48" width="632" height="122" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="69" font-size="12" font-weight="600" fill="#475569">黄金参考轨迹 vs 实际执行轨迹（叠加延迟与词元成本账单）</text>
+
+<!-- Golden Trajectory -->
+<text x="38" y="102" font-size="10.5" font-weight="600" fill="#1d5494">黄金轨迹</text>
+<rect x="100" y="84" width="110" height="28" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="155" y="102" text-anchor="middle" font-size="10" fill="#1d5494">1. 解析《山居秋暝》</text>
+<line x1="210" y1="98" x2="232" y2="98" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<rect x="236" y="84" width="118" height="28" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="295" y="102" text-anchor="middle" font-size="10" fill="#1d5494">2. 查甲本页码工具</text>
+<line x1="354" y1="98" x2="376" y2="98" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<rect x="380" y="84" width="118" height="28" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="439" y="102" text-anchor="middle" font-size="10" fill="#1d5494">3. 输出校勘表（2步）</text>
+<text x="516" y="102" font-size="10" fill="#475569">低延迟 · 低词元</text>
+
+<!-- Actual Trajectory with detour -->
+<text x="38" y="144" font-size="10.5" font-weight="600" fill="#475569">绕路轨迹</text>
+<rect x="100" y="126" width="96" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="148" y="144" text-anchor="middle" font-size="10" fill="#1f2937">1. 解析意图</text>
+<line x1="196" y1="140" x2="214" y2="140" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-b)"/>
+<rect x="218" y="126" width="132" height="28" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="284" y="144" text-anchor="middle" font-size="10" fill="#c84b31">2. 误调外搜 3 次</text>
+<line x1="350" y1="140" x2="368" y2="140" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-b)"/>
+<rect x="372" y="126" width="126" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="435" y="144" text-anchor="middle" font-size="10" fill="#1f2937">3. 查甲本并收口</text>
+<text x="516" y="144" font-size="10" font-weight="600" fill="#c84b31">结论对但轨迹扣分</text>
+
+<!-- Downward connector to Function Calling Gate -->
+<line x1="340" y1="170" x2="340" y2="196" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Bottom: 5 Rule-based + 2 Semantic Function Calling Metrics -->
+<rect x="24" y="200" width="370" height="172" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="222" font-size="12" font-weight="600" fill="#1f2937">第一道：五项基于规则的硬校验（零延迟拦截）</text>
+
+<rect x="38" y="234" width="166" height="36" rx="4" fill="#f7f9fc" stroke="#cbd5e1"/>
+<text x="121" y="250" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">1. 函数名称错误</text>
+<text x="121" y="263" text-anchor="middle" font-size="9" fill="#64748b">拼错或调用不存在工具</text>
+
+<rect x="214" y="234" width="166" height="36" rx="4" fill="#f7f9fc" stroke="#cbd5e1"/>
+<text x="297" y="250" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">2. 缺少必需参数</text>
+<text x="297" y="263" text-anchor="middle" font-size="9" fill="#64748b">漏传接口必填字段</text>
+
+<rect x="38" y="278" width="166" height="36" rx="4" fill="#f7f9fc" stroke="#cbd5e1"/>
+<text x="121" y="294" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">3. 参数值类型错误</text>
+<text x="121" y="307" text-anchor="middle" font-size="9" fill="#64748b">字符串/数字/布尔不匹配</text>
+
+<rect x="214" y="278" width="166" height="36" rx="4" fill="#f7f9fc" stroke="#cbd5e1"/>
+<text x="297" y="294" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">4. 允许的值越界</text>
+<text x="297" y="307" text-anchor="middle" font-size="9" fill="#64748b">超出枚举或合法区间</text>
+
+<rect x="38" y="322" width="342" height="36" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1"/>
+<text x="209" y="338" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">5. 幻觉参数（Hallucinated Parameter）</text>
+<text x="209" y="351" text-anchor="middle" font-size="9.5" fill="#3e4753">编造了函数 Schema 规范中从未定义过的参数字段</text>
+
+<!-- Right: 2 Semantic Checks -->
+<rect x="408" y="200" width="248" height="172" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="422" y="222" font-size="12" font-weight="600" fill="#1d5494">第二道：两项 LLM 语义校验</text>
+
+<rect x="422" y="236" width="220" height="56" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="532" y="255" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">6. 参数值基础</text>
+<text x="532" y="271" text-anchor="middle" font-size="9.5" fill="#3e4753">核验实参源自用户、前序输出</text>
+<text x="532" y="284" text-anchor="middle" font-size="9.5" fill="#3e4753">或规范默认值，防拍脑袋填值</text>
+
+<rect x="422" y="302" width="220" height="56" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="532" y="321" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">7. 单位与格式转换</text>
+<text x="532" y="337" text-anchor="middle" font-size="9.5" fill="#3e4753">检查上下文值到工具参数的</text>
+<text x="532" y="350" text-anchor="middle" font-size="9.5" fill="#3e4753">计量单位与标准化格式换算</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="t d">
+<title id="t">单请求全栈协议穿行图</title>
+<desc id="d">沿编辑点击一次“核验杜鹃异文并生成审阅单”的完整路径，依次展示浏览器前端 AG-UI 与 A2UI、Harness 语义边界、Skill 与 Function Calling、本地 MCP Server 及远端 A2A 馆藏智能体的六步协作。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="420" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">单次点击“核验杜鹃异文并生成审阅单”的全栈协议穿行路径</text>
+
+<!-- Step 1: Frontend -->
+<rect x="24" y="48" width="632" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="38" y="70" font-size="11.5" font-weight="600" fill="#1d5494">① 前端界面层（Browser UI · AG-UI + A2UI）</text>
+<text x="38" y="89" font-size="10.5" fill="#3e4753">用户点击发起请求 → AG-UI 发送 Run Event 并建立双向流 → 末尾接收 A2UI 声明式审阅卡，由受信组件安全渲染</text>
+
+<!-- Step 2: Harness Boundary -->
+<rect x="24" y="118" width="632" height="54" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="140" font-size="11.5" font-weight="600" fill="#1f2937">② Harness 语义与控制边界（统一 Action / Event 契约）</text>
+<text x="38" y="159" font-size="10.5" fill="#64748b">映射身份与 Session/Task · 屏蔽内部专有协议差异 · 守住鉴权、参数校验、结果验收与审计六道关口</text>
+
+<!-- Step 3: Model & Skill -->
+<rect x="24" y="188" width="632" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="210" font-size="11.5" font-weight="600" fill="#1f2937">③ 模型推理层（Skill 规范 + Function Calling 意图接口）</text>
+<text x="38" y="229" font-size="10.5" fill="#64748b">按需载入《古籍异文校勘规范》Skill → LLM 输出结构化函数调用意图（先查本地典故，再核远端书影）</text>
+
+<!-- Step 4 & 5: Split horizontal for Local/MCP vs Remote A2A -->
+<rect x="24" y="260" width="306" height="82" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="38" y="281" font-size="11.5" font-weight="600" fill="#1d5494">④ 本地 Tool 与 MCP Server（短时复用能力）</text>
+<text x="38" y="300" font-size="10" fill="#3e4753">• 本地 Tool：读目录清单（参数明确、立刻返回）</text>
+<text x="38" y="317" font-size="10" fill="#3e4753">• MCP Server：跨应用查“杜鹃”鸟/花典故库</text>
+<text x="38" y="333" font-size="9.5" fill="#64748b">最低权限只读访问，主机完全掌控推理节奏</text>
+
+<rect x="350" y="260" width="306" height="82" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="364" y="281" font-size="11.5" font-weight="600" fill="#1d5494">⑤ 外部远程 Agent（A2A 异步任务委派）</text>
+<text x="364" y="300" font-size="10" fill="#3e4753">• 外部图书馆助手运行独立检索、OCR 与比对循环</text>
+<text x="364" y="317" font-size="10" fill="#3e4753">• 经 SSE 回传进度与《宣城见杜鹃花》书影 Artifact</text>
+<text x="364" y="333" font-size="9.5" fill="#1d5494">返回内容按外部非受信输入校验后再回推前端</text>
+
+<!-- Vertical Connectors -->
+<line x1="200" y1="102" x2="200" y2="116" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<line x1="480" y1="118" x2="480" y2="104" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+
+<line x1="200" y1="172" x2="200" y2="186" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<line x1="480" y1="188" x2="480" y2="174" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+
+<line x1="177" y1="242" x2="177" y2="258" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<line x1="503" y1="242" x2="503" y2="258" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Bottom Decision Rule Banner -->
+<rect x="24" y="358" width="632" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="378" font-size="11" font-weight="600" fill="#1f2937">选型铁律：由目标是否具备“独立任务循环 + 异步状态与工件”决定协议，而非协议新旧或流行度。</text>
+<text x="38" y="395" font-size="10" fill="#64748b">最短路径演进：本地 Tool → 跨应用 MCP Server → 跨系统异步 A2A / ACP → 前端语义契约 + AG-UI / A2UI。</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="t d">
+<title id="t">CoALA 认知记忆分层、五阶段生命周期闭环与正交分类矩阵</title>
+<desc id="d">上部展示短期工作记忆与长期情景、语义、程序及多模态感知记忆的分工；中部展示编码、存储、检索、整合、遗忘五阶段闭环；底部展示长期记忆的来源与稳定性正交轴线。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="430" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">智能体记忆分层、五阶段认知闭环与正交分类轴</text>
+
+<!-- Top Layer: 5 Memory Types -->
+<rect x="24" y="44" width="128" height="106" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="88" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">短期 · 工作记忆</text>
+<text x="88" y="84" text-anchor="middle" font-size="10.5" fill="#3e4753">Working Memory</text>
+<text x="88" y="104" text-anchor="middle" font-size="10" fill="#475569">当前对话与临时草稿</text>
+<text x="88" y="120" text-anchor="middle" font-size="10" fill="#475569">Task / Session 级</text>
+<text x="88" y="136" text-anchor="middle" font-size="10" fill="#64748b">纯内存 + TTL 清理</text>
+
+<rect x="166" y="44" width="490" height="106" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="180" y="64" font-size="11.5" font-weight="600" fill="#475569">长期记忆（CoALA 三分支 + 多模态感知扩展）</text>
+
+<rect x="178" y="74" width="110" height="66" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="233" y="94" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">情景记忆</text>
+<text x="233" y="110" text-anchor="middle" font-size="10" fill="#64748b">事件·动作·结果</text>
+<text x="233" y="126" text-anchor="middle" font-size="10" fill="#64748b">保留前提条件</text>
+
+<rect x="296" y="74" width="110" height="66" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="351" y="94" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">语义记忆</text>
+<text x="351" y="110" text-anchor="middle" font-size="10" fill="#64748b">偏好·事实·规则</text>
+<text x="351" y="126" text-anchor="middle" font-size="10" fill="#64748b">附来源与时间</text>
+
+<rect x="414" y="74" width="110" height="66" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="469" y="94" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">程序记忆</text>
+<text x="469" y="110" text-anchor="middle" font-size="10" fill="#64748b">已验证步骤技能</text>
+<text x="469" y="126" text-anchor="middle" font-size="10" fill="#64748b">稳定后升 Skill</text>
+
+<rect x="532" y="74" width="112" height="66" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="588" y="94" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">感知记忆</text>
+<text x="588" y="110" text-anchor="middle" font-size="10" fill="#64748b">图像·音频·视频</text>
+<text x="588" y="126" text-anchor="middle" font-size="10" fill="#64748b">按模态分离索引</text>
+
+<!-- Middle Layer: 5 Cognitive Stages -->
+<rect x="24" y="168" width="632" height="96" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="188" font-size="11.5" font-weight="600" fill="#475569">记忆生命周期五阶段闭环（编码 → 存储 → 检索 → 整合 → 遗忘）</text>
+
+<rect x="38" y="200" width="102" height="50" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="89" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 编码</text>
+<text x="89" y="237" text-anchor="middle" font-size="10" fill="#64748b">结构化 + 向量化</text>
+
+<line x1="140" y1="225" x2="160" y2="225" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="162" y="200" width="102" height="50" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="213" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">2. 存储</text>
+<text x="213" y="237" text-anchor="middle" font-size="10" fill="#64748b">匹配介质持久化</text>
+
+<line x1="264" y1="225" x2="284" y2="225" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="286" y="200" width="102" height="50" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="337" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">3. 检索</text>
+<text x="337" y="237" text-anchor="middle" font-size="10" fill="#3e4753">语义·实体·时效</text>
+
+<line x1="388" y1="225" x2="408" y2="225" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="410" y="200" width="104" height="50" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="462" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">4. 整合</text>
+<text x="462" y="237" text-anchor="middle" font-size="10" fill="#3e4753">短期提炼转长期</text>
+
+<line x1="514" y1="225" x2="534" y2="225" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="536" y="200" width="106" height="50" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="589" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c84b31">5. 遗忘</text>
+<text x="589" y="237" text-anchor="middle" font-size="10" fill="#64748b">淘汰过时与撤回</text>
+
+<!-- Bottom Layer: Source x Stability Orthogonal Matrix -->
+<rect x="24" y="282" width="632" height="128" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="302" font-size="11.5" font-weight="600" fill="#475569">长期记忆正交分层：区分“信息来源”与“变化稳定性”</text>
+
+<!-- Left box: Source Axis -->
+<rect x="38" y="314" width="292" height="84" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="50" y="334" font-size="11.5" font-weight="600" fill="#1f2937">维度一：按来源三分</text>
+<text x="50" y="353" font-size="10.5" fill="#3e4753">• 用户显式表达（偏好、要求、纠错反馈）</text>
+<text x="50" y="370" font-size="10.5" fill="#3e4753">• Agent 行为归纳（调用模式与排障经验）</text>
+<text x="50" y="387" font-size="10.5" fill="#3e4753">• 外部业务事实（业务系统写入的客观状态）</text>
+
+<!-- Right box: Stability Axis -->
+<rect x="346" y="314" width="296" height="84" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="358" y="334" font-size="11.5" font-weight="600" fill="#1f2937">维度二：按稳定性分层（与来源正交）</text>
+<text x="358" y="353" font-size="10.5" fill="#1d5494" font-weight="600">• 人设身份层 Persona（治理方维护，禁自由改写）</text>
+<text x="358" y="370" font-size="10.5" fill="#3e4753">• 画像层（用户角色与稳定习惯，按周/月更新）</text>
+<text x="358" y="387" font-size="10.5" fill="#3e4753">• 事件偏好层（细粒度临时交互偏好，最易变）</text>
+</svg>

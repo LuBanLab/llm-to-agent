@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 415" role="img" aria-labelledby="t d">
+<title id="t">上下文同步过滤、本地上下文边界与五类对象分离架构</title>
+<desc id="d">左侧展示 Handoff 在独立 AgentSession 之间广播同步时保留用户语义并剥离工具载荷的过滤规则；右侧展示本地运行上下文与 Context、State、Memory、Knowledge、Skill 五类对象的职责与生命周期隔离。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="415" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">上下文怎么同步与隔离：工具载荷过滤与五类状态对象分家</text>
+
+<!-- Left Panel: Handoff Context Sync & Tool Content Filtering -->
+<rect x="24" y="48" width="302" height="346" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12" font-weight="600" fill="#1d5494">Handoff 独立会话广播与工具过滤</text>
+<text x="38" y="88" font-size="10" fill="#64748b">参与者不共享 AgentSession，经中间件过滤后同步</text>
+
+<rect x="40" y="102" width="270" height="60" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="175" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">源智能体会话（Session A）</text>
+<text x="175" y="140" text-anchor="middle" font-size="10" fill="#64748b">用户正文 + 智能体结论 + 工具调用/结果 + 审批载荷</text>
+<text x="175" y="155" text-anchor="middle" font-size="9.5" fill="#64748b">（原始页码若仅在工具返回值里会被剔除）</text>
+
+<line x1="175" y1="162" x2="175" y2="186" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Filter Box -->
+<rect x="40" y="190" width="270" height="106" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="175" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">HandoffAgentExecutor 过滤闸口</text>
+
+<rect x="52" y="220" width="120" height="64" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1"/>
+<text x="112" y="238" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">保留并广播</text>
+<text x="112" y="255" text-anchor="middle" font-size="9.5" fill="#3e4753">用户文本/URI/文件</text>
+<text x="112" y="272" text-anchor="middle" font-size="9.5" fill="#3e4753">智能体纯文本结论</text>
+
+<rect x="180" y="220" width="118" height="64" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1"/>
+<text x="239" y="238" text-anchor="middle" font-size="10" font-weight="600" fill="#c84b31">转发前剔除</text>
+<text x="239" y="255" text-anchor="middle" font-size="9.5" fill="#3e4753">函数调用与返回值</text>
+<text x="239" y="272" text-anchor="middle" font-size="9.5" fill="#3e4753">交接工具与审批载荷</text>
+
+<line x1="175" y1="296" x2="175" y2="320" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="40" y="324" width="270" height="54" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="175" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">接收方独立会话（Session B）</text>
+<text x="175" y="365" text-anchor="middle" font-size="10" fill="#3e4753">拿到干净对话语义，不受上游内部工具机制干扰</text>
+
+<!-- Right Panel: Local Context + 5 Object Separation -->
+<rect x="342" y="48" width="314" height="346" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="356" y="70" font-size="12" font-weight="600" fill="#1f2937">本地运行上下文与五类对象彻底分离</text>
+
+<!-- Local Context banner -->
+<rect x="356" y="84" width="286" height="62" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.2" stroke-dasharray="4 2"/>
+<text x="368" y="103" font-size="11" font-weight="600" fill="#1d5494">本地运行上下文（RunContextWrapper · 不发给 LLM）</text>
+<text x="368" y="120" font-size="9.5" fill="#3e4753">存身份/日志/依赖，借 is_enabled 与 tool_filter 控可见性</text>
+<text x="368" y="136" font-size="9.5" fill="#c84b31">红线：可见性不等于授权，工具与 on_handoff 须做硬校验</text>
+
+<!-- 5 Objects Stack -->
+<rect x="356" y="158" width="286" height="40" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="368" y="175" font-size="10.5" font-weight="600" fill="#1d5494">1. Context（单次调用视图）</text>
+<text x="368" y="191" font-size="9.5" fill="#3e4753">持续重建，不作事实源；可用 context: fork 隔离探索</text>
+
+<rect x="356" y="204" width="286" height="40" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="368" y="221" font-size="10.5" font-weight="600" fill="#1f2937">2. State（任务级强一致状态）</text>
+<text x="368" y="237" font-size="9.5" fill="#64748b">Session/Plan/Checkpoint 持久化在上下文之外防篡改</text>
+
+<rect x="356" y="250" width="286" height="40" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="368" y="267" font-size="10.5" font-weight="600" fill="#1f2937">3. Memory（跨会话交互经验）</text>
+<text x="368" y="283" font-size="9.5" fill="#64748b">运行期写入，须设写入门槛、更新与遗忘治理机制</text>
+
+<rect x="356" y="296" width="286" height="40" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="368" y="313" font-size="10.5" font-weight="600" fill="#1f2937">4. Knowledge（组织外部知识）</text>
+<text x="368" y="329" font-size="9.5" fill="#64748b">RAG 索引与业务文档，对齐源权限，忌与 Memory 混库</text>
+
+<rect x="356" y="342" width="286" height="40" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="368" y="359" font-size="10.5" font-weight="600" fill="#1f2937">5. Skill（版本化方法资产）</text>
+<text x="368" y="375" font-size="9.5" fill="#64748b">说明、脚本、模板与清单，独立发布复用与回滚</text>
+</svg>

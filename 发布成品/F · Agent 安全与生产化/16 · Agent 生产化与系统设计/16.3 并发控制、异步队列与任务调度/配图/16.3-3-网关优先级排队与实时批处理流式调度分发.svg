@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">网关优先级排队与实时批处理流式调度分发</title>
+<desc id="d">展示 AI 网关校验客户端合规参数后，将高优交互请求直通实时与流式持久连接并保会话粘性，将低优大批量任务转入事件队列由后台计算工作器错峰重放。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">网关优先级排队与实时/流式/批处理并发调度</text>
+
+<!-- Left: Mixed Traffic -->
+<rect x="24" y="58" width="130" height="72" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="89" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">高优实时交互</text>
+<text x="89" y="100" text-anchor="middle" font-size="9.5" fill="#3e4753">读者在线查诗对话</text>
+<text x="89" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">低延迟 · 流式 SSE</text>
+
+<rect x="24" y="148" width="130" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="89" y="171" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">连续事件流</text>
+<text x="89" y="190" text-anchor="middle" font-size="9.5" fill="#64748b">实时爬虫与异常监测</text>
+<text x="89" y="206" text-anchor="middle" font-size="9.5" fill="#64748b">近实时连续推理</text>
+
+<rect x="24" y="238" width="130" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="89" y="261" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">低优大批量任务</text>
+<text x="89" y="280" text-anchor="middle" font-size="9.5" fill="#64748b">五千条全唐诗批校</text>
+<text x="89" y="296" text-anchor="middle" font-size="9.5" fill="#64748b">可容忍异步错峰</text>
+
+<!-- Arrows to Gateway -->
+<line x1="154" y1="94" x2="188" y2="144" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<line x1="154" y1="184" x2="188" y2="184" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<line x1="154" y1="274" x2="188" y2="224" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+
+<!-- Center: AI Gateway Scheduler -->
+<rect x="190" y="70" width="174" height="224" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="277" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">AI 网关并发调度层</text>
+
+<rect x="204" y="108" width="146" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="277" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">客户端合规校验</text>
+<text x="277" y="145" text-anchor="middle" font-size="9" fill="#64748b">控 max_completion_tokens</text>
+
+<rect x="204" y="166" width="146" height="52" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="277" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">持久连接与会话粘性</text>
+<text x="277" y="203" text-anchor="middle" font-size="9" fill="#64748b">流式不缓冲不早断 · 同会话同机</text>
+
+<rect x="204" y="228" width="146" height="52" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="277" y="248" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">就近路由与优先级分流</text>
+<text x="277" y="265" text-anchor="middle" font-size="9" fill="#64748b">弹性扩缩防自身成瓶颈</text>
+
+<!-- Right Top: Real-time & Streaming Models -->
+<line x1="364" y1="120" x2="424" y2="104" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+<text x="394" y="99" text-anchor="middle" font-size="9.5" fill="#1d5494">高优直通</text>
+
+<rect x="426" y="58" width="230" height="86" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="541" y="81" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">实时 &amp; 流式模型集群（就近区域）</text>
+<text x="541" y="101" text-anchor="middle" font-size="10" fill="#3e4753">同区域主实例 + 跨区域备份终结点</text>
+<text x="541" y="119" text-anchor="middle" font-size="9.5" fill="#64748b">高性能低延迟算力 + 缓存保障交互体验</text>
+<text x="541" y="135" text-anchor="middle" font-size="9.5" fill="#64748b">流式长连接持续推送首字响应</text>
+
+<!-- Right Bottom: Batch Queue & Off-peak Replay -->
+<line x1="364" y1="242" x2="424" y2="242" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-g)"/>
+<text x="394" y="232" text-anchor="middle" font-size="9.5" fill="#64748b">低优入队</text>
+
+<rect x="426" y="178" width="230" height="116" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="541" y="199" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">异步批处理错峰重放回路</text>
+
+<rect x="440" y="210" width="94" height="70" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="487" y="232" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">事件中心队列</text>
+<text x="487" y="250" text-anchor="middle" font-size="9" fill="#64748b">暂存低优批任务</text>
+<text x="487" y="266" text-anchor="middle" font-size="9" fill="#64748b">避开日间高峰</text>
+
+<line x1="534" y1="245" x2="554" y2="245" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="556" y="210" width="88" height="70" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="600" y="232" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">计算工作器</text>
+<text x="600" y="250" text-anchor="middle" font-size="9" fill="#64748b">低谷拉取任务</text>
+<text x="600" y="266" text-anchor="middle" font-size="9" fill="#64748b">回传网关重放</text>
+
+<!-- Replay arrow back to Gateway -->
+<path d="M600 280 L600 326 L277 326 L277 296" fill="none" stroke="#3b82d6" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-b)"/>
+<text x="438" y="320" text-anchor="middle" font-size="9.5" fill="#1d5494">利用率低谷时重放批处理请求至网关</text>
+
+<!-- Bottom Guard Note -->
+<rect x="24" y="344" width="632" height="32" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="340" y="364" text-anchor="middle" font-size="10" fill="#64748b">架构权衡底线：若网关引入额外延迟或流式兼容问题导致无法达成性能目标，则不应强加网关层</text>
+</svg>

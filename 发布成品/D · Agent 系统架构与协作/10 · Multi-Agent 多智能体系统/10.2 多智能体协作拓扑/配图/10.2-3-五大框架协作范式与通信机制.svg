@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">五大代表性多智能体框架的通信机制与架构分层对比</title>
+<desc id="d">横向排列 AutoGen、CrewAI、MetaGPT、ChatDev 与 BeeAI 五大开源框架，对比它们各自押注的核心协作抽象、通信协议与典型取舍。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">五大代表性框架横评：通信约定决定了架构性格</text>
+
+<!-- Row headers on left -->
+<rect x="24" y="54" width="84" height="46" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="66" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">框架名称</text>
+
+<rect x="24" y="108" width="84" height="72" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="66" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">架构分层</text>
+
+<rect x="24" y="188" width="84" height="82" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="66" y="233" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">通信机制</text>
+
+<rect x="24" y="278" width="84" height="88" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="66" y="326" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">核心取舍</text>
+
+<!-- Col 1: AutoGen (x=116, w=102) -->
+<rect x="116" y="54" width="102" height="46" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="167" y="75" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">AutoGen</text>
+<text x="167" y="91" text-anchor="middle" font-size="9.5" fill="#3e4753">微软 / AG2 分支</text>
+
+<rect x="116" y="108" width="102" height="72" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="167" y="128" text-anchor="middle" font-size="10" fill="#1f2937">Core 运行时</text>
+<text x="167" y="146" text-anchor="middle" font-size="10" fill="#1f2937">AgentChat 模板</text>
+<text x="167" y="164" text-anchor="middle" font-size="10" fill="#64748b">Extensions 扩展</text>
+
+<rect x="116" y="188" width="102" height="82" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="167" y="212" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">事件驱动消息</text>
+<text x="167" y="232" text-anchor="middle" font-size="9.5" fill="#3e4753">事件触发唤醒</text>
+<text x="167" y="250" text-anchor="middle" font-size="9.5" fill="#64748b">Assistant+Proxy</text>
+
+<rect x="116" y="278" width="102" height="88" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="167" y="302" text-anchor="middle" font-size="9.5" fill="#3e4753">本地与分布式</text>
+<text x="167" y="320" text-anchor="middle" font-size="9.5" fill="#3e4753">运行时彻底解耦</text>
+<text x="167" y="340" text-anchor="middle" font-size="9.5" fill="#64748b">快速原型友好</text>
+
+<!-- Col 2: CrewAI (x=226, w=102) -->
+<rect x="226" y="54" width="102" height="46" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="277" y="75" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">CrewAI</text>
+<text x="277" y="91" text-anchor="middle" font-size="9.5" fill="#3e4753">角色团队编排</text>
+
+<rect x="226" y="108" width="102" height="72" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="277" y="128" text-anchor="middle" font-size="10" fill="#1f2937">Agent / Tool</text>
+<text x="277" y="146" text-anchor="middle" font-size="10" fill="#1f2937">Task / Process</text>
+<text x="277" y="164" text-anchor="middle" font-size="10" fill="#64748b">Crew 团队封装</text>
+
+<rect x="226" y="188" width="102" height="82" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="277" y="212" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">任务上下文链</text>
+<text x="277" y="232" text-anchor="middle" font-size="9.5" fill="#3e4753">顺序 / 分层经理</text>
+<text x="277" y="250" text-anchor="middle" font-size="9.5" fill="#64748b">支持异步等待</text>
+
+<rect x="226" y="278" width="102" height="88" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="277" y="302" text-anchor="middle" font-size="9.5" fill="#3e4753">角色/目标/背景</text>
+<text x="277" y="320" text-anchor="middle" font-size="9.5" fill="#3e4753">建模门槛低</text>
+<text x="277" y="340" text-anchor="middle" font-size="9.5" fill="#64748b">兼容多模型生态</text>
+
+<!-- Col 3: MetaGPT (x=336, w=102) -->
+<rect x="336" y="54" width="102" height="46" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="387" y="75" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">MetaGPT</text>
+<text x="387" y="91" text-anchor="middle" font-size="9.5" fill="#3e4753">SOP 装配线</text>
+
+<rect x="336" y="108" width="102" height="72" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="387" y="128" text-anchor="middle" font-size="10" fill="#1f2937">PM / 架构师</text>
+<text x="387" y="146" text-anchor="middle" font-size="10" fill="#1f2937">工程师 / QA</text>
+<text x="387" y="164" text-anchor="middle" font-size="10" fill="#64748b">SOP 编码提示</text>
+
+<rect x="336" y="188" width="102" height="82" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="387" y="212" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">全局消息池</text>
+<text x="387" y="232" text-anchor="middle" font-size="9.5" fill="#3e4753">发布-订阅拉取</text>
+<text x="387" y="250" text-anchor="middle" font-size="9.5" fill="#64748b">文档/图表交接</text>
+
+<rect x="336" y="278" width="102" height="88" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="387" y="302" text-anchor="middle" font-size="9.5" fill="#3e4753">严控自然语言</text>
+<text x="387" y="320" text-anchor="middle" font-size="9.5" fill="#3e4753">闲聊幻觉</text>
+<text x="387" y="340" text-anchor="middle" font-size="9.5" fill="#64748b">单测反馈≤3次</text>
+
+<!-- Col 4: ChatDev (x=446, w=102) -->
+<rect x="446" y="54" width="102" height="46" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="497" y="75" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">ChatDev</text>
+<text x="497" y="91" text-anchor="middle" font-size="9.5" fill="#3e4753">双人研讨+图扩展</text>
+
+<rect x="446" y="108" width="102" height="72" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="497" y="128" text-anchor="middle" font-size="10" fill="#1f2937">瀑布三阶段拆分</text>
+<text x="497" y="146" text-anchor="middle" font-size="10" fill="#1f2937">初始提示锚定</text>
+<text x="497" y="164" text-anchor="middle" font-size="10" fill="#64748b">MacNet 无环图</text>
+
+<rect x="446" y="188" width="102" height="82" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="497" y="212" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">ChatChain 对话</text>
+<text x="497" y="232" text-anchor="middle" font-size="9.5" fill="#3e4753">指导者-辅导者</text>
+<text x="497" y="250" text-anchor="middle" font-size="9.5" fill="#64748b">反问去幻觉</text>
+
+<rect x="446" y="278" width="102" height="88" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="497" y="302" text-anchor="middle" font-size="9.5" fill="#3e4753">简化网状拓扑</text>
+<text x="497" y="320" text-anchor="middle" font-size="9.5" fill="#3e4753">自然语言+代码</text>
+<text x="497" y="340" text-anchor="middle" font-size="9.5" fill="#64748b">千级节点对数增</text>
+
+<!-- Col 5: BeeAI (x=556, w=100) -->
+<rect x="556" y="54" width="100" height="46" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="606" y="75" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">BeeAI</text>
+<text x="606" y="91" text-anchor="middle" font-size="9.5" fill="#3e4753">跨框架工作区</text>
+
+<rect x="556" y="108" width="100" height="72" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="606" y="128" text-anchor="middle" font-size="10" fill="#1f2937">容器化 Agent</text>
+<text x="606" y="146" text-anchor="middle" font-size="10" fill="#1f2937">BeeAI 服务器</text>
+<text x="606" y="164" text-anchor="middle" font-size="10" fill="#64748b">CLI/UI + Phoenix</text>
+
+<rect x="556" y="188" width="100" height="82" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="606" y="212" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">ACP 标准协议</text>
+<text x="606" y="232" text-anchor="middle" font-size="9.5" fill="#3e4753">跨生态统一路由</text>
+<text x="606" y="250" text-anchor="middle" font-size="9.5" fill="#64748b">集中发现目录</text>
+
+<rect x="556" y="278" width="100" height="88" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="606" y="302" text-anchor="middle" font-size="9.5" fill="#3e4753">本地优先护隐私</text>
+<text x="606" y="320" text-anchor="middle" font-size="9.5" fill="#3e4753">打破框架孤岛</text>
+<text x="606" y="340" text-anchor="middle" font-size="9.5" fill="#64748b">状态序列化续跑</text>
+</svg>

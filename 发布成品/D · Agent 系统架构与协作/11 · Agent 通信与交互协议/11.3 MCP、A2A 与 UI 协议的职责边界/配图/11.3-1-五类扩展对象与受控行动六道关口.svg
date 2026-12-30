@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="t d">
+<title id="t">五类扩展对象与受控行动六道关口</title>
+<desc id="d">上半部分按是否具备独立 Agent Loop 区分 Tool、MCP Server、Skill、Subagent 与 Remote Agent 五类扩展对象；下半部分展示一次受控行动必须经过的六道安全关口。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="400" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">五类智能体扩展对象边界与受控行动六道安全关口</text>
+
+<!-- Upper Left: No Independent Loop -->
+<rect x="24" y="48" width="380" height="196" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12" font-weight="600" fill="#475569">无独立 Agent Loop（由当前主循环掌控决策）</text>
+
+<rect x="38" y="84" width="112" height="146" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="94" y="106" font-size="11.5" font-weight="600" fill="#1f2937" text-anchor="middle">Tool</text>
+<text x="94" y="123" font-size="9.5" fill="#64748b" text-anchor="middle">Function Calling</text>
+<line x1="48" y1="133" x2="140" y2="133" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48" y="152" font-size="10" fill="#3e4753">单个确定性动作</text>
+<text x="48" y="170" font-size="10" fill="#64748b">短时立即返回</text>
+<text x="48" y="188" font-size="10" fill="#64748b">调用方组合验收</text>
+<text x="48" y="214" font-size="9.5" fill="#1d5494">例：读本地目录</text>
+
+<rect x="158" y="84" width="114" height="146" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="215" y="106" font-size="11.5" font-weight="600" fill="#1d5494" text-anchor="middle">MCP Server</text>
+<text x="215" y="123" font-size="9.5" fill="#3e4753" text-anchor="middle">标准能力连接层</text>
+<line x1="168" y1="133" x2="262" y2="133" stroke="#bfdbfe" stroke-width="1"/>
+<text x="168" y="152" font-size="10" fill="#1f2937">跨 Host 复用</text>
+<text x="168" y="170" font-size="10" fill="#3e4753">工具/资源/提示</text>
+<text x="168" y="188" font-size="10" fill="#3e4753">Host 管选择授权</text>
+<text x="168" y="214" font-size="9.5" fill="#1d5494">例：典故检索库</text>
+
+<rect x="280" y="84" width="112" height="146" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="336" y="106" font-size="11.5" font-weight="600" fill="#1f2937" text-anchor="middle">Skill</text>
+<text x="336" y="123" font-size="9.5" fill="#64748b" text-anchor="middle">按需加载方法包</text>
+<line x1="290" y1="133" x2="382" y2="133" stroke="#e2e8f0" stroke-width="1"/>
+<text x="290" y="152" font-size="10" fill="#3e4753">流程与参考规范</text>
+<text x="290" y="170" font-size="10" fill="#64748b">载入上下文指导</text>
+<text x="290" y="188" font-size="10" fill="#64748b">主循环保有责任</text>
+<text x="290" y="214" font-size="9.5" fill="#1d5494">例：异文校勘规</text>
+
+<!-- Upper Right: Independent Loop -->
+<rect x="418" y="48" width="238" height="196" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="432" y="70" font-size="12" font-weight="600" fill="#1d5494">有独立 Agent Loop（自主多步规划）</text>
+
+<rect x="430" y="84" width="102" height="146" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="481" y="106" font-size="11.5" font-weight="600" fill="#1f2937" text-anchor="middle">Subagent</text>
+<text x="481" y="123" font-size="9.5" fill="#64748b" text-anchor="middle">同平台内委派</text>
+<line x1="440" y1="133" x2="522" y2="133" stroke="#e2e8f0" stroke-width="1"/>
+<text x="438" y="152" font-size="10" fill="#3e4753">有边界子任务</text>
+<text x="438" y="170" font-size="10" fill="#64748b">父子状态直连</text>
+<text x="438" y="188" font-size="10" fill="#64748b">父级担总责</text>
+<text x="438" y="214" font-size="9.5" fill="#1d5494">平台原生编排</text>
+
+<rect x="542" y="84" width="102" height="146" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="593" y="106" font-size="11" font-weight="600" fill="#1d5494" text-anchor="middle">Remote Agent</text>
+<text x="593" y="123" font-size="9.5" fill="#3e4753" text-anchor="middle">A2A / ACP 委派</text>
+<line x1="552" y1="133" x2="634" y2="133" stroke="#bfdbfe" stroke-width="1"/>
+<text x="550" y="152" font-size="10" fill="#1f2937">独立部署治理</text>
+<text x="550" y="170" font-size="10" fill="#3e4753">异步状态工件</text>
+<text x="550" y="188" font-size="10" fill="#3e4753">委派方须验收</text>
+<text x="550" y="214" font-size="9.5" fill="#1d5494">例：外部馆藏</text>
+
+<!-- Bottom Panel: 6-Stage Controlled Action Pipeline -->
+<rect x="24" y="260" width="632" height="122" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="282" font-size="12" font-weight="600" fill="#1f2937">受控行动六道关口（横跨 Tool / Protocol / Environment，协议不能代替安全兜底）</text>
+
+<!-- 6 stages evenly spaced -->
+<rect x="38" y="298" width="90" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="83" y="319" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="middle">1. 能力选择</text>
+<text x="83" y="336" font-size="9.5" fill="#64748b" text-anchor="middle">模型提出意图</text>
+
+<rect x="141" y="298" width="90" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="186" y="319" font-size="10.5" font-weight="600" fill="#1d5494" text-anchor="middle">2. 身份鉴权</text>
+<text x="186" y="336" font-size="9.5" fill="#3e4753" text-anchor="middle">发现 ≠ 授权</text>
+
+<rect x="244" y="298" width="90" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="289" y="319" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="middle">3. 参数校验</text>
+<text x="289" y="336" font-size="9.5" fill="#64748b" text-anchor="middle">Schema 与意图</text>
+
+<rect x="347" y="298" width="90" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="392" y="319" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="middle">4. 隔离执行</text>
+<text x="392" y="336" font-size="9.5" fill="#64748b" text-anchor="middle">Sandbox 控半径</text>
+
+<rect x="450" y="298" width="90" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="495" y="319" font-size="10.5" font-weight="600" fill="#1d5494" text-anchor="middle">5. 结果验收</text>
+<text x="495" y="336" font-size="9.5" fill="#3e4753" text-anchor="middle">外部返回审查</text>
+
+<rect x="553" y="298" width="90" height="50" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="598" y="319" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="middle">6. 状态审计</text>
+<text x="598" y="336" font-size="9.5" fill="#64748b" text-anchor="middle">落盘可追溯</text>
+
+<line x1="128" y1="323" x2="139" y2="323" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="231" y1="323" x2="242" y2="323" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="334" y1="323" x2="345" y2="323" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="437" y1="323" x2="448" y2="323" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="540" y1="323" x2="551" y2="323" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<text x="38" y="369" font-size="10" fill="#c84b31">警示：缺任意一环都会把模型建议直接变成生产事实；不可把固定 API 硬包成 Agent，也不可把远程 Agent 当同步 Tool。</text>
+</svg>

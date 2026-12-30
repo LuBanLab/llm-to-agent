@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 385" role="img" aria-labelledby="t d">
+<title id="t">从端到端 Task Trace 到 Harness Patch 的演进闭环</title>
+<desc id="d">展示从线上 Task Trace 与业务 Outcome 出发，经失败聚类、根因诊断、最小针对性 Harness Patch、三类回归验证与发布门禁产出新版本的演进闭环，并与单次完成门禁 Verifier 形成对照。</desc>
+<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="385" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">从 Task Trace 到 Harness Patch 的受控演进闭环</text>
+
+<!-- Main Evolution Loop Box -->
+<rect x="24" y="48" width="632" height="216" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="68" font-size="11.5" font-weight="600" fill="#475569">Evaluation Harness 驱动跨版本改进（禁止单条报错直接塞 Prompt）</text>
+
+<!-- Row 1: Trace -> Cluster -> Diagnosis -->
+<rect x="40" y="80" width="174" height="64" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="127" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">1. Task Trace + Outcome</text>
+<text x="127" y="120" text-anchor="middle" font-size="10.5" fill="#64748b">因果链：版本 / Context / Action</text>
+<text x="127" y="135" text-anchor="middle" font-size="10" fill="#64748b">关联单步、轨迹与最终结果</text>
+
+<line x1="214" y1="112" x2="246" y2="112" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="248" y="80" width="174" height="64" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="335" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">2. Failure Cluster</text>
+<text x="335" y="120" text-anchor="middle" font-size="10.5" fill="#64748b">按症状与根因聚合样本</text>
+<text x="335" y="135" text-anchor="middle" font-size="10" fill="#64748b">例：草稿同意误判为刊行授权</text>
+
+<line x1="422" y1="112" x2="454" y2="112" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="456" y="80" width="184" height="64" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="548" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">3. 根因诊断 Diagnosis</text>
+<text x="548" y="120" text-anchor="middle" font-size="10.5" fill="#3e4753">定位到具体故障层：</text>
+<text x="548" y="135" text-anchor="middle" font-size="10" fill="#3e4753">Context / Tool / Policy / Loop / Env</text>
+
+<!-- Down arrow -->
+<line x1="548" y1="144" x2="548" y2="176" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<!-- Row 2 (right to left): Harness Patch -> Regression -> Release Gate -->
+<rect x="456" y="178" width="184" height="66" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="548" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">4. Harness Patch</text>
+<text x="548" y="218" text-anchor="middle" font-size="10.5" fill="#3e4753">最小针对性变更（拆 Action、</text>
+<text x="548" y="234" text-anchor="middle" font-size="10" fill="#3e4753">强校验审批类型与对象版本）</text>
+
+<line x1="456" y1="211" x2="424" y2="211" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="248" y="178" width="174" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="335" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">5. 三类回归集验证</text>
+<text x="335" y="218" text-anchor="middle" font-size="10.5" fill="#64748b">原失败 + 相邻正常 + 安全对抗</text>
+<text x="335" y="234" text-anchor="middle" font-size="10" fill="#64748b">固定模型、预算与评分口径</text>
+
+<line x1="248" y1="211" x2="216" y2="211" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="40" y="178" width="174" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="127" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">6. Release Gate 发布</text>
+<text x="127" y="218" text-anchor="middle" font-size="10.5" fill="#64748b">通过 → 灰度新版 Agent Release</text>
+<text x="127" y="234" text-anchor="middle" font-size="10" fill="#c84b31">不通过 → 退回修订，禁止上线</text>
+
+<!-- Loop back from Release Gate to Trace -->
+<line x1="127" y1="178" x2="127" y2="146" stroke="#3b82d6" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ab)"/>
+<text x="172" y="166" text-anchor="middle" font-size="10" fill="#1d5494">新版产生新 Trace</text>
+
+<!-- Bottom Comparison Strip: Agent Harness vs Evaluation Harness -->
+<rect x="24" y="280" width="308" height="88" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="302" font-size="12" font-weight="600" fill="#1f2937">Agent Harness（单次任务执行与 Verifier 门禁）</text>
+<text x="38" y="322" font-size="10.5" fill="#64748b">· 运行在线上或测试环境，聚焦单次任务可交付底线</text>
+<text x="38" y="340" font-size="10.5" fill="#64748b">· 产出轨迹、Artifact、完成证据与业务 Outcome</text>
+<text x="38" y="357" font-size="10.5" fill="#64748b">· 不把昂贵的跨版本评估器直接塞进线上请求</text>
+
+<rect x="348" y="280" width="308" height="88" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="362" y="302" font-size="12" font-weight="600" fill="#1d5494">Evaluation Harness（多样本回放与版本对比）</text>
+<text x="362" y="322" font-size="10.5" fill="#3e4753">· 位于四种构建路径之上，统一尺子评判净提升</text>
+<text x="362" y="340" font-size="10.5" fill="#3e4753">· 同时衡量成功率、人工接管率、延迟、成本与安全</text>
+<text x="362" y="357" font-size="10.5" fill="#3e4753">· 模型升级后复查旧脚手架，清理已过时的补偿规则</text>
+</svg>

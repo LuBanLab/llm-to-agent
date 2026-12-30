@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="t3 d3">
+  <title id="t3">原生引用三格式与 RAG 三元组诊断架构</title>
+  <desc id="d3">上半部分展示原生引用机制支持的纯文本字符索引、PDF页码与自定义块索引三种定位格式及零输出词元特性，下半部分展示 RAG 三元组定位检索、生成与端到端故障的映射关系。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+      .title { font-size: 15px; font-weight: 600; fill: #1f2937; }
+      .sub { font-size: 12px; font-weight: 600; fill: #1f2937; }
+      .sub-b { font-size: 12px; font-weight: 600; fill: #1d5494; }
+      .body { font-size: 11px; fill: #3e4753; }
+      .muted { font-size: 10.5px; fill: #64748b; }
+      .mono { font-size: 10px; fill: #1d5494; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <marker id="arr-b3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#3b82d6"/>
+    </marker>
+    <marker id="arr-g3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
+  <text x="24" y="30" class="title">原生引用坐标体系与 RAG 三元组故障归因</text>
+  <text x="24" y="48" class="muted">生成阶段用原生指针锁死出处，排查阶段沿三条边定位检索、忠实度或相关性问题</text>
+
+  <!-- Upper Zone: Native Citations -->
+  <rect x="24" y="64" width="632" height="148" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="38" y="84" class="sub-b">一、原生引用机制（citations.enabled=true）：服务端自动解析位置指针，cited_text 不计输出词元</text>
+
+  <rect x="38" y="96" width="192" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="50" y="115" class="sub">纯文本文档</text>
+  <text x="50" y="133" class="mono">char_location</text>
+  <text x="50" y="150" class="muted">自动按句分块 · 0 起左闭右开</text>
+
+  <rect x="244" y="96" width="192" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="256" y="115" class="sub">PDF 文档（纯文本层）</text>
+  <text x="256" y="133" class="mono">page_location</text>
+  <text x="256" y="150" class="muted">1 起左闭右开 · 不含扫描图</text>
+
+  <rect x="450" y="96" width="192" height="72" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+  <text x="462" y="115" class="sub-b">自定义内容文档</text>
+  <text x="462" y="133" class="mono">content_block_location</text>
+  <text x="462" y="150" class="body">原样保留块粒度 · 0 起左闭右开</text>
+
+  <text x="38" y="196" class="muted">边界约束：不可与结构化输出（output_config.format）混用（返回 400）；提示缓存 cache_control 须挂在顶层文档块</text>
+
+  <!-- Lower Zone: RAG Triad + Retrieval Metrics -->
+  <rect x="24" y="226" width="632" height="154" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="38" y="246" class="sub">二、RAG 评估三元组与离线正负样本校验</text>
+
+  <!-- Left Triad Triangle -->
+  <rect x="136" y="260" width="96" height="32" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+  <text x="184" y="280" text-anchor="middle" class="sub-b">用户提问 Q</text>
+
+  <rect x="42" y="334" width="108" height="32" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="96" y="354" text-anchor="middle" class="sub">检索上下文 C</text>
+
+  <rect x="218" y="334" width="108" height="32" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="272" y="354" text-anchor="middle" class="sub">生成答案 A</text>
+
+  <!-- Triad edges -->
+  <line x1="158" y1="292" x2="108" y2="332" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b3)"/>
+  <line x1="210" y1="292" x2="260" y2="332" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-g3)"/>
+  <line x1="150" y1="350" x2="214" y2="350" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b3)"/>
+
+  <!-- Edge Labels -->
+  <text x="64" y="312" class="body">上下文相关性</text>
+  <text x="252" y="312" class="body">答案相关性</text>
+  <text x="184" y="344" text-anchor="middle" class="sub-b">忠实度</text>
+
+  <!-- Right Diagnostic Guide -->
+  <rect x="344" y="260" width="298" height="106" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="356" y="280" class="sub">故障分项定位与检索基线指标</text>
+  <text x="356" y="299" class="muted">• Q↔C 低分：修检索（Precision@K / Recall@K / MRR）</text>
+  <text x="356" y="317" class="muted">• C↔A 低分：抑幻觉（查引用指针与提示词边界）</text>
+  <text x="356" y="335" class="muted">• Q↔A 低分：补漏答（核对问题拆解与任务约束）</text>
+  <text x="356" y="354" class="muted">离线评测必含正样本（趋近 1）与无答案负样本（趋近 0）</text>
+</svg>

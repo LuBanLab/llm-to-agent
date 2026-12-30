@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">HumanEval 四部件任务结构与公开基准能力边界</title>
+<desc id="d">展示 HumanEval 164 道 Python 题由函数签名、文档字符串、函数体与单元测试构成，通过 pass@k 评估功能正确性，并标明公开基准的四类局限与内部验收衔接。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">HumanEval 164 题结构与公开基准的能力边界</text>
+
+<!-- Top: HumanEval 4-part flow -->
+<rect x="24" y="48" width="632" height="156" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="69" font-size="12" font-weight="600" fill="#475569">单道 HumanEval 任务的四个部件与功能正确性判分（pass@k）</text>
+
+<rect x="38" y="84" width="136" height="104" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="106" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. 函数签名</text>
+<text x="106" y="124" text-anchor="middle" font-size="9.5" fill="#3b82d6">entry_point</text>
+<text x="106" y="146" text-anchor="middle" font-size="10" fill="#64748b">规定函数名与参数</text>
+<text x="106" y="164" text-anchor="middle" font-size="10" fill="#64748b">明确接口契约</text>
+
+<line x1="174" y1="136" x2="192" y2="136" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="196" y="84" width="136" height="104" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="264" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">2. 文档字符串</text>
+<text x="264" y="124" text-anchor="middle" font-size="9.5" fill="#3b82d6">prompt</text>
+<text x="264" y="146" text-anchor="middle" font-size="10" fill="#64748b">自然语言需求说明</text>
+<text x="264" y="164" text-anchor="middle" font-size="10" fill="#64748b">含输入输出示例</text>
+
+<line x1="332" y1="136" x2="350" y2="136" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="354" y="84" width="136" height="104" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="422" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">3. 生成函数体</text>
+<text x="422" y="124" text-anchor="middle" font-size="9.5" fill="#1d5494">canonical_solution</text>
+<text x="422" y="146" text-anchor="middle" font-size="10" fill="#3e4753">模型生成 k 份候选</text>
+<text x="422" y="164" text-anchor="middle" font-size="10" fill="#3e4753">不拘字面写法</text>
+
+<line x1="490" y1="136" x2="508" y2="136" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="512" y="84" width="130" height="104" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="577" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">4. 单元测试</text>
+<text x="577" y="124" text-anchor="middle" font-size="9.5" fill="#1d5494">test → pass@k</text>
+<text x="577" y="146" text-anchor="middle" font-size="10" fill="#3e4753">k 份中至少 1 份</text>
+<text x="577" y="164" text-anchor="middle" font-size="10" fill="#3e4753">全过断言即得分</text>
+
+<!-- Bottom Left: 4 Limitations -->
+<rect x="24" y="224" width="388" height="148" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="38" y="246" font-size="12" font-weight="600" fill="#c84b31">公开代码基准的四类现实局限</text>
+
+<rect x="38" y="258" width="174" height="46" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="125" y="277" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">数据污染风险</text>
+<text x="125" y="294" text-anchor="middle" font-size="9.5" fill="#64748b">164 题公开易被背诵</text>
+
+<rect x="224" y="258" width="174" height="46" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="311" y="277" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">脱离真实复杂工程</text>
+<text x="311" y="294" text-anchor="middle" font-size="9.5" fill="#64748b">缺多系统 API 与旧代码库</text>
+
+<rect x="38" y="314" width="174" height="46" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="125" y="333" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">指标维度狭窄</text>
+<text x="125" y="350" text-anchor="middle" font-size="9.5" fill="#64748b">不测效率、规范与安全</text>
+
+<rect x="224" y="314" width="174" height="46" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="311" y="333" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">语言范围受限</text>
+<text x="311" y="350" text-anchor="middle" font-size="9.5" fill="#64748b">仅测 Python，需变体补足</text>
+
+<!-- Bottom Right: Engineering Escalation -->
+<line x1="412" y1="298" x2="436" y2="298" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="440" y="224" width="216" height="148" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="548" y="248" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">生产选型正确姿势</text>
+<line x1="456" y1="258" x2="640" y2="258" stroke="#bfdbfe" stroke-width="1"/>
+<text x="458" y="280" font-size="10.5" fill="#1f2937">1. 公开榜单仅作初筛标尺</text>
+<text x="458" y="302" font-size="10.5" fill="#1f2937">2. 仓库级任务参考 SWE-bench</text>
+<text x="458" y="324" font-size="10.5" fill="#1f2937">3. 叠加内部业务测试集</text>
+<text x="458" y="346" font-size="10.5" font-weight="600" fill="#1d5494">4. 保留人机回圈把关安全</text>
+</svg>

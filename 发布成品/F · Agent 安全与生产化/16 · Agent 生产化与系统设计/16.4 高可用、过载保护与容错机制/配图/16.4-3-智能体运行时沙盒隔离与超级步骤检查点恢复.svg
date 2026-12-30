@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">智能体运行时沙盒隔离与超级步骤检查点恢复</title>
+<desc id="d">展示五层沙盒最小权限隔离边界、按超级步骤结束持久化四类完整状态的检查点恢复机制，以及拦截重复登录与敏感刷取的操作级速率限制。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">智能体运行时三道容错防线：沙盒、检查点与操作限速</text>
+
+<!-- Top: Sandbox Isolation Boundary -->
+<rect x="24" y="44" width="632" height="114" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="64" font-size="12" font-weight="600" fill="#1f2937">防线一：五层沙盒隔离（最小权限约束 · 将故障与工具误用锁死在容器边界内）</text>
+
+<rect x="38" y="76" width="114" height="68" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="95" y="98" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">轻量级虚拟化</text>
+<text x="95" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">隔离内核与宿主机</text>
+<text x="95" y="132" text-anchor="middle" font-size="9.5" fill="#64748b">防代码执行逃逸</text>
+
+<rect x="160" y="76" width="114" height="68" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="217" y="98" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">容器安全配置</text>
+<text x="217" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">限制系统 API 调用</text>
+<text x="217" y="132" text-anchor="middle" font-size="9.5" fill="#64748b">压低计算与内存面</text>
+
+<rect x="282" y="76" width="116" height="68" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="340" y="98" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">MCP 网关网控</text>
+<text x="340" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">白名单出站网络</text>
+<text x="340" y="132" text-anchor="middle" font-size="9.5" fill="#64748b">阻断未授权外联</text>
+
+<rect x="406" y="76" width="114" height="68" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="463" y="98" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">文件系统策略</text>
+<text x="463" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">只读隔离核心库</text>
+<text x="463" y="132" text-anchor="middle" font-size="9.5" fill="#64748b">限定临时写目录</text>
+
+<rect x="528" y="76" width="114" height="68" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="585" y="98" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">网关规范执行</text>
+<text x="585" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">强校验入参边界</text>
+<text x="585" y="132" text-anchor="middle" font-size="9.5" fill="#64748b">防越权污染邻节点</text>
+
+<!-- Middle: Superstep Checkpoint Persistence & Recovery -->
+<rect x="24" y="172" width="632" height="148" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="38" y="192" font-size="12" font-weight="600" fill="#1d5494">防线二：超级步骤检查点持久化（防长任务崩溃返工 · 支撑暂停/恢复/跨实例迁移）</text>
+
+<rect x="38" y="206" width="112" height="48" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="94" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">超级步骤 1..4</text>
+<text x="94" y="243" text-anchor="middle" font-size="9.5" fill="#64748b">分卷检索与比对</text>
+
+<line x1="150" y1="230" x2="174" y2="230" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="176" y="206" width="118" height="48" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="235" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">超级步骤 5 结束</text>
+<text x="235" y="243" text-anchor="middle" font-size="9.5" fill="#3e4753">自动落盘检查点 #5</text>
+
+<line x1="294" y1="230" x2="320" y2="230" stroke="#c84b31" stroke-width="1.5" marker-end="url(#arr-r)"/>
+
+<rect x="322" y="206" width="136" height="48" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="390" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">步骤 6 容器宕机</text>
+<text x="390" y="243" text-anchor="middle" font-size="9.5" fill="#1f2937">内存状态丢失</text>
+
+<line x1="458" y1="230" x2="484" y2="230" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="486" y="206" width="156" height="48" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="564" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">新实例原地续跑步骤 6</text>
+<text x="564" y="243" text-anchor="middle" font-size="9.5" fill="#3e4753">加载检查点 #5 · 零进度损失</text>
+
+<!-- Checkpoint Snapshot Box below -->
+<rect x="38" y="268" width="604" height="40" rx="4" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="50" y="285" font-size="10.5" font-weight="600" fill="#1d5494">检查点捕获四类完整状态：</text>
+<text x="196" y="285" font-size="10" fill="#1f2937">① 全部执行器当前状态   ② 下一步待处理消息   ③ 待处理请求与响应   ④ 共享状态</text>
+<text x="50" y="301" font-size="9.5" fill="#64748b">同步满足合规审计定期状态留存与跨环境工作流平滑迁移需求</text>
+
+<!-- Recovery arrow from Checkpoint #5 to New Instance -->
+<line x1="235" y1="254" x2="235" y2="266" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+<line x1="564" y1="268" x2="564" y2="256" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<!-- Bottom: Action-level Rate Limiting -->
+<rect x="24" y="334" width="632" height="60" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="356" font-size="11.5" font-weight="600" fill="#1f2937">防线三：操作级速率限制（遏制异常循环高频滥用）</text>
+<text x="38" y="378" font-size="10" fill="#3e4753">为外部系统动作设频次上限，阻止智能体在异常循环中反复登录认证服务或高频访问敏感用户数据</text>
+</svg>

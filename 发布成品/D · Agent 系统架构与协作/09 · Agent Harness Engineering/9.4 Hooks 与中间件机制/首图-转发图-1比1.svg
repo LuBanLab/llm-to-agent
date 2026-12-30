@@ -1,6 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img">
-<title>Agent 的 Hooks 插在哪一步，才能拦住一次误操作？</title><desc>挂钩、中间件与拦截器的执行顺序</desc>
+<title>Hooks 怎么拦住一次误操作？</title><desc>八大拦截点、五类判决与洋葱中间件链</desc>
 <defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="720" height="720" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1.5"/><text x="56" y="77" data-max="900" font-size="28" fill="#1d5494" font-weight="600" text-anchor="start">从 LLM 到 Agent   /   9.4</text><path d="M56 108H664" fill="none" stroke="#c7d3e1" stroke-width="2"/><g transform="translate(236 425)"><path d="M28 102L117 25L219 83L171 185L28 102M117 25L171 185M28 102L219 83" fill="none" stroke="#c7d3e1" stroke-width="3"/><circle cx="28" cy="102" r="21" fill="#3b82d6"/><circle cx="28" cy="102" r="14" fill="white"/><circle cx="117" cy="25" r="21" fill="#17283e"/><circle cx="117" cy="25" r="14" fill="white"/><circle cx="219" cy="83" r="21" fill="#17283e"/><circle cx="219" cy="83" r="14" fill="white"/><circle cx="171" cy="185" r="21" fill="#17283e"/><circle cx="171" cy="185" r="14" fill="white"/><circle cx="140" cy="91" r="21" fill="#3b82d6"/><circle cx="140" cy="91" r="14" fill="white"/></g><text x="52" y="198" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">写入前检查</text><text x="52" y="291" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">输出前审核</text><text x="57" y="364" data-max="607" font-size="31" fill="#546780" font-weight="500" text-anchor="start">挂钩、中间件与拦截器的执行顺序</text>
+<rect x="0" y="0" width="720" height="720" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1.5"/>
+<text x="56" y="77" data-max="900" font-size="28" fill="#1d5494" font-weight="600" text-anchor="start">从 LLM 到 Agent   /   9.4</text>
+<path d="M56 108H664" fill="none" stroke="#c7d3e1" stroke-width="2"/>
+<g transform="translate(236 430)">
+  <circle cx="124" cy="104" r="84" fill="white" stroke="#546780" stroke-width="2"/>
+  <circle cx="124" cy="104" r="56" fill="#eaf3fc" stroke="#3b82d6" stroke-width="2.5"/>
+  <circle cx="124" cy="104" r="26" fill="#17283e"/>
+  <path d="M12 104H92" fill="none" stroke="#3b82d6" stroke-width="4" marker-end="url(#arr)"/>
+  <path d="M156 104H236" fill="none" stroke="#3b82d6" stroke-width="4" marker-end="url(#arr)"/>
+</g>
+<text x="52" y="198" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">Hooks 怎么拦住</text>
+<text x="52" y="291" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">一次越权误操作</text>
+<text x="57" y="364" data-max="607" font-size="31" fill="#546780" font-weight="500" text-anchor="start">八大拦截点、五类判决与洋葱中间件链</text>
 </svg>

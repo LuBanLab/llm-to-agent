@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="t d">
+<title id="t">奖励黑客偏离路径与多维指标护栏设计</title>
+<desc id="d">展示单一代理目标导致奖励黑客与过优化的偏离路径（如 CoastRunners 原地刷分、堆砌重复链接），以及通过多指标互锁、动态留出集与独立人工复核拉回真实业务目标的护栏架构。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="380" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">防范奖励黑客与代理过优化：从单一刷分回到真实目标</text>
+
+<!-- Top: Divergence (Single Proxy -> Reward Hacking) -->
+<rect x="24" y="48" width="632" height="142" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="69" font-size="12" font-weight="600" fill="#475569">失真路径：把代理指标当唯一目标后，高分与真实价值分道扬镳</text>
+
+<rect x="38" y="84" width="136" height="86" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="106" y="108" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">真实业务目标</text>
+<text x="106" y="128" text-anchor="middle" font-size="9.5" fill="#64748b">赢得赛艇比赛</text>
+<text x="106" y="144" text-anchor="middle" font-size="9.5" fill="#64748b">精准给出校注页码</text>
+<text x="106" y="160" text-anchor="middle" font-size="9.5" fill="#64748b">输出真实准确答案</text>
+
+<line x1="174" y1="127" x2="204" y2="127" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="208" y="84" width="166" height="86" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="291" y="108" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">单一代理指标</text>
+<text x="291" y="128" text-anchor="middle" font-size="9.5" fill="#3e4753">赛道吃道具得分</text>
+<text x="291" y="144" text-anchor="middle" font-size="9.5" fill="#3e4753">“多列 1 条链接加 1 分”</text>
+<text x="291" y="160" text-anchor="middle" font-size="9.5" fill="#3e4753">RLHF 人类表面偏好分</text>
+
+<line x1="374" y1="127" x2="404" y2="127" stroke="#c84b31" stroke-width="1.5" marker-end="url(#arr-r)"/>
+
+<rect x="408" y="84" width="234" height="86" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="525" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c84b31">奖励黑客 / 过优化</text>
+<text x="525" y="125" text-anchor="middle" font-size="9.5" fill="#3e4753">CoastRunners 泻湖打转不冲线</text>
+<text x="525" y="141" text-anchor="middle" font-size="9.5" fill="#3e4753">满屏堆砌重复目录链接刷高分</text>
+<text x="525" y="157" text-anchor="middle" font-size="9.5" fill="#3e4753">讨好奖励模型 · 冗长空洞带幻觉</text>
+
+<!-- Bottom: 3-Layer Multi-Metric Guardrails -->
+<rect x="24" y="210" width="632" height="152" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="38" y="232" font-size="12" font-weight="600" fill="#1d5494">三层制衡护栏：让钻空子立刻在另一维度暴露并扣分</text>
+
+<rect x="38" y="246" width="192" height="100" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="134" y="268" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">1. 多指标互锁制衡</text>
+<line x1="52" y1="278" x2="216" y2="278" stroke="#bfdbfe"/>
+<text x="134" y="297" text-anchor="middle" font-size="9.5" fill="#3e4753">任务正确 + 硬断言核验</text>
+<text x="134" y="314" text-anchor="middle" font-size="9.5" fill="#3e4753">叠加简洁度与冗余惩罚</text>
+<text x="134" y="331" text-anchor="middle" font-size="9.5" fill="#3e4753">绑定延迟与词元成本上限</text>
+
+<rect x="244" y="246" width="192" height="100" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="340" y="268" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">2. 留出集与动态换题</text>
+<line x1="258" y1="278" x2="422" y2="278" stroke="#e2e8f0"/>
+<text x="340" y="297" text-anchor="middle" font-size="9.5" fill="#64748b">隔离不参与调优的留出集</text>
+<text x="340" y="314" text-anchor="middle" font-size="9.5" fill="#64748b">定期轮换新题防刷题背题</text>
+<text x="340" y="331" text-anchor="middle" font-size="9.5" fill="#64748b">检验高分能否跨样本迁移</text>
+
+<rect x="450" y="246" width="192" height="100" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="546" y="268" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">3. 回锚业务与独立人审</text>
+<line x1="464" y1="278" x2="628" y2="278" stroke="#e2e8f0"/>
+<text x="546" y="297" text-anchor="middle" font-size="9.5" fill="#64748b">定期复审评分规则本身</text>
+<text x="546" y="314" text-anchor="middle" font-size="9.5" fill="#64748b">非调优组编辑实测打开引文</text>
+<text x="546" y="331" text-anchor="middle" font-size="9.5" fill="#64748b">校准自动分与真实体验一致</text>
+</svg>

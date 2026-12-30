@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">A2A 消息工件多模态部件与跨系统映射</title>
+<desc id="d">展示本地编辑助手通过 Harness 互操作边界关联 local_task_id 与 remote_task_id，区分对话消息与三类多模态部件工件，并对远端外部输入执行 Schema、权限与安全验收。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">跨系统任务标识映射、多模态工件结构与外部输入验收边界</text>
+
+<!-- Left: Local Client + Harness -->
+<rect x="24" y="48" width="188" height="318" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12" font-weight="600" fill="#1f2937">本地客户端（编辑助手）</text>
+
+<rect x="36" y="84" width="164" height="62" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="48" y="104" font-size="11.5" font-weight="600" fill="#1f2937">本地任务 L7</text>
+<text x="48" y="122" font-size="10" fill="#64748b">查底本 → 人工定稿 → 排版</text>
+<text x="48" y="137" font-size="10" fill="#64748b">仅发送最小必要上下文</text>
+
+<rect x="36" y="160" width="164" height="66" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="48" y="180" font-size="11.5" font-weight="600" fill="#1d5494">双端 ID 与契约映射</text>
+<text x="48" y="198" font-size="10" fill="#3e4753">local_task_id: L7</text>
+<text x="48" y="214" font-size="10" fill="#3e4753">↔ remote_task_id: R8819</text>
+
+<rect x="36" y="240" width="164" height="112" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="48" y="260" font-size="11.5" font-weight="600" fill="#c84b31">Harness 验收防线</text>
+<text x="48" y="278" font-size="10" fill="#3e4753">1. 视远端返回为非受信输入</text>
+<text x="48" y="295" font-size="10" fill="#3e4753">2. Schema / 权限 / 安全检查</text>
+<text x="48" y="312" font-size="10" fill="#3e4753">3. 书影打不开或页码错即拦截</text>
+<text x="48" y="329" font-size="10" fill="#c84b31">远端完成 ≠ 本地任务完成</text>
+
+<!-- Middle: Protocol Payload Structure -->
+<rect x="236" y="48" width="218" height="318" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="250" y="70" font-size="12" font-weight="600" fill="#1d5494">A2A 协议报文与载荷分层</text>
+
+<!-- Outbound request -->
+<rect x="248" y="84" width="194" height="52" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="260" y="103" font-size="11" font-weight="600" fill="#1f2937">委托请求（role: user）</text>
+<text x="260" y="121" font-size="10" fill="#64748b">目标 + 最小引用 + 数据使用策略</text>
+
+<!-- Message -->
+<rect x="248" y="150" width="194" height="60" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="260" y="169" font-size="11" font-weight="600" fill="#1f2937">Message（对话与追问）</text>
+<text x="260" y="187" font-size="10" fill="#64748b">role: agent · 状态更新/追问卷号</text>
+<text x="260" y="201" font-size="10" fill="#64748b">不与正式交付成品混为一谈</text>
+
+<!-- Artifact + 3 Parts -->
+<rect x="248" y="224" width="194" height="128" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="260" y="244" font-size="11" font-weight="600" fill="#1d5494">Artifact（增量交付工件）</text>
+
+<rect x="258" y="254" width="174" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="268" y="271" font-size="10" fill="#1f2937">TextPart：异文校勘文字说明</text>
+
+<rect x="258" y="286" width="174" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="268" y="303" font-size="10" fill="#1f2937">FilePart：甲本第 12 页高清书影</text>
+
+<rect x="258" y="318" width="174" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="268" y="335" font-size="10" fill="#1f2937">DataPart：结构化考证 JSON</text>
+
+<!-- Right: Remote Opaque Agent -->
+<rect x="478" y="48" width="178" height="318" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="492" y="70" font-size="12" font-weight="600" fill="#1f2937">远程服务器（馆藏助手）</text>
+
+<rect x="490" y="84" width="154" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="502" y="104" font-size="11.5" font-weight="600" fill="#1f2937">远程任务 R8819</text>
+<text x="502" y="122" font-size="10" fill="#64748b">独立维护状态与重试</text>
+
+<rect x="490" y="156" width="154" height="196" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="502" y="178" font-size="11" font-weight="600" fill="#475569">不透明私有实现区</text>
+<text x="502" y="200" font-size="10" fill="#64748b">• 内部检索与 OCR 流程</text>
+<text x="502" y="220" font-size="10" fill="#64748b">• 馆藏专属记忆与索引</text>
+<text x="502" y="240" font-size="10" fill="#64748b">• 专有模型与工具实现</text>
+<text x="502" y="274" font-size="10" fill="#1d5494">对外仅暴露标准契约</text>
+<text x="502" y="294" font-size="10" fill="#64748b">保护隐私与知识产权</text>
+
+<!-- Arrows between columns -->
+<line x1="212" y1="110" x2="245" y2="110" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<line x1="442" y1="110" x2="487" y2="110" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<line x1="487" y1="180" x2="445" y2="180" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<line x1="248" y1="180" x2="203" y2="180" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-g)"/>
+
+<line x1="487" y1="292" x2="445" y2="292" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<line x1="248" y1="292" x2="203" y2="292" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+</svg>

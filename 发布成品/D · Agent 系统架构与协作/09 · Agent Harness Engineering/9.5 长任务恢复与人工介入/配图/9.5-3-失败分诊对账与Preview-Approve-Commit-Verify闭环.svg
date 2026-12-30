@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 415" role="img" aria-labelledby="t d">
+<title id="t">失败分诊对账与 Preview-Approve-Commit-Verify 审批及运行时干预闭环</title>
+<desc id="d">上方展示取消或超时后缺失工具结果时的先查后重对账流程（复用业务幂等键或转人工对账）；下方展示三类身份与风险矩阵裁决、Preview-Approve-Commit-Verify 四步审批闭环，以及高优先级 Steering/Interrupt/Resume 运行时干预。</desc>
+<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="415" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">失败对账防重与 Preview–Approve–Commit–Verify 人工介入闭环</text>
+
+<!-- Top: Missing Tool Result / Ambiguous Failure Reconciliation -->
+<rect x="24" y="44" width="632" height="128" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="65" font-size="12" font-weight="600" fill="#1f2937">一、取消或超时后缺失工具结果：先查后重，绝不盲目二次提交</text>
+
+<rect x="38" y="78" width="136" height="76" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="106" y="99" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">有副作用动作超时</text>
+<text x="106" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">或取消后丢回执</text>
+<text x="106" y="131" text-anchor="middle" font-size="9.5" fill="#64748b">或返回无信息非零码</text>
+<text x="106" y="145" text-anchor="middle" font-size="9.5" fill="#c84b31">严禁直接重试</text>
+
+<line x1="174" y1="116" x2="198" y2="116" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="200" y="78" width="144" height="76" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="272" y="99" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">1. 查询外部系统终态</text>
+<text x="272" y="116" text-anchor="middle" font-size="9.5" fill="#3e4753">核实刊行/退款是否已生效</text>
+<text x="272" y="131" text-anchor="middle" font-size="9.5" fill="#3e4753">校验工作区与先前状态</text>
+<text x="272" y="145" text-anchor="middle" font-size="9.5" fill="#1d5494">确认无部分写入残余</text>
+
+<line x1="344" y1="98" x2="372" y2="98" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#ab)"/>
+<line x1="344" y1="136" x2="372" y2="136" stroke="#c84b31" stroke-width="1.4" marker-end="url(#ar)"/>
+
+<rect x="374" y="76" width="268" height="36" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="384" y="92" font-size="10.5" font-weight="600" fill="#1d5494">确认未执行且支持防重 → 复用原业务幂等键重试</text>
+<text x="384" y="106" font-size="9.5" fill="#64748b">新工具调用 ID 无法标识原业务单，切勿另起新键</text>
+
+<rect x="374" y="120" width="268" height="36" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.1"/>
+<text x="384" y="136" font-size="10.5" font-weight="600" fill="#c84b31">结果未知或不支持防重 → 立即停机转人工对账</text>
+<text x="384" y="150" font-size="9.5" fill="#64748b">同时禁止在恢复步骤中未经确认覆盖已有输出文件</text>
+
+<!-- Bottom: Policy Matrix + Preview-Approve-Commit-Verify + Steering -->
+<rect x="24" y="186" width="632" height="214" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="207" font-size="12" font-weight="600" fill="#1f2937">二、高影响动作四步闭环与运行时干预（Steering / Interrupt / Resume）</text>
+
+<!-- Policy input -->
+<rect x="38" y="218" width="604" height="30" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="340" y="237" text-anchor="middle" font-size="10.5" fill="#3e4753">三类身份（用户 + Agent 版本 + Runtime）× 资源 × 风险 × 可逆性 → <tspan font-weight="600" fill="#1d5494">ALLOW / DENY / ASK（三层 HITL：Plan / Action / Result）</tspan></text>
+
+<!-- 4-Step Flow -->
+<rect x="38" y="260" width="134" height="62" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="105" y="281" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">1. Preview</text>
+<text x="105" y="298" text-anchor="middle" font-size="9.5" fill="#64748b">生成差异与影响面</text>
+<text x="105" y="312" text-anchor="middle" font-size="9.5" fill="#64748b">明示是否不可回滚</text>
+
+<line x1="172" y1="291" x2="192" y2="291" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="194" y="260" width="136" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="262" y="281" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">2. Approve</text>
+<text x="262" y="298" text-anchor="middle" font-size="9.5" fill="#3e4753">绑定身份/范围/版本</text>
+<text x="262" y="312" text-anchor="middle" font-size="9.5" fill="#3e4753">后端二次确定性复核</text>
+
+<line x1="330" y1="291" x2="350" y2="291" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="352" y="260" width="134" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="419" y="281" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">3. Commit</text>
+<text x="419" y="298" text-anchor="middle" font-size="9.5" fill="#3e4753">持短时单次授权</text>
+<text x="419" y="312" text-anchor="middle" font-size="9.5" fill="#3e4753">携带幂等键执行</text>
+
+<line x1="486" y1="291" x2="506" y2="291" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#ab)"/>
+
+<rect x="508" y="260" width="134" height="62" rx="5" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="575" y="281" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">4. Verify</text>
+<text x="575" y="298" text-anchor="middle" font-size="9.5" fill="#64748b">查真实系统终态</text>
+<text x="575" y="312" text-anchor="middle" font-size="9.5" fill="#c84b31">失败→修复/补偿/上报</text>
+
+<!-- Runtime Steering / Interrupt / Resume Strip -->
+<rect x="38" y="336" width="604" height="50" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="50" y="356" font-size="11" font-weight="600" fill="#1d5494">运行时干预：Steering（安全点吸收高优事件） · Interrupt（取消可中断行动并禁新入队）</text>
+<text x="50" y="375" font-size="10" fill="#3e4753">Resume 前须先把新要求提交至权威 Task State，逐项重验 Plan/权限/子任务，再重建 Context（非简单追加聊天末尾）</text>
+</svg>

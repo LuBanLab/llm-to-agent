@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">智能体执行轨迹跨度父子树、GenAI 语义属性与 Baggage 传播</title>
+<desc id="d">展示古诗校勘会话中同一 Trace ID 下根跨度、规划模型跨度、MCP 书影工具跨度与综合生成跨度的父子关系，标出 GenAI 语义约定属性、参数写错成乙本的异常源头，以及跨跨度自动透传的 Baggage 业务标签。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">Agent 执行轨迹树：GenAI 语义属性与第一处偏差归因（示意）</text>
+
+<!-- Baggage Context Banner -->
+<rect x="24" y="46" width="632" height="36" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="38" y="68" font-size="11" font-weight="600" fill="#1d5494">Baggage 业务上下文自动透传全链路：</text>
+<text x="244" y="68" font-size="11" fill="#1f2937">user_tier=editor  ·  experiment_id=route_v2  ·  topic=泊船瓜洲</text>
+
+<!-- Level 0: Root Session Span -->
+<rect x="24" y="100" width="632" height="44" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="40" y="119" font-size="12" font-weight="600" fill="#1f2937">S0 根跨度：Agent 会话总入口（session.id: session-poetry-1202 · status: OK）</text>
+<text x="40" y="136" font-size="10.5" fill="#64748b">用户输入：“核对甲本《泊船瓜洲》‘春风又绿江南岸’异文注记”</text>
+
+<!-- Connectors down from S0 -->
+<line x1="128" y1="144" x2="128" y2="172" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Level 1 Left: LLM Plan Span (Error Origin!) -->
+<rect x="24" y="176" width="212" height="148" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+<text x="36" y="198" font-size="11.5" font-weight="600" fill="#c84b31">S1 模型规划（chat · OK）</text>
+<line x1="36" y1="206" x2="224" y2="206" stroke="#f5c2b8" stroke-width="1"/>
+<text x="36" y="224" font-size="10" fill="#3e4753">gen_ai.request.model: haiku-3.5</text>
+<text x="36" y="241" font-size="10" fill="#3e4753">usage: in 443 / out 76 / tot 519</text>
+<text x="36" y="258" font-size="10" fill="#3e4753">finish_reason: tool_use</text>
+<text x="36" y="276" font-size="10.5" font-weight="600" fill="#c84b31">第一处偏差（模型参数错）：</text>
+<text x="36" y="293" font-size="10" fill="#c84b31">lookup_edition(edition="乙本")</text>
+<text x="36" y="311" font-size="9.5" fill="#64748b">接口绿灯 1,505ms，语义已偏</text>
+
+<!-- Arrow S1 -> S2 -->
+<line x1="236" y1="250" x2="262" y2="250" stroke="#c84b31" stroke-width="1.5" marker-end="url(#arr-r)"/>
+
+<!-- Level 1 Mid: MCP Tool Span -->
+<rect x="266" y="176" width="188" height="148" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="278" y="198" font-size="11.5" font-weight="600" fill="#1f2937">S2 工具执行（MCP · OK）</text>
+<line x1="278" y1="206" x2="442" y2="206" stroke="#e2e8f0" stroke-width="1"/>
+<text x="278" y="224" font-size="10" fill="#3e4753">tool: lookup_edition</text>
+<text x="278" y="241" font-size="10" fill="#3e4753">入参：poem=泊船瓜洲</text>
+<text x="278" y="258" font-size="10" fill="#c84b31">      edition=乙本（上游传入）</text>
+<text x="278" y="276" font-size="10" fill="#3e4753">返回：乙本第 18 页释文</text>
+<text x="278" y="293" font-size="10" fill="#64748b">工具按入参准确返回，</text>
+<text x="278" y="311" font-size="10" fill="#64748b">排除检索库错绑嫌疑</text>
+
+<!-- Arrow S2 -> S3 -->
+<line x1="454" y1="250" x2="480" y2="250" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Level 1 Right: Final Synthesis Span -->
+<rect x="484" y="176" width="172" height="148" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="496" y="198" font-size="11.5" font-weight="600" fill="#1f2937">S3 最终综合（chat · OK）</text>
+<line x1="496" y1="206" x2="644" y2="206" stroke="#e2e8f0" stroke-width="1"/>
+<text x="496" y="224" font-size="10" fill="#3e4753">输入上下文：乙本释文</text>
+<text x="496" y="241" font-size="10" fill="#3e4753">finish_reason: end_turn</text>
+<text x="496" y="258" font-size="10" fill="#3e4753">终稿：引乙本答复读者</text>
+<text x="496" y="280" font-size="10" fill="#1d5494">结论：非末轮幻觉，</text>
+<text x="496" y="297" font-size="10" fill="#1d5494">须回溯修复 S1 提示</text>
+<text x="496" y="314" font-size="10" fill="#1d5494">或上游路由消息格式</text>
+
+<!-- Bottom takeaway -->
+<rect x="24" y="338" width="632" height="36" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="340" y="360" text-anchor="middle" font-size="11" fill="#3e4753">归因原则：同一 trace_id 下逐跳核对相邻跨度的入参与出参，在“首次出现偏差”的节点止步，避免盲改下游提示。</text>
+</svg>

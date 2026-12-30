@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">断线续传与审批 Steering 安全点调度</title>
+<desc id="d">左侧展示基于 Last-Event-ID 的游标续传、幂等去重与分级背压策略；右侧展示审批弹窗、二次确定性策略核验及运行中干预 Steering 发生竞态时的状态机安全点重算顺序。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#64748b"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">弱网断线续传与审批 / Steering 竞态安全点调度</text>
+
+<!-- Left Half: Reconnect & Backpressure -->
+<rect x="24" y="48" width="302" height="322" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12" font-weight="600" fill="#1f2937">一、断线续传、幂等与分级背压</text>
+
+<rect x="38" y="84" width="274" height="58" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="50" y="103" font-size="11" font-weight="600" fill="#1f2937">1. 持久化游标与重连补齐</text>
+<text x="50" y="121" font-size="10" fill="#64748b">每条事件单调递增 ID → 断线带 Last-Event-ID 续连</text>
+<text x="50" y="135" font-size="10" fill="#64748b">缺口调 List Events 补齐，按事件 ID 幂等去重</text>
+
+<rect x="38" y="156" width="274" height="62" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="50" y="175" font-size="11" font-weight="600" fill="#1f2937">2. 托管会话防 idle 误判</text>
+<text x="50" y="193" font-size="10" fill="#64748b">session.status_idle + requires_action 需读 event_ids</text>
+<text x="50" y="209" font-size="10" fill="#64748b">按类型回传 user.tool_confirmation / custom_tool_result</text>
+
+<rect x="38" y="232" width="132" height="122" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="48" y="252" font-size="10.5" font-weight="600" fill="#475569">可合并 / 采样</text>
+<text x="48" y="272" font-size="10" fill="#64748b">• Text 高频增量</text>
+<text x="48" y="290" font-size="10" fill="#64748b">• 细粒度工具日志</text>
+<text x="48" y="308" font-size="10" fill="#64748b">• 慢消费者可先拉</text>
+<text x="48" y="324" font-size="10" fill="#64748b">  最新状态快照</text>
+
+<rect x="180" y="232" width="132" height="122" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="190" y="252" font-size="10.5" font-weight="600" fill="#1d5494">严禁因背压丢弃</text>
+<text x="190" y="272" font-size="10" fill="#3e4753">• State 状态迁移</text>
+<text x="190" y="290" font-size="10" fill="#3e4753">• Approval 待审批</text>
+<text x="190" y="308" font-size="10" fill="#3e4753">• Artifact 成品</text>
+<text x="190" y="326" font-size="10" fill="#3e4753">• 终态与错误事件</text>
+
+<line x1="175" y1="142" x2="175" y2="154" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="175" y1="218" x2="175" y2="230" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Right Half: Approval vs Steering Race Condition -->
+<rect x="344" y="48" width="312" height="322" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="358" y="70" font-size="12" font-weight="600" fill="#1d5494">二、审批回调与运行中干预（Steering）竞态裁决</text>
+
+<rect x="358" y="84" width="136" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="368" y="103" font-size="10.5" font-weight="600" fill="#1f2937">待批写入回调</text>
+<text x="368" y="120" font-size="9.5" fill="#64748b">canUseTool 等待放行</text>
+<text x="368" y="134" font-size="9.5" fill="#64748b">关联 toolUseID</text>
+
+<rect x="506" y="84" width="136" height="58" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="516" y="103" font-size="10.5" font-weight="600" fill="#c84b31">高优先级 Steering</text>
+<text x="516" y="120" font-size="9.5" fill="#3e4753">“先只核首联”或取消</text>
+<text x="516" y="134" font-size="9.5" fill="#c84b31">不可仅拼入历史末尾</text>
+
+<rect x="358" y="160" width="284" height="62" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="370" y="180" font-size="11" font-weight="600" fill="#1d5494">状态机安全点统一裁决</text>
+<text x="370" y="198" font-size="10" fill="#3e4753">1. 新要求提交至 Task State，区分“已收取消”与“安全停止”</text>
+<text x="370" y="213" font-size="10" fill="#3e4753">2. 核查旧 Plan、待决审批与后台子任务是否仍有效</text>
+
+<rect x="358" y="238" width="284" height="54" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="370" y="257" font-size="11" font-weight="600" fill="#1f2937">后端确定性二次校验（Policy）</text>
+<text x="370" y="275" font-size="10" fill="#64748b">按身份、租户与资源版本复核，签发短时限定目标授权</text>
+
+<rect x="358" y="308" width="284" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="370" y="327" font-size="11" font-weight="600" fill="#1f2937">清理失效队列并重建上下文恢复执行</text>
+<text x="370" y="344" font-size="10" fill="#64748b">避免旧执行队列覆盖用户最新干预指令</text>
+
+<line x1="426" y1="142" x2="426" y2="158" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-g)"/>
+<line x1="574" y1="142" x2="574" y2="158" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<line x1="500" y1="222" x2="500" y2="236" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+<line x1="500" y1="292" x2="500" y2="306" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+</svg>

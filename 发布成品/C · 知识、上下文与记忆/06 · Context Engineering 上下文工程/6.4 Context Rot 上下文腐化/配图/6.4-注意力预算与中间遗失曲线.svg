@@ -1,6 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img">
-<title>同一依据放在不同位置的对照实验</title><desc>固定问题/同一份底本/同一句诗 只改位置/开头或中间/或移到末尾 比较结果/核对引用/统计答对次数</desc>
-<defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
-<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="960" height="482" rx="6" fill="white" stroke="none" stroke-width="1.5"/><text x="166" y="80" data-max="270" font-size="33" fill="#17283e" font-weight="600" text-anchor="middle">固定问题</text><rect x="37" y="142" width="258" height="194" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="166" y="225" data-max="236" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">同一份底本</text><text x="166" y="288" data-max="236" font-size="27" fill="#546780" font-weight="400" text-anchor="middle">同一句诗</text><path d="M298 239h48" fill="none" stroke="#3b82d6" stroke-width="3" marker-end="url(#arr)"/><path d="M166 350V396" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="166" cy="396" r="6" fill="#546780"/><text x="480" y="80" data-max="270" font-size="33" fill="#17283e" font-weight="600" text-anchor="middle">只改位置</text><rect x="351" y="142" width="258" height="194" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/><text x="480" y="225" data-max="236" font-size="31" fill="#1d5494" font-weight="600" text-anchor="middle">开头或中间</text><text x="480" y="288" data-max="236" font-size="27" fill="#546780" font-weight="400" text-anchor="middle">或移到末尾</text><path d="M612 239h48" fill="none" stroke="#3b82d6" stroke-width="3" marker-end="url(#arr)"/><path d="M480 350V396" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="480" cy="396" r="6" fill="#3b82d6"/><text x="794" y="80" data-max="270" font-size="33" fill="#17283e" font-weight="600" text-anchor="middle">比较结果</text><rect x="665" y="142" width="258" height="194" rx="6" fill="#f5f8fc" stroke="#c7d3e1" stroke-width="1.5"/><text x="794" y="225" data-max="236" font-size="31" fill="#17283e" font-weight="600" text-anchor="middle">核对引用</text><text x="794" y="288" data-max="236" font-size="27" fill="#546780" font-weight="400" text-anchor="middle">统计答对次数</text><path d="M794 350V396" fill="none" stroke="#c7d3e1" stroke-width="2"/><circle cx="794" cy="396" r="6" fill="#546780"/><path d="M166 396H794" fill="none" stroke="#c7d3e1" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="t d">
+<title id="t">注意力预算、中间遗失 U 形趋势与三因素对照设计</title>
+<desc id="d">左图示意长上下文中同一依据置于开头、中间、末尾时的典型中间遗失 U 形表现趋势，右图列出影响长上下文表现的三类因素与单变量对照测试方法。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="400" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">注意力预算与中间遗失（Lost in the Middle）对照示意</text>
+
+<!-- Left Panel: U-Curve Chart -->
+<rect x="24" y="50" width="356" height="326" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="40" y="74" font-size="12.5" font-weight="600" fill="#1f2937">同一依据放在不同位置的准确率趋势（示意）</text>
+<text x="40" y="92" font-size="10.5" fill="#64748b">固定问题、模型与评分方式，仅移动关键证据在长窗口中的位置</text>
+
+<!-- Axes -->
+<line x1="70" y1="304" x2="352" y2="304" stroke="#94a3b8" stroke-width="1.3"/>
+<line x1="70" y1="304" x2="70" y2="116" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="58" y="128" text-anchor="end" font-size="10" fill="#64748b">高</text>
+<text x="58" y="216" text-anchor="end" font-size="10" fill="#64748b">中</text>
+<text x="58" y="302" text-anchor="end" font-size="10" fill="#64748b">低</text>
+<text x="44" y="214" text-anchor="middle" font-size="10.5" fill="#475569" transform="rotate(-90 44 214)">关键事实准确召回率</text>
+
+<!-- Horizontal guide lines -->
+<line x1="70" y1="148" x2="352" y2="148" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="70" y1="210" x2="352" y2="210" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="70" y1="264" x2="352" y2="264" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+
+<!-- Shaded middle dip zone -->
+<rect x="164" y="116" width="94" height="188" fill="#fdf2f0" opacity="0.65"/>
+<text x="211" y="136" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">中间遗失区</text>
+
+<!-- U-shape curve -->
+<path d="M96,144 C138,154 166,262 211,264 C256,262 286,162 326,154" fill="none" stroke="#3b82d6" stroke-width="2.6"/>
+<circle cx="96" cy="144" r="5" fill="#3b82d6"/>
+<circle cx="211" cy="264" r="5" fill="#c84b31"/>
+<circle cx="326" cy="154" r="5" fill="#3b82d6"/>
+
+<text x="96" y="133" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">开头（高）</text>
+<text x="211" y="284" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">中间易漏检</text>
+<text x="326" y="143" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5494">末尾（高）</text>
+
+<!-- X-axis labels -->
+<text x="96" y="324" text-anchor="middle" font-size="10.5" fill="#3e4753">窗口开头</text>
+<text x="211" y="324" text-anchor="middle" font-size="10.5" fill="#3e4753">窗口中部</text>
+<text x="326" y="324" text-anchor="middle" font-size="10.5" fill="#3e4753">靠近提问末尾</text>
+<text x="211" y="356" text-anchor="middle" font-size="10" fill="#64748b">注：曲线仅作位置效应示意，具体降幅随模型与任务变化</text>
+
+<!-- Right Panel: 3 Factors & Controlled Test -->
+<rect x="396" y="50" width="260" height="326" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="412" y="74" font-size="12.5" font-weight="600" fill="#1f2937">排查 Context Rot 的三类核心因素</text>
+
+<rect x="412" y="90" width="228" height="68" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="424" y="110" font-size="11.5" font-weight="600" fill="#1d5494">1. 注意力计算与预算</text>
+<text x="424" y="128" font-size="10.5" fill="#3e4753">n 长度有 n² 位置对 + 因果遮罩</text>
+<text x="424" y="145" font-size="10" fill="#64748b">须与“超硬上限截断”分别排查</text>
+
+<rect x="412" y="170" width="228" height="64" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="424" y="190" font-size="11.5" font-weight="600" fill="#1f2937">2. 训练数据分布偏差</text>
+<text x="424" y="208" font-size="10.5" fill="#3e4753">预训练/微调中短序列远多于超长序列</text>
+<text x="424" y="224" font-size="10" fill="#64748b">超长跨度依赖的建模经验偏少</text>
+
+<rect x="412" y="246" width="228" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="424" y="266" font-size="11.5" font-weight="600" fill="#1f2937">3. 位置编码扩展边界</text>
+<text x="424" y="284" font-size="10.5" fill="#3e4753">外推拉长窗口后，远距离分辨需实测</text>
+
+<rect x="412" y="316" width="228" height="46" rx="5" fill="#f7f9fc" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="424" y="335" font-size="11" font-weight="600" fill="#1d5494">工程验法：单变量复测</text>
+<text x="424" y="352" font-size="10" fill="#64748b">参考 NIAH / RULER / LongBench 思路</text>
+
 </svg>

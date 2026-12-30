@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">发布/订阅与事件流双模型解耦架构</title>
+<desc id="d">上半部分展示发布/订阅模型阅后即删的一对多实时广播，下半部分展示事件流模型持久化日志、推拉双消费与历史回溯能力，并标注简单、ESP 与 CEP 三类处理模式。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">事件驱动架构（EDA）：发布/订阅与事件流双模型对照</text>
+
+<!-- Model 1: Pub/Sub -->
+<rect x="24" y="44" width="632" height="142" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="64" font-size="12" font-weight="600" fill="#1f2937">模型一：发布/订阅（Pub/Sub · 一对多广播 · 消费后即删除）</text>
+
+<rect x="38" y="84" width="124" height="72" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="100" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">事件生产者</text>
+<text x="100" y="124" text-anchor="middle" font-size="9.5" fill="#64748b">新珍本扫描入库</text>
+<text x="100" y="140" text-anchor="middle" font-size="9.5" fill="#64748b">{键/值/时间/元数据}</text>
+
+<line x1="162" y1="120" x2="206" y2="120" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="208" y="80" width="170" height="80" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="293" y="103" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">消息代理 / 事件路由器</text>
+<text x="293" y="122" text-anchor="middle" font-size="9.5" fill="#3e4753">共享事件通道 · 维持时序</text>
+<text x="293" y="140" text-anchor="middle" font-size="9.5" fill="#c84b31">投递消费后立即移除，不可重读</text>
+
+<path d="M378 104 L424 104 L424 94 L452 94" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M378 136 L424 136 L424 146 L452 146" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="454" y="74" width="188" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="548" y="92" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">订阅者 A：读者上新通知</text>
+<text x="548" y="107" text-anchor="middle" font-size="9.5" fill="#64748b">简单事件处理 · 即时触发</text>
+
+<rect x="454" y="126" width="188" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="548" y="144" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">订阅者 B：合规审计落盘</text>
+<text x="548" y="159" text-anchor="middle" font-size="9.5" fill="#64748b">互不感知生产者，异步独立运行</text>
+
+<!-- Model 2: Event Streaming -->
+<rect x="24" y="200" width="632" height="148" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="38" y="220" font-size="12" font-weight="600" fill="#1d5494">模型二：事件流（如 Kafka / Kinesis · 持久化日志 · 支持历史回放与推拉双模式）</text>
+
+<rect x="38" y="242" width="124" height="72" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="100" y="264" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">持续事件源</text>
+<text x="100" y="282" text-anchor="middle" font-size="9.5" fill="#64748b">全站查询与校勘流</text>
+<text x="100" y="298" text-anchor="middle" font-size="9.5" fill="#64748b">按时间顺序追加</text>
+
+<line x1="162" y1="278" x2="206" y2="278" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<rect x="208" y="236" width="170" height="88" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="293" y="257" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">持久事件流日志</text>
+<!-- Log segments -->
+<rect x="220" y="267" width="32" height="22" rx="3" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="236" y="282" text-anchor="middle" font-size="9" fill="#1d5494">E1</text>
+<rect x="256" y="267" width="32" height="22" rx="3" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="272" y="282" text-anchor="middle" font-size="9" fill="#1d5494">E2</text>
+<rect x="292" y="267" width="32" height="22" rx="3" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="308" y="282" text-anchor="middle" font-size="9" fill="#1d5494">E3</text>
+<rect x="328" y="267" width="38" height="22" rx="3" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="347" y="282" text-anchor="middle" font-size="9" fill="#1d5494">E4...</text>
+<text x="293" y="309" text-anchor="middle" font-size="9.5" fill="#3e4753">可配保留期 · 随时接入按需拉取</text>
+
+<path d="M378 262 L424 262 L424 252 L452 252" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<path d="M378 294 L424 294 L424 304 L452 304" fill="none" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="454" y="232" width="188" height="44" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="548" y="251" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">事件流处理（ESP）管道</text>
+<text x="548" y="267" text-anchor="middle" font-size="9.5" fill="#64748b">实时聚合、摄取与上下文丰富</text>
+
+<rect x="454" y="284" width="188" height="44" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="548" y="303" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">复杂事件处理（CEP）引擎</text>
+<text x="548" y="319" text-anchor="middle" font-size="9.5" fill="#64748b">跨连续事件识别趋势与异常模式</text>
+
+<!-- Bottom Summary Strip: 5 EDA Advantages -->
+<rect x="24" y="360" width="632" height="36" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="340" y="382" text-anchor="middle" font-size="10.5" fill="#3e4753">核心架构收益：精细可扩展性 · 异步消息传递 · 独立敏捷演进 · 时空彻底解耦 · 实时高响应度</text>
+</svg>

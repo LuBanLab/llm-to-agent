@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">共模故障、级联错误传播与分层通信瓶颈失效机理</title>
+<desc id="d">左侧展示三个智能体因共用同一底层模型与同一份错误目录索引导致共模失效并集体误判；右侧展示无校验交接链条中的级联错误放大以及长分层指挥链带来的延迟僵化瓶颈。</desc>
+<defs>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">多智能体三大结构性失效：共模误判、级联放大与分层僵化</text>
+
+<!-- Left: Common-Mode Failure -->
+<rect x="24" y="48" width="296" height="322" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12" font-weight="600" fill="#c84b31">1. 共模故障（看似独立复核，实则同源）</text>
+
+<rect x="44" y="86" width="256" height="54" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.3"/>
+<text x="172" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#c84b31">共享单一底座模型 + 同一份错目索引</text>
+<text x="172" y="126" text-anchor="middle" font-size="9.5" fill="#3e4753">误把曹植“明月照高楼”归入王维《山居秋暝》</text>
+
+<line x1="88" y1="140" x2="88" y2="172" stroke="#c84b31" stroke-width="1.3" marker-end="url(#arr-r)"/>
+<line x1="172" y1="140" x2="172" y2="172" stroke="#c84b31" stroke-width="1.3" marker-end="url(#arr-r)"/>
+<line x1="256" y1="140" x2="256" y2="172" stroke="#c84b31" stroke-width="1.3" marker-end="url(#arr-r)"/>
+
+<rect x="44" y="176" width="80" height="52" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="84" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">版本 Agent</text>
+<text x="84" y="216" text-anchor="middle" font-size="9.5" fill="#c84b31">赞成通过</text>
+
+<rect x="132" y="176" width="80" height="52" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="172" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">典故 Agent</text>
+<text x="172" y="216" text-anchor="middle" font-size="9.5" fill="#c84b31">赞成通过</text>
+
+<rect x="220" y="176" width="80" height="52" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="260" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">总审 Agent</text>
+<text x="260" y="216" text-anchor="middle" font-size="9.5" fill="#c84b31">赞成通过</text>
+
+<path d="M84,228 L84,252 L172,252 L172,268 M260,228 L260,252 L172,252" fill="none" stroke="#c84b31" stroke-width="1.3"/>
+<line x1="172" y1="228" x2="172" y2="268" stroke="#c84b31" stroke-width="1.3" marker-end="url(#arr-r)"/>
+
+<rect x="44" y="272" width="256" height="80" rx="5" fill="#ffffff" stroke="#c84b31" stroke-width="1.2" stroke-dasharray="4 2"/>
+<text x="172" y="294" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">“3∶0 全票通过”的虚假共识</text>
+<text x="172" y="314" text-anchor="middle" font-size="10" fill="#64748b">三张同意票背后只有一份失效证据</text>
+<text x="172" y="334" text-anchor="middle" font-size="10" fill="#64748b">同源漏洞亦易遭同一对抗攻击集体击穿</text>
+
+<!-- Right Top: Cascading Error Propagation -->
+<rect x="336" y="48" width="320" height="154" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="350" y="70" font-size="12" font-weight="600" fill="#1f2937">2. 级联错误传播（无门禁校验逐级放大）</text>
+
+<rect x="350" y="88" width="84" height="54" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="392" y="109" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">Agent 1</text>
+<text x="392" y="127" text-anchor="middle" font-size="9.5" fill="#3e4753">漏页/低置信</text>
+
+<line x1="434" y1="115" x2="458" y2="115" stroke="#c84b31" stroke-width="1.4" marker-end="url(#arr-r)"/>
+<text x="446" y="107" text-anchor="middle" font-size="9" fill="#c84b31">无检验</text>
+
+<rect x="460" y="88" width="84" height="54" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="502" y="109" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">Agent 2</text>
+<text x="502" y="127" text-anchor="middle" font-size="9.5" fill="#3e4753">沿错误续推理</text>
+
+<line x1="544" y1="115" x2="568" y2="115" stroke="#c84b31" stroke-width="1.4" marker-end="url(#arr-r)"/>
+
+<rect x="570" y="88" width="72" height="54" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+<text x="606" y="109" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">终稿落库</text>
+<text x="606" y="127" text-anchor="middle" font-size="9.5" fill="#3e4753">系统级事故</text>
+
+<text x="350" y="168" font-size="10" fill="#64748b">交接前缺少格式、置信度与相关性校验，小偏差滚雪球放大；</text>
+<text x="350" y="185" font-size="10" fill="#64748b">节点越多，事后越难定位错在推理、协议还是上下文丢限定。</text>
+
+<!-- Right Bottom: Hierarchical Rigidity & Bottleneck -->
+<rect x="336" y="216" width="320" height="154" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="350" y="238" font-size="12" font-weight="600" fill="#1f2937">3. 分层僵化与通信延迟瓶颈</text>
+
+<rect x="350" y="252" width="126" height="32" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="413" y="272" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">高层重推理（耗时高）</text>
+
+<line x1="413" y1="284" x2="413" y2="306" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-g)"/>
+<text x="454" y="299" font-size="9" fill="#c84b31">级联通信延迟</text>
+
+<rect x="350" y="308" width="126" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="413" y="328" text-anchor="middle" font-size="10" fill="#1f2937">低层按过时指令执行</text>
+
+<rect x="492" y="252" width="150" height="88" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="504" y="272" font-size="10" font-weight="600" fill="#1f2937">三类分层代价</text>
+<text x="504" y="290" font-size="9.5" fill="#64748b">· 设计粗糙致指令打架</text>
+<text x="504" y="307" font-size="9.5" fill="#64748b">· 高波动环境决策过时</text>
+<text x="504" y="324" font-size="9.5" fill="#64748b">· 指挥链拥堵拖死吞吐</text>
+
+<text x="350" y="357" font-size="10" fill="#64748b">高度不确定环境宜用去中心化结构或保留敏捷人工决策。</text>
+</svg>

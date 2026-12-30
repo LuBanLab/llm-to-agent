@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">AI 网关多供应商故障转移与限流防线</title>
+<desc id="d">展示高可用冗余 AI 网关统筹 TPM/RPM 限流、RAG 编排与影子 AI 管控，在主模型故障或触发 429 时无感故障转移至备用模型，并标注防范网关单点故障与 SLO 权衡。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">AI 网关多供应商故障转移、限流与单点风险防控</text>
+
+<!-- Left: Clients & Shadow AI Guard -->
+<rect x="24" y="64" width="126" height="194" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="87" y="88" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">多业务智能体</text>
+<rect x="36" y="102" width="102" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="87" y="121" text-anchor="middle" font-size="10.5" fill="#1f2937">古诗校勘服务</text>
+<text x="87" y="137" text-anchor="middle" font-size="9.5" fill="#64748b">零硬编码重试逻辑</text>
+<rect x="36" y="156" width="102" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="87" y="175" text-anchor="middle" font-size="10.5" fill="#1f2937">移动/网页客户端</text>
+<text x="87" y="191" text-anchor="middle" font-size="9.5" fill="#64748b">统一入口鉴权访问</text>
+<rect x="36" y="210" width="102" height="36" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1"/>
+<text x="87" y="232" text-anchor="middle" font-size="9.5" fill="#c84b31">拦截未批影子 AI</text>
+
+<line x1="150" y1="160" x2="184" y2="160" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<!-- Center: High-Availability AI Gateway Cluster -->
+<rect x="186" y="48" width="222" height="226" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="297" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">高可用 AI 网关集群（多副本）</text>
+<text x="297" y="86" text-anchor="middle" font-size="9.5" fill="#3e4753">防单点故障 · 纳入故障模式分析</text>
+
+<rect x="200" y="98" width="194" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="297" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">TPM / RPM 统一限流</text>
+<text x="297" y="135" text-anchor="middle" font-size="9.5" fill="#64748b">拦截超配额请求 · 协同退避队列</text>
+
+<rect x="200" y="156" width="194" height="48" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="297" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">健康探测与主备故障转移</text>
+<text x="297" y="193" text-anchor="middle" font-size="9.5" fill="#64748b">主模型超时/报错即无感切往备模型</text>
+
+<rect x="200" y="214" width="194" height="48" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="297" y="234" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">RAG 编排与合规审计</text>
+<text x="297" y="251" text-anchor="middle" font-size="9.5" fill="#64748b">接入动态知识库 · 遏制费用失控</text>
+
+<!-- Failover Arrows -->
+<path d="M408 118 L470 100" fill="none" stroke="#c84b31" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>
+<text x="438" y="92" text-anchor="middle" font-size="9.5" fill="#c84b31">故障/429</text>
+
+<path d="M408 180 L470 180" fill="none" stroke="#3b82d6" stroke-width="1.8" marker-end="url(#arr-b)"/>
+<text x="438" y="170" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d5494">自动切流</text>
+
+<path d="M408 238 L470 250" fill="none" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arr-g)"/>
+
+<!-- Right: Multi-Provider Backends -->
+<rect x="472" y="58" width="184" height="68" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="564" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#c84b31">主模型实例（区域 A）</text>
+<text x="564" y="98" text-anchor="middle" font-size="9.5" fill="#1f2937">触发区域中断或 HTTP 429</text>
+<text x="564" y="114" text-anchor="middle" font-size="9.5" fill="#64748b">暂时摘除健康节点池</text>
+
+<rect x="472" y="142" width="184" height="74" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="564" y="165" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">备用 / 辅助模型（区域 B）</text>
+<text x="564" y="184" text-anchor="middle" font-size="9.5" fill="#3e4753">接管线上校勘流量</text>
+<text x="564" y="201" text-anchor="middle" font-size="9.5" fill="#64748b">终端用户零中断无感过渡</text>
+
+<rect x="472" y="230" width="184" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="564" y="250" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">外部知识库（RAG 上下文）</text>
+<text x="564" y="266" text-anchor="middle" font-size="9.5" fill="#64748b">弥补静态训练数据时效短板</text>
+
+<!-- Bottom Trade-off Banner -->
+<rect x="24" y="294" width="632" height="80" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="316" font-size="11.5" font-weight="600" fill="#1f2937">架构权衡与 SLO 红线</text>
+<text x="38" y="336" font-size="10" fill="#3e4753">· 若只需化解单厂商常规限流，优先启用平台原生全球/数据区域部署，无需自建复杂网关</text>
+<text x="38" y="354" font-size="10" fill="#3e4753">· 跨区域容灾网关会增加 FQDN、TLS 证书与全局路由复杂度；若引入网关危及既定 SLO，则不应强行部署</text>
+</svg>

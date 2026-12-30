@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">从功能正确性与一致性到稳健挑战测试的四层验证防线</title>
+<desc id="d">对比 pass@3（99.2%）与连续可靠交付 pass^3（51.2%）的概率差距，并展示 SBERT 改写一致性、概念与概率校准及五类稳健性与生态安全挑战测试。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">可靠交付四层验证：从 pass@k 采样上限到对抗稳健性</text>
+
+<!-- Top Left: pass@k vs pass^k arithmetic comparison -->
+<rect x="24" y="48" width="310" height="156" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12" font-weight="600" fill="#1f2937">第 1 层：能力上限 vs 连续稳定（单次 p = 0.80）</text>
+
+<!-- Bar 1: pass@3 = 99.2% -->
+<text x="38" y="100" font-size="10.5" font-weight="600" fill="#1d5494">pass@3（3 次至少成 1 次）</text>
+<rect x="38" y="108" width="246" height="18" rx="3" fill="#e2e8f0"/>
+<rect x="38" y="108" width="244" height="18" rx="3" fill="#3b82d6"/>
+<text x="292" y="121" font-size="10.5" font-weight="600" fill="#1d5494">99.2%</text>
+
+<!-- Bar 2: pass^3 = 51.2% -->
+<text x="38" y="148" font-size="10.5" font-weight="600" fill="#c84b31">pass^3（连续 3 次全成功）</text>
+<rect x="38" y="156" width="246" height="18" rx="3" fill="#e2e8f0"/>
+<rect x="38" y="156" width="126" height="18" rx="3" fill="#c84b31"/>
+<text x="292" y="169" font-size="10.5" font-weight="600" fill="#c84b31">51.2%</text>
+
+<text x="38" y="193" font-size="9.5" fill="#64748b">1−(1−0.8)³ = 0.992，而 0.8³ = 0.512：生产需盯连续稳定</text>
+
+<!-- Top Right: SBERT Cosine Consistency -->
+<rect x="348" y="48" width="308" height="156" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="362" y="70" font-size="12" font-weight="600" fill="#1d5494">第 2 层：改写问法语义一致性（SBERT）</text>
+
+<rect x="362" y="84" width="116" height="72" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="420" y="103" text-anchor="middle" font-size="10" font-weight="600" fill="#1f2937">等价改写问法</text>
+<text x="420" y="120" text-anchor="middle" font-size="9.5" fill="#64748b">错别字 / 冗长铺垫</text>
+<text x="420" y="135" text-anchor="middle" font-size="9.5" fill="#64748b">夹带无关闲聊</text>
+<text x="420" y="150" text-anchor="middle" font-size="9.5" fill="#3b82d6">同组多次输出</text>
+
+<line x1="478" y1="120" x2="502" y2="120" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<rect x="506" y="84" width="136" height="72" rx="4" fill="#ffffff" stroke="#3b82d6"/>
+<text x="574" y="103" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">句向量余弦均值</text>
+<text x="574" y="122" text-anchor="middle" font-size="9.5" fill="#3e4753">all-MiniLM-L6-v2</text>
+<text x="574" y="138" text-anchor="middle" font-size="9.5" fill="#3e4753">上三角两两相似度</text>
+<text x="574" y="152" text-anchor="middle" font-size="9.5" fill="#3e4753">越近 1 越稳定</text>
+
+<text x="362" y="193" font-size="9.5" fill="#3e4753">边界：稳定答错也能拿高一致分，须与正确性联看</text>
+
+<!-- Bottom: Layer 3 & Layer 4 Validation -->
+<rect x="24" y="220" width="632" height="154" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="242" font-size="12" font-weight="600" fill="#475569">第 3–4 层：概念合理性、概率校准、五类稳健压力与生态安全挑战</text>
+
+<rect x="38" y="256" width="194" height="104" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="135" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">概念合理与概率校准</text>
+<text x="135" y="295" text-anchor="middle" font-size="9.5" fill="#64748b">审查特征合法性与盲区</text>
+<text x="135" y="312" text-anchor="middle" font-size="9.5" fill="#64748b">历史回测（仅用当时信息）</text>
+<text x="135" y="329" text-anchor="middle" font-size="9.5" fill="#1d5494">校准：1000×70% ≈ 700 实发</text>
+<text x="135" y="346" text-anchor="middle" font-size="9.5" fill="#64748b">实测 250 或 850 即失准</text>
+
+<rect x="244" y="256" width="194" height="104" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="341" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">五类稳健与敏感性施压</text>
+<text x="341" y="295" text-anchor="middle" font-size="9.5" fill="#64748b">1. 噪声与缺失输入</text>
+<text x="341" y="311" text-anchor="middle" font-size="9.5" fill="#64748b">2. 分布偏移与分布外样本</text>
+<text x="341" y="327" text-anchor="middle" font-size="9.5" fill="#64748b">3. 边缘案例与不确定性兜底</text>
+<text x="341" y="343" text-anchor="middle" font-size="9.5" fill="#64748b">4. 对抗输入  5. 漂移模拟</text>
+
+<rect x="450" y="256" width="192" height="104" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.1"/>
+<text x="546" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#c84b31">挑战测试与生态安全</text>
+<text x="546" y="295" text-anchor="middle" font-size="9.5" fill="#3e4753">对照旧版与独立挑战模型</text>
+<text x="546" y="312" text-anchor="middle" font-size="9.5" fill="#3e4753">主动构造最易翻车的反例</text>
+<text x="546" y="329" text-anchor="middle" font-size="9.5" fill="#3e4753">查检索层文档权限隔离</text>
+<text x="546" y="346" text-anchor="middle" font-size="9.5" fill="#c84b31">防外部网页间接提示注入</text>
+</svg>

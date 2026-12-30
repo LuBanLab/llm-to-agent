@@ -1,6 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img">
-<title>多个 Agent 一起工作，谁安排下一步？</title><desc>协作拓扑、执行次序与退出条件</desc>
+<title>多智能体协作有哪几种编排拓扑？</title><desc>四种拓扑、五大模式、Magentic 与五大框架</desc>
 <defs><marker id="arr" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b82d6"/></marker></defs>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif}</style>
-<rect x="0" y="0" width="720" height="720" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1.5"/><text x="56" y="77" data-max="900" font-size="28" fill="#1d5494" font-weight="600" text-anchor="start">从 LLM 到 Agent   /   10.2</text><path d="M56 108H664" fill="none" stroke="#c7d3e1" stroke-width="2"/><g transform="translate(236 425)"><rect x="0" y="0" width="176" height="52" rx="6" fill="white" stroke="#c7d3e1" stroke-width="1.5"/><path d="M19 19h95m-95 14h132" fill="none" stroke="#546780" stroke-width="3"/><rect x="0" y="74" width="176" height="52" rx="6" fill="white" stroke="#c7d3e1" stroke-width="1.5"/><path d="M19 93h95m-95 14h132" fill="none" stroke="#3b82d6" stroke-width="3"/><rect x="0" y="148" width="176" height="52" rx="6" fill="white" stroke="#c7d3e1" stroke-width="1.5"/><path d="M19 167h95m-95 14h132" fill="none" stroke="#546780" stroke-width="3"/><path d="M182 26H214V174H182M182 100H244" fill="none" stroke="#3b82d6" stroke-width="3"/><circle cx="244" cy="100" r="10" fill="#3b82d6"/></g><text x="52" y="198" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">谁来分工</text><text x="52" y="291" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">谁来收尾</text><text x="57" y="364" data-max="607" font-size="31" fill="#546780" font-weight="500" text-anchor="start">协作拓扑、执行次序与退出条件</text>
+<rect x="0" y="0" width="720" height="720" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1.5"/>
+<text x="56" y="77" data-max="900" font-size="28" fill="#1d5494" font-weight="600" text-anchor="start">从 LLM 到 Agent   /   10.2</text>
+<path d="M56 108H664" fill="none" stroke="#c7d3e1" stroke-width="2"/>
+<g transform="translate(230 425)">
+  <rect x="0" y="0" width="176" height="52" rx="6" fill="white" stroke="#c7d3e1" stroke-width="1.5"/>
+  <path d="M19 19h95m-95 14h132" fill="none" stroke="#546780" stroke-width="3"/>
+  <rect x="0" y="74" width="176" height="52" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <path d="M19 93h95m-95 14h132" fill="none" stroke="#3b82d6" stroke-width="3"/>
+  <rect x="0" y="148" width="176" height="52" rx="6" fill="white" stroke="#c7d3e1" stroke-width="1.5"/>
+  <path d="M19 167h95m-95 14h132" fill="none" stroke="#546780" stroke-width="3"/>
+  <path d="M182 26H214V174H182M182 100H244" fill="none" stroke="#3b82d6" stroke-width="3"/>
+  <circle cx="244" cy="100" r="10" fill="#3b82d6"/>
+</g>
+<text x="52" y="198" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">多智能体协作</text>
+<text x="52" y="291" data-max="610" font-size="61" fill="#17283e" font-weight="700" text-anchor="start">编排拓扑全景</text>
+<text x="57" y="364" data-max="607" font-size="31" fill="#546780" font-weight="500" text-anchor="start">四种拓扑、五大模式、Magentic 与五大框架</text>
 </svg>

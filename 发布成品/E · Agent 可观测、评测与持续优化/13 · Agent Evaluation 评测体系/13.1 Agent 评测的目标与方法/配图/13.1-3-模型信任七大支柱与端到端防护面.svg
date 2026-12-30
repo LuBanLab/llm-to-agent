@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
+<title id="t">模型信任七大支柱与端到端 AI 系统防护面</title>
+<desc id="d">展示 NIST AI 风险管理框架七大信任支柱，以及智能体工作流、推理端点与基础数据管道三大系统模块的安全与负责任 AI 防护检查点。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="410" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">模型信任七大支柱与三类系统模块的安全合规防护</text>
+
+<!-- Top: 7 Pillars of AI Trust (2 rows: 4 + 3) -->
+<rect x="24" y="48" width="632" height="156" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="69" font-size="12" font-weight="600" fill="#475569">NIST AI 风险管理框架：可信模型的七项相互依存支柱</text>
+
+<!-- Row 1 of pillars (4 boxes) -->
+<rect x="38" y="80" width="144" height="50" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="110" y="101" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">1. 有效与可靠</text>
+<text x="110" y="119" text-anchor="middle" font-size="9.5" fill="#3e4753">任务准确 · 跨时段稳定</text>
+
+<rect x="191" y="80" width="144" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="263" y="101" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">2. 安全性</text>
+<text x="263" y="119" text-anchor="middle" font-size="9.5" fill="#64748b">上线前识别并阻断危害</text>
+
+<rect x="344" y="80" width="144" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="416" y="101" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">3. 安全防护与弹性</text>
+<text x="416" y="119" text-anchor="middle" font-size="9.5" fill="#64748b">全攻击面防御 · 安全失效</text>
+
+<rect x="497" y="80" width="145" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="569" y="101" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">4. 问责与透明</text>
+<text x="569" y="119" text-anchor="middle" font-size="9.5" fill="#64748b">责任到人 · 如实披露局限</text>
+
+<!-- Row 2 of pillars (3 boxes centered) -->
+<rect x="86" y="140" width="162" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="167" y="161" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">5. 可解释与可阐释</text>
+<text x="167" y="179" text-anchor="middle" font-size="9.5" fill="#64748b">归因过程 · 指导人如何采信</text>
+
+<rect x="259" y="140" width="162" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="340" y="161" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">6. 隐私增强</text>
+<text x="340" y="179" text-anchor="middle" font-size="9.5" fill="#64748b">严控敏感数据采集与留存</text>
+
+<rect x="432" y="140" width="162" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="513" y="161" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">7. 公平与偏倚管理</text>
+<text x="513" y="179" text-anchor="middle" font-size="9.5" fill="#64748b">量化缓解跨群体有害偏倚</text>
+
+<!-- Connecting arrows down to system modules -->
+<line x1="130" y1="204" x2="130" y2="230" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="340" y1="204" x2="340" y2="230" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="550" y1="204" x2="550" y2="230" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Bottom: 3 System Modules + Responsible AI Bar -->
+<rect x="24" y="234" width="200" height="92" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="124" y="256" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">基础数据工作流</text>
+<text x="124" y="276" text-anchor="middle" font-size="10" fill="#64748b">索引 Schema 兼容与新鲜度</text>
+<text x="124" y="293" text-anchor="middle" font-size="10" fill="#64748b">防文档篡改与间接提示注入</text>
+<text x="124" y="310" text-anchor="middle" font-size="10" fill="#64748b">用户/角色级文档权限隔离</text>
+
+<rect x="240" y="234" width="200" height="92" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="340" y="256" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">智能体编排与确定性逻辑</text>
+<text x="340" y="276" text-anchor="middle" font-size="10" fill="#3e4753">意图解析 · 工具准确 · 符合性</text>
+<text x="340" y="293" text-anchor="middle" font-size="10" fill="#3e4753">模拟故障 · 路由单元测试</text>
+<text x="340" y="310" text-anchor="middle" font-size="10" fill="#3e4753">越狱与红队对抗演练</text>
+
+<rect x="456" y="234" width="200" height="92" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="556" y="256" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">推理终结点 API</text>
+<text x="556" y="276" text-anchor="middle" font-size="10" fill="#64748b">token/sec 吞吐与 GPU 调优</text>
+<text x="556" y="293" text-anchor="middle" font-size="10" fill="#64748b">429 限流 / 超时退避与熔断</text>
+<text x="556" y="310" text-anchor="middle" font-size="10" fill="#64748b">PTU / Dev Proxy 控压测成本</text>
+
+<!-- Bottom Bar: Responsible AI Guardrails -->
+<rect x="24" y="342" width="632" height="50" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.1"/>
+<text x="340" y="363" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c84b31">负责任 AI 红线：内容安全四类 · 知识产权保护 · 七类敏感隐私（含 PHI）</text>
+<text x="340" y="381" text-anchor="middle" font-size="10" fill="#3e4753">持续量化三项指标：提示注入漏洞成功率 · 政策遵守率 · 跨群体偏见与公平性得分</text>
+</svg>

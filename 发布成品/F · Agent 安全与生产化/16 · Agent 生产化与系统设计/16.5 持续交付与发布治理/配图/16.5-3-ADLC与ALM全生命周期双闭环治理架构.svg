@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="t d">
+<title id="t">ADLC 与 ALM 全生命周期双闭环治理架构</title>
+<desc id="d">展示 ADLC 规划、构建-测试内环、部署-运行外环与持续监控六阶段，叠加 ALM 资产受控版本、CI/CD 机密检测、终止开关、安全退役与企业四维成效衡量。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="420" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">ADLC 双闭环开发与 ALM 全生命周期治理架构</text>
+
+<!-- Top: ADLC 6 Stages with 2 Iteration Loops -->
+<rect x="24" y="44" width="632" height="178" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="64" font-size="12" font-weight="600" fill="#1d5494">智能体开发生命周期（ADLC · 开放标准 MCP + OpenTelemetry · 双迭代闭环）</text>
+
+<!-- 6 Stage Boxes -->
+<rect x="38" y="82" width="90" height="86" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="83" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">1. 规划</text>
+<text x="83" y="123" text-anchor="middle" font-size="9" fill="#64748b">评估该不该建</text>
+<text x="83" y="139" text-anchor="middle" font-size="9" fill="#64748b">最简方案原则</text>
+<text x="83" y="155" text-anchor="middle" font-size="9" fill="#64748b">对齐 KPI 边界</text>
+
+<line x1="128" y1="125" x2="142" y2="125" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<!-- Loop 1 Box -->
+<rect x="144" y="74" width="198" height="106" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="243" y="174" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5494">闭环一：构建 ↔ 测试（达到最低上线阈值）</text>
+
+<rect x="150" y="84" width="88" height="74" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="194" y="104" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">2. 编程构建</text>
+<text x="194" y="122" text-anchor="middle" font-size="9" fill="#64748b">提示/MCP/沙盒</text>
+<text x="194" y="137" text-anchor="middle" font-size="9" fill="#64748b">独立身份与埋点</text>
+
+<line x1="238" y1="121" x2="248" y2="121" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<rect x="250" y="84" width="86" height="74" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="293" y="104" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">3. 测试发布</text>
+<text x="293" y="122" text-anchor="middle" font-size="9" fill="#64748b">仿真与四维评测</text>
+<text x="293" y="137" text-anchor="middle" font-size="9" fill="#64748b">红队注入/CI门禁</text>
+
+<line x1="342" y1="125" x2="356" y2="125" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<!-- Loop 2 Box -->
+<rect x="358" y="74" width="192" height="106" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="454" y="174" text-anchor="middle" font-size="9" font-weight="600" fill="#1d5494">闭环二：部署 ↔ 运行（持续迭代调优）</text>
+
+<rect x="364" y="84" width="84" height="74" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="406" y="104" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">4. 分层部署</text>
+<text x="406" y="122" text-anchor="middle" font-size="9" fill="#64748b">蓝绿/金丝雀灰度</text>
+<text x="406" y="137" text-anchor="middle" font-size="9" fill="#64748b">版本锁定与回滚</text>
+
+<line x1="448" y1="121" x2="458" y2="121" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<rect x="460" y="84" width="84" height="74" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="502" y="104" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">5. 持续运行</text>
+<text x="502" y="122" text-anchor="middle" font-size="9" fill="#64748b">盯漂移/延迟/费</text>
+<text x="502" y="137" text-anchor="middle" font-size="9" fill="#64748b">反馈触发新迭代</text>
+
+<line x1="550" y1="125" x2="562" y2="125" stroke="#3b82d6" stroke-width="1.3" marker-end="url(#arr-b)"/>
+
+<rect x="564" y="82" width="78" height="86" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="603" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">6. 监控审计</text>
+<text x="603" y="123" text-anchor="middle" font-size="9" fill="#64748b">公平与法规审计</text>
+<text x="603" y="139" text-anchor="middle" font-size="9" fill="#64748b">维护资产目录</text>
+<text x="603" y="155" text-anchor="middle" font-size="9" fill="#64748b">权责清晰可查</text>
+
+<text x="340" y="206" text-anchor="middle" font-size="10" fill="#64748b">智能体目录五要素：所有权归属 · 变更版本 · 风险态势 · 业务环境覆盖 · 审计取证凭证</text>
+
+<!-- Middle: ALM Full-System Governance Layer -->
+<rect x="24" y="234" width="632" height="94" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="38" y="254" font-size="12" font-weight="600" fill="#1d5494">智能体生命周期管理（ALM）贯穿底线：从诞生到规范退役</text>
+
+<rect x="38" y="266" width="144" height="50" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="110" y="286" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">全要素受控版本</text>
+<text x="110" y="303" text-anchor="middle" font-size="9.5" fill="#64748b">提示/模型/工具/策略/数据</text>
+
+<rect x="191" y="266" width="144" height="50" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="263" y="286" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">CI/CD 机密检测</text>
+<text x="263" y="303" text-anchor="middle" font-size="9.5" fill="#64748b">预提交钩子与构建产物扫描</text>
+
+<rect x="344" y="266" width="144" height="50" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="416" y="286" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">权限与紧急关停</text>
+<text x="416" y="303" text-anchor="middle" font-size="9.5" fill="#64748b">RBAC/JIT 授权 · 终止开关</text>
+
+<rect x="497" y="266" width="145" height="50" rx="4" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.1"/>
+<text x="569" y="286" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c84b31">规范安全退役</text>
+<text x="569" y="303" text-anchor="middle" font-size="9.5" fill="#1f2937">停端点/吊凭据/清账户/归档</text>
+
+<!-- Bottom: Enterprise Management & 4 Outcome Metrics -->
+<rect x="24" y="340" width="632" height="66" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="38" y="361" font-size="11.5" font-weight="600" fill="#1d5494">企业级成效衡量（把智能体当新团队成员管理 · 人机协作融入工作流）</text>
+<text x="38" y="385" font-size="10" fill="#1f2937">① 任务完成率与步骤数   ·   ② 准确性与人工介入率   ·   ③ 实省工时   ·   ④ 一线员工常态反馈</text>
+</svg>

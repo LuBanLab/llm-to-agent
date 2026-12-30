@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="t d">
+<title id="t">两层数据去重与多轮对话坏样本修复决策</title>
+<desc id="d">上半部分展示忽略 system 字段的初步全样本去重与 0.7 相似度语义聚类精细择优；下半部分展示末轮截断、中间空轮、前好后差与缺失 system 提示四类多轮坏样本的修复方式。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="420" fill="#ffffff"/>
+
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">两层数据去重与多轮对话坏样本修复决策</text>
+
+<!-- Top Half: Two-layer Dedup -->
+<rect x="24" y="44" width="632" height="164" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="65" font-size="12" font-weight="600" fill="#475569">两层去重管线（去重前均须忽略 system 字段，多轮对话按正文拼接比对）</text>
+
+<!-- Layer 1 -->
+<rect x="38" y="78" width="280" height="116" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="50" y="99" font-size="12" font-weight="600" fill="#1f2937">第一层：初步去重（完整 input + output）</text>
+<text x="50" y="121" font-size="10.5" fill="#3e4753">• 精确去重：计算样本哈希，相等直接剔除</text>
+<text x="50" y="141" font-size="10.5" fill="#3e4753">• Overlap Ratio：词元 / n-gram 重叠超阈值</text>
+<text x="50" y="161" font-size="10.5" fill="#3e4753">• LSH 哈希：MinHash / SimHash（海明距 ≤ 3）</text>
+<text x="50" y="181" font-size="10" fill="#64748b">留存原则：按完整度、信息量、新鲜度与来源加权</text>
+
+<line x1="318" y1="136" x2="352" y2="136" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Layer 2 -->
+<rect x="354" y="78" width="288" height="116" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="366" y="99" font-size="12" font-weight="600" fill="#1d5494">第二层：精细去重（同题多答只留最优）</text>
+<text x="366" y="121" font-size="10.5" fill="#3e4753">• 聚类相似 input：百万级 LSH / 十万级嵌入</text>
+<text x="366" y="141" font-size="10.5" fill="#3e4753">• 阈值建议约 0.7，避免漏掉改写式重复</text>
+<text x="366" y="161" font-size="10.5" fill="#3e4753">• 输出质量分级：长度/规则（零）→ 开源（中）</text>
+<text x="366" y="181" font-size="10" fill="#1d5494">→ 闭源 LLM-as-a-Judge 横向对比（高成本精筛）</text>
+
+<!-- Bottom Half: Multi-turn Repair -->
+<rect x="24" y="226" width="632" height="178" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="248" font-size="12" font-weight="600" fill="#475569">多轮对话坏样本修复策略（宁截短留精，防止一轮错答污染整条训练信号）</text>
+
+<!-- Card 1 -->
+<rect x="38" y="262" width="292" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="50" y="283" font-size="11.5" font-weight="600" fill="#1f2937">1. 末轮截断（回答半截中断）</text>
+<text x="50" y="303" font-size="10.5" fill="#64748b">→ 裁剪至最后一个完整的 assistant 轮次</text>
+
+<!-- Card 2 -->
+<rect x="350" y="262" width="292" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="362" y="283" font-size="11.5" font-weight="600" fill="#1f2937">2. 中间出现空轮（“好的 / OK” 无信息）</text>
+<text x="362" y="303" font-size="10.5" fill="#64748b">→ 删除该空轮及之后全部轮次，保留前半段</text>
+
+<!-- Card 3 -->
+<rect x="38" y="332" width="292" height="58" rx="5" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.1"/>
+<text x="50" y="353" font-size="11.5" font-weight="600" fill="#c84b31">3. 前 N 轮优质、后段明显退化</text>
+<text x="50" y="373" font-size="10.5" fill="#3e4753">→ 仅保留前 N 轮，阻断后段错答污染</text>
+
+<!-- Card 4 -->
+<rect x="350" y="332" width="292" height="58" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="362" y="353" font-size="11.5" font-weight="600" fill="#1d5494">4. System 提示词缺失</text>
+<text x="362" y="373" font-size="10.5" fill="#3e4753">→ 按对话主题补全合理的 system 字段</text>
+</svg>

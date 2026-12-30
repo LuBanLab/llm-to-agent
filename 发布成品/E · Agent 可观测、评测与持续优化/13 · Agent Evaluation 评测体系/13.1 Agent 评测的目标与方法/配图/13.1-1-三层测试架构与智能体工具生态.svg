@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">AI 智能体三层测试架构与四类工具生态</title>
+<desc id="d">展示组件测试、轨迹测试、端到端测试三层纵深排障架构，以及测试自动化、可观测性平台、智能体控制平面与平台内置工具的协同支撑。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">智能体三层纵深测试与工程工具生态</text>
+
+<!-- Top: 3-Layer Testing Pyramid / Stack -->
+<rect x="24" y="48" width="632" height="190" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="70" font-size="12" font-weight="600" fill="#475569">按故障粒度分层排查（从快反馈单元到全链路体验）</text>
+
+<!-- Layer 1: Component -->
+<rect x="38" y="84" width="184" height="136" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="130" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">第一层：组件测试</text>
+<line x1="54" y1="118" x2="206" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+<text x="130" y="138" text-anchor="middle" font-size="10.5" fill="#3e4753">单工具 / 子智能体 / 检索</text>
+<text x="130" y="156" text-anchor="middle" font-size="10.5" fill="#64748b">测限流、空页、参数校验</text>
+<text x="130" y="174" text-anchor="middle" font-size="10.5" fill="#64748b">执行极快 · 排障直接</text>
+<rect x="64" y="188" width="132" height="22" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="130" y="203" text-anchor="middle" font-size="10" fill="#475569">拦截早期离散模块故障</text>
+
+<line x1="222" y1="152" x2="244" y2="152" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Layer 2: Trajectory -->
+<rect x="248" y="84" width="184" height="136" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="340" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d5494">第二层：轨迹测试</text>
+<line x1="264" y1="118" x2="416" y2="118" stroke="#bfdbfe" stroke-width="1"/>
+<text x="340" y="138" text-anchor="middle" font-size="10.5" fill="#1f2937">多步推理与工具调用链</text>
+<text x="340" y="156" text-anchor="middle" font-size="10.5" fill="#3e4753">审每步决策与中间输出</text>
+<text x="340" y="174" text-anchor="middle" font-size="10.5" fill="#3e4753">抓“调对工具却推错结论”</text>
+<rect x="274" y="188" width="132" height="22" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="340" y="203" text-anchor="middle" font-size="10" font-weight="600" fill="#1d5494">排查涌现性逻辑故障</text>
+
+<line x1="432" y1="152" x2="454" y2="152" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+<!-- Layer 3: End-to-End -->
+<rect x="458" y="84" width="184" height="136" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="550" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">第三层：端到端测试</text>
+<line x1="474" y1="118" x2="626" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+<text x="550" y="138" text-anchor="middle" font-size="10.5" fill="#3e4753">真实或仿真多轮任务</text>
+<text x="550" y="156" text-anchor="middle" font-size="10.5" fill="#64748b">自动评分 + 结构化人审</text>
+<text x="550" y="174" text-anchor="middle" font-size="10.5" fill="#64748b">主动注入对抗与边缘用例</text>
+<rect x="484" y="188" width="132" height="22" rx="4" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="550" y="203" text-anchor="middle" font-size="10" fill="#475569">验收上线体验与安全红线</text>
+
+<!-- Upward support arrows -->
+<line x1="108" y1="264" x2="108" y2="242" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-g)"/>
+<line x1="262" y1="264" x2="262" y2="242" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-g)"/>
+<line x1="418" y1="264" x2="418" y2="242" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-g)"/>
+<line x1="572" y1="264" x2="572" y2="242" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-g)"/>
+
+<!-- Bottom: 4 Tooling Pillars -->
+<rect x="24" y="266" width="632" height="106" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="287" font-size="12" font-weight="600" fill="#475569">四类工程测试与治理工具生态（支撑持续 ADLC 反馈闭环）</text>
+
+<rect x="38" y="298" width="142" height="60" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="109" y="320" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">测试自动化</text>
+<text x="109" y="338" text-anchor="middle" font-size="10" fill="#64748b">CI/CD 流水线门禁</text>
+<text x="109" y="351" text-anchor="middle" font-size="10" fill="#64748b">变更自动拦回归</text>
+
+<rect x="192" y="298" width="142" height="60" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="263" y="320" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">可观测性平台</text>
+<text x="263" y="338" text-anchor="middle" font-size="10" fill="#64748b">追踪交互与推理链</text>
+<text x="263" y="351" text-anchor="middle" font-size="10" fill="#64748b">指标汇总与告警</text>
+
+<rect x="346" y="298" width="142" height="60" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.2"/>
+<text x="417" y="320" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">智能体控制平面</text>
+<text x="417" y="338" text-anchor="middle" font-size="10" fill="#3e4753">统一管控权限边界</text>
+<text x="417" y="351" text-anchor="middle" font-size="10" fill="#3e4753">存配置保精确复现</text>
+
+<rect x="500" y="298" width="142" height="60" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="571" y="320" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">平台内置工具</text>
+<text x="571" y="338" text-anchor="middle" font-size="10" fill="#64748b">与云底座深度集成</text>
+<text x="571" y="351" text-anchor="middle" font-size="10" fill="#64748b">轻配置·定制性略弱</text>
+</svg>

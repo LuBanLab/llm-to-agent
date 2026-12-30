@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img">
+  <title>输入输出与工具三层安全护栏与熔断架构</title>
+  <desc>展示输入护栏（阻塞与并行）、工具前后置护栏与输出护栏如何协同拦截敏感数据并触发 Tripwire 熔断</desc>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#3b82d6"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 8 8" markerUnits="userSpaceOnUse" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#c84b31"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+  </style>
+  <rect x="0" y="0" width="680" height="350" fill="#ffffff"/>
+
+  <!-- Main horizontal pipeline -->
+  <rect x="20" y="42" width="128" height="106" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="84" y="68" font-size="12.5" font-weight="600" fill="#1d5494" text-anchor="middle">1. 输入护栏</text>
+  <text x="84" y="90" font-size="10.5" fill="#3e4753" text-anchor="middle">阻塞：先检防副作用</text>
+  <text x="84" y="108" font-size="10.5" fill="#3e4753" text-anchor="middle">并行：最低首字延迟</text>
+  <text x="84" y="128" font-size="10.5" fill="#64748b" text-anchor="middle">防注入/越界/任务转移</text>
+
+  <rect x="176" y="42" width="124" height="106" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="238" y="72" font-size="12.5" font-weight="600" fill="#1f2937" text-anchor="middle">基础模型推理</text>
+  <text x="238" y="94" font-size="10.5" fill="#3e4753" text-anchor="middle">与护栏策略引擎解耦</text>
+  <text x="238" y="114" font-size="10.5" fill="#64748b" text-anchor="middle">跨多模型统一规则</text>
+
+  <rect x="328" y="42" width="150" height="106" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="403" y="68" font-size="12.5" font-weight="600" fill="#1d5494" text-anchor="middle">2. 工具前后置护栏</text>
+  <text x="403" y="90" font-size="10.5" fill="#3e4753" text-anchor="middle">入参校验：拦密钥/PII</text>
+  <text x="403" y="108" font-size="10.5" fill="#3e4753" text-anchor="middle">返回脱敏：防工具漏敏</text>
+  <text x="403" y="128" font-size="10.5" fill="#64748b" text-anchor="middle">支持审批前预检与 MCP</text>
+
+  <rect x="506" y="42" width="154" height="106" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+  <text x="583" y="68" font-size="12.5" font-weight="600" fill="#1d5494" text-anchor="middle">3. 输出护栏</text>
+  <text x="583" y="90" font-size="10.5" fill="#3e4753" text-anchor="middle">HAP 过滤 / PII 遮蔽</text>
+  <text x="583" y="108" font-size="10.5" fill="#3e4753" text-anchor="middle">上下文接地 / 自动推理</text>
+  <text x="583" y="128" font-size="10.5" fill="#64748b" text-anchor="middle">同步校验并留存 Trace</text>
+
+  <path d="M148,95 L172,95" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M300,95 L324,95" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M478,95 L502,95" fill="none" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Bottom Tripwire Circuit Breaker & Session Safety -->
+  <rect x="20" y="204" width="380" height="120" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.4"/>
+  <text x="38" y="232" font-size="13" font-weight="600" fill="#9b2c1a">Tripwire 熔断机制（任一护栏违规即刻中止）</text>
+  <text x="38" y="256" font-size="11.5" fill="#3e4753">• 抛出 Input / Tool / Output Tripwire 异常并停止执行</text>
+  <text x="38" y="278" font-size="11.5" fill="#3e4753">• 被拒终稿不写入会话；工具终稿载荷改写为无敏占位文本</text>
+  <text x="38" y="300" font-size="11.5" fill="#9b2c1a">• 高敏初始输入须在进入运行器前清洗，防默认落盘进历史</text>
+
+  <rect x="424" y="204" width="236" height="120" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="442" y="232" font-size="13" font-weight="600" fill="#1f2937">生产级护栏五项工程权衡</text>
+  <text x="442" y="256" font-size="11" fill="#3e4753">• 误拦截与漏拦截动态调阈</text>
+  <text x="442" y="276" font-size="11" fill="#3e4753">• 流式输出：同步缓冲 vs 异步低延迟</text>
+  <text x="442" y="296" font-size="11" fill="#64748b">• 多语言语境、策略回归与代理间传播</text>
+
+  <!-- Vertical red tripwire triggers -->
+  <path d="M84,148 L84,200" fill="none" stroke="#c84b31" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+  <path d="M403,148 L403,176 L260,176 L260,200" fill="none" stroke="#c84b31" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+  <path d="M583,148 L583,176 L350,176 L350,200" fill="none" stroke="#c84b31" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+  <text x="208" y="170" font-size="10.5" fill="#9b2c1a" text-anchor="middle">违规触发熔断</text>
+</svg>

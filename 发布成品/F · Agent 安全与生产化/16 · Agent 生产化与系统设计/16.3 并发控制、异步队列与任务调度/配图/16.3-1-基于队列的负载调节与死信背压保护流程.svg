@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">基于队列的负载调节与死信背压保护流程</title>
+<desc id="d">展示上游突发高并发任务写入持久化消息队列削峰，受控并发工作器按稳定速率执行幂等消费保护下游服务，毒丸消息转入死信队列且实时监控队列深度触发背压。</desc>
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M1,1 L9,5 L1,9 z" fill="#c84b31"/>
+  </marker>
+</defs>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+<text x="24" y="28" font-size="14.5" font-weight="600" fill="#1f2937">基于队列的负载调节与死信背压保护流程</text>
+
+<!-- Left: Burst Producers -->
+<rect x="24" y="52" width="128" height="200" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="88" y="73" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">突发并发任务</text>
+<text x="88" y="89" text-anchor="middle" font-size="9.5" fill="#c84b31">间歇性 10× 流量洪峰</text>
+
+<rect x="36" y="102" width="104" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="88" y="124" text-anchor="middle" font-size="10.5" fill="#1f2937">校勘任务实例 A</text>
+
+<rect x="36" y="148" width="104" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="88" y="170" text-anchor="middle" font-size="10.5" fill="#1f2937">校勘任务实例 B</text>
+
+<rect x="36" y="194" width="104" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="88" y="216" text-anchor="middle" font-size="10.5" fill="#1f2937">校勘任务实例 C</text>
+
+<!-- Arrows to Queue -->
+<line x1="152" y1="120" x2="188" y2="146" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="152" y1="166" x2="188" y2="166" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+<line x1="152" y1="212" x2="188" y2="186" stroke="#3b82d6" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+<!-- Center: Persistent Message Queue -->
+<rect x="190" y="96" width="162" height="140" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
+<text x="271" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#1d5494">持久化消息队列</text>
+<text x="271" y="135" text-anchor="middle" font-size="9.5" fill="#3e4753">磁盘落盘与副本复制</text>
+
+<!-- Queue slots -->
+<rect x="206" y="146" width="24" height="34" rx="3" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<rect x="234" y="146" width="24" height="34" rx="3" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<rect x="262" y="146" width="24" height="34" rx="3" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<rect x="290" y="146" width="24" height="34" rx="3" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<rect x="318" y="146" width="20" height="34" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 2"/>
+
+<text x="271" y="200" text-anchor="middle" font-size="9.5" fill="#1d5494">至少一次语义 · 可选会话保序</text>
+<text x="271" y="218" text-anchor="middle" font-size="9.5" fill="#64748b">削峰缓冲 · 隔离上游与下游</text>
+
+<!-- Arrow Queue -> Controlled Workers -->
+<line x1="352" y1="166" x2="386" y2="166" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+<text x="369" y="156" text-anchor="middle" font-size="9.5" fill="#1d5494">匀速</text>
+
+<!-- Controlled Consumer Layer -->
+<rect x="388" y="88" width="128" height="156" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="452" y="110" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">受控消费工作器</text>
+<text x="452" y="127" text-anchor="middle" font-size="9.5" fill="#1d5494">限制横向扩容上限</text>
+
+<rect x="400" y="140" width="104" height="42" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1.1"/>
+<text x="452" y="158" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1f2937">幂等消费逻辑</text>
+<text x="452" y="173" text-anchor="middle" font-size="9.5" fill="#64748b">重复投递结果一致</text>
+
+<rect x="400" y="192" width="104" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="452" y="210" text-anchor="middle" font-size="10" fill="#1f2937">按均值配实例数</text>
+<text x="452" y="224" text-anchor="middle" font-size="9.5" fill="#64748b">避免把高峰移下游</text>
+
+<!-- Arrow Workers -> Downstream -->
+<line x1="516" y1="166" x2="546" y2="166" stroke="#3b82d6" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+<!-- Right: Protected Downstream -->
+<rect x="548" y="96" width="108" height="140" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
+<text x="602" y="124" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">下游存储与</text>
+<text x="602" y="142" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">模型端点</text>
+<text x="602" y="170" text-anchor="middle" font-size="9.5" fill="#3e4753">稳定在限流</text>
+<text x="602" y="186" text-anchor="middle" font-size="9.5" fill="#3e4753">阈值之下运行</text>
+<text x="602" y="212" text-anchor="middle" font-size="9.5" fill="#64748b">无争用与超时</text>
+
+<!-- Bottom Left: Queue Depth Monitor & Backpressure -->
+<rect x="24" y="282" width="328" height="90" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="304" font-size="11.5" font-weight="600" fill="#1f2937">队列深度监控与背压保护</text>
+<text x="38" y="324" font-size="10" fill="#3e4753">· 持续监测生产速率与消费速率差值，防止积压拉爆延迟</text>
+<text x="38" y="342" font-size="10" fill="#3e4753">· 安全上限内动态扩容消费者；持续超载时在生产端主动限流</text>
+<text x="38" y="360" font-size="10" fill="#64748b">· 若需同步答复，另配异步回调或状态轮询通道</text>
+
+<!-- Dashed arrow Queue -> Monitor & Backpressure -> Producer -->
+<line x1="271" y1="236" x2="271" y2="280" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-g)"/>
+<path d="M88 282 L88 254" fill="none" stroke="#c84b31" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>
+<text x="95" y="272" font-size="9.5" fill="#c84b31">积压超限背压</text>
+
+<!-- Bottom Right: Dead Letter Queue -->
+<rect x="388" y="282" width="268" height="90" rx="6" fill="#fdf2f0" stroke="#c84b31" stroke-width="1.2"/>
+<text x="402" y="304" font-size="11.5" font-weight="600" fill="#c84b31">死信队列（DLQ）毒丸隔离</text>
+<text x="402" y="324" font-size="10" fill="#1f2937">· 格式错误、缺失资源或永久性异常消息自动转入</text>
+<text x="402" y="342" font-size="10" fill="#1f2937">· 阻止单条毒丸无限循环卡死整条主队列</text>
+<text x="402" y="360" font-size="10" fill="#64748b">· 监控死信深度，运维定位修复后按需重新提交</text>
+
+<!-- Arrow Worker -> DLQ -->
+<line x1="452" y1="244" x2="452" y2="280" stroke="#c84b31" stroke-width="1.4" marker-end="url(#arr-r)"/>
+<text x="460" y="267" font-size="9.5" fill="#c84b31">永久失败转入</text>
+</svg>

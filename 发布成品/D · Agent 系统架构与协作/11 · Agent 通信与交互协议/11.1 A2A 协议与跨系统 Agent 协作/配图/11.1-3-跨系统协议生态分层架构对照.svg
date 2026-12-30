@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t d">
+<title id="t">跨系统智能体协议生态分层对照</title>
+<desc id="d">并列比较 A2A、ACP 与 ANP 在传输协议、发现机制、身份安全与适用规模上的差异，并在底部补充 Agora 与 LMOS 探索协议定位。</desc>
+<style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="680" height="390" fill="#ffffff"/>
+
+<text x="24" y="30" font-size="14.5" font-weight="600" fill="#1f2937">跨系统智能体通信协议生态分层对照（A2A / ACP / ANP 与前沿探索）</text>
+
+<!-- Column 1: A2A -->
+<rect x="24" y="48" width="202" height="246" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="38" y="72" font-size="12.5" font-weight="600" fill="#1d5494">A2A（Agent2Agent）</text>
+<text x="38" y="90" font-size="10" fill="#3e4753">Google 推出 · Linux 基金会托管</text>
+
+<rect x="36" y="102" width="178" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="46" y="119" font-size="10.5" font-weight="600" fill="#1f2937">发现机制</text>
+<text x="46" y="135" font-size="10" fill="#64748b">/.well-known/agent.json</text>
+
+<rect x="36" y="148" width="178" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="46" y="165" font-size="10.5" font-weight="600" fill="#1f2937">传输与身份</text>
+<text x="46" y="181" font-size="10" fill="#64748b">HTTPS + JSON-RPC · OpenAPI</text>
+
+<rect x="36" y="194" width="178" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="46" y="211" font-size="10.5" font-weight="600" fill="#1f2937">异步模型</text>
+<text x="46" y="227" font-size="10" fill="#64748b">五态 Task · SSE + Webhook</text>
+
+<rect x="36" y="240" width="178" height="42" rx="4" fill="#ffffff" stroke="#3b82d6" stroke-width="1"/>
+<text x="46" y="257" font-size="10.5" font-weight="600" fill="#1d5494">适用定位</text>
+<text x="46" y="273" font-size="10" fill="#3e4753">企业跨系统长任务与工件委派</text>
+
+<!-- Column 2: ACP -->
+<rect x="239" y="48" width="202" height="246" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="253" y="72" font-size="12.5" font-weight="600" fill="#1f2937">ACP（智能体通信协议）</text>
+<text x="253" y="90" font-size="10" fill="#64748b">IBM BeeAI 推出 · Linux 基金会</text>
+
+<rect x="251" y="102" width="178" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="261" y="119" font-size="10.5" font-weight="600" fill="#1f2937">在线与离线发现</text>
+<text x="261" y="135" font-size="10" fill="#64748b">清单/注册中心/分发包内嵌元数据</text>
+
+<rect x="251" y="148" width="178" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="261" y="165" font-size="10.5" font-weight="600" fill="#1f2937">轻量无 SDK 通信</text>
+<text x="261" y="181" font-size="10" fill="#64748b">标准 HTTP REST · cURL 可调</text>
+
+<rect x="251" y="194" width="178" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="261" y="211" font-size="10.5" font-weight="600" fill="#1f2937">异步优先 + 缩放到零</text>
+<text x="261" y="227" font-size="10" fill="#64748b">休眠可发现 · 多模态与二进制</text>
+
+<rect x="251" y="240" width="178" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="261" y="257" font-size="10.5" font-weight="600" fill="#1f2937">适用定位</text>
+<text x="261" y="273" font-size="10" fill="#64748b">低门槛跨栈协作与休眠唤醒</text>
+
+<!-- Column 3: ANP -->
+<rect x="454" y="48" width="202" height="246" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="468" y="72" font-size="12.5" font-weight="600" fill="#1f2937">ANP（智能体网络协议）</text>
+<text x="468" y="90" font-size="10" fill="#64748b">开源社区主导 · 三层点对点</text>
+
+<rect x="466" y="102" width="178" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="476" y="119" font-size="10.5" font-weight="600" fill="#1f2937">应用层（开放发现）</text>
+<text x="476" y="135" font-size="10" fill="#64748b">爬取 .well-known/agent-descriptions</text>
+
+<rect x="466" y="148" width="178" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="476" y="165" font-size="10.5" font-weight="600" fill="#1f2937">元协议层（自主协商）</text>
+<text x="476" y="181" font-size="10" fill="#64748b">HTTP + JSON-LD 约定交互规则</text>
+
+<rect x="466" y="194" width="178" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="476" y="211" font-size="10.5" font-weight="600" fill="#1f2937">身份层（去中心化信任）</text>
+<text x="476" y="227" font-size="10" fill="#64748b">W3C DID 公私钥验签 + E2EE</text>
+
+<rect x="466" y="240" width="178" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="476" y="257" font-size="10.5" font-weight="600" fill="#1f2937">适用定位</text>
+<text x="476" y="273" font-size="10" fill="#64748b">开放互联网级搜索与智能路由</text>
+
+<!-- Bottom Bar: Agora & LMOS -->
+<rect x="24" y="308" width="308" height="64" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="38" y="329" font-size="11.5" font-weight="600" fill="#1f2937">前沿探索 · Agora</text>
+<text x="38" y="347" font-size="10" fill="#64748b">LLM 驱动纯文本+代码协议文档与哈希标识</text>
+<text x="38" y="362" font-size="10" fill="#64748b">经 HTTPS + JSON 由智能体自主协商采用协议</text>
+
+<rect x="348" y="308" width="308" height="64" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="362" y="329" font-size="11.5" font-weight="600" fill="#1f2937">前沿探索 · Eclipse LMOS</text>
+<text x="362" y="347" font-size="10" fill="#64748b">三层解耦（DID/OAuth 安全 + 动态传输 + JSON-LD）</text>
+<text x="362" y="362" font-size="10" fill="#64748b">面向智能体互联网，兼容中央目录与去中心化发现</text>
+</svg>
