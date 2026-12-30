@@ -51,11 +51,11 @@
 
 偶数位置：
 
-PEpos,2i=sin(pos100002i/dmodel)
+$$PE_{pos,2i} = \sin\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
 
 奇数位置：
 
-PEpos,2i+1=cos(pos100002i/dmodel)
+$$PE_{pos,2i+1} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
 
 - k ：词汇在句中的位置（如首词为 0，次词为 1，依此类推。）
 

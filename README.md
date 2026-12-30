@@ -8,7 +8,7 @@
 - **原创发布成品**：主干 A～F 篇 **16 章 70 节**原创成稿全部完成（含 Markdown 主稿、微信可直接复制的排版 HTML、212 张原创工程配图 SVG/PNG、140 张双比例封面及 16 份章节发布清单）；进阶专题 S01～S04 待制作
 - **一手资料归档**：
   - `资料/原文/`：归档 **436 篇**官方中文技术文档、协议规范与开源项目中文指南离线全文（按篇、章归档）
-  - `资料/公众号.md`：按全书篇、章、节归类的 **194 条**技术文章索引
+  - `资料/公众号.md`：按全书篇、章、节归类的 **196 条**技术文章索引
   - `资料/知乎.md`：平铺列出 **11 条**知乎专栏与问答链接
   - `资料/其他.md`：**79 条**行业趋势、研发组织与工程效能精选收藏
 - **AI 协作与排版工具链**：内置 [`AGENTS.md`](./AGENTS.md) 资料入库与编写铁律，以及 [`.agents/skills/tech-explainer/`](./.agents/skills/tech-explainer/SKILL.md) 中文技术写作与公众号 HTML 渲染 Skill
@@ -42,6 +42,8 @@ llm-to-agent/
 │   ├── D · Agent 系统架构与协作/
 │   ├── E · Agent 可观测、评测与持续优化/
 │   └── F · Agent 安全与生产化/
+├── .github/workflows/audit.yml  # GitHub Actions 自动验收门禁（Push / PR 自动运行双自检）
+├── .githooks/pre-commit         # 本地 Git 提交前门禁钩子（通过 scripts/install_hooks.py 启用）
 ├── scripts/                     # 固定化构建与验收脚本（SVG→2×PNG、HTML 渲染、预发布与全库自检）
 ├── .agents/skills/tech-explainer/  # 随库收录的中文技术写作与微信 HTML 排版 Skill
 └── AGENTS.md                    # 面向 AI Agent 的资料入库、汇编与发布协作规范
@@ -114,6 +116,7 @@ llm-to-agent/
 2. **GitHub 直接在线阅读**：直接点击上方章节索引、发布成品目录，或进入 [`资料/公众号.md`](./资料/公众号.md)、[`资料/知乎.md`](./资料/知乎.md) 查阅精选资料。
 3. **配合 AI Agent 协作维护**：仓库内置 [`AGENTS.md`](./AGENTS.md)、[`.agents/skills/tech-explainer/`](./.agents/skills/tech-explainer/SKILL.md) 及 [`scripts/`](./scripts/) 自动化脚本，支持一键完成增量构建与全库质检：
    ```sh
+   python3 scripts/install_hooks.py             # 一键启用本地 pre-commit 提交前自检钩子
    python3 scripts/build_release.py             # 增量渲染过期 SVG->2×PNG 与微信 HTML（支持 --chapter / --section）
    python3 scripts/audit_release.py --strict    # 一键预发布验收（文风、排版、配图、HTML、清单与占比核算）
    python3 scripts/audit_repo.py --stats        # 全库双链、原文库、资料表去重计数与各章统计自检
