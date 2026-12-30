@@ -339,7 +339,7 @@ def main() -> int:
     table_stats = check_link_tables(errors, warnings)
     readme_stats = check_readme(errors)
 
-    pub_mds = [p for p in glob.glob(str(PUB_ROOT / "*" / "*" / "*" / "*.md")) if "发布清单" not in Path(p).name]
+    pub_mds = sorted(glob.glob(str(PUB_ROOT / "*" / "*" / "*" / "微信公众号.md")))
 
     report = {
         "error_count": len(errors),

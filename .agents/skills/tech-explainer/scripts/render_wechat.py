@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 TEMPLATE = Path(__file__).resolve().parents[1] / 'assets' / 'wechat-template.html'
@@ -420,6 +420,157 @@ def wrap_tables_for_mobile(doc):
             parent.insert(idx, wrapper)
 
 
+def detect_github_repo(source: Path):
+    """Return (repo_root, owner_repo, branch) if source is inside a GitHub git repo, else None."""
+    cur = source.parent.resolve()
+    repo_root = None
+    for p in (cur, *cur.parents):
+        if (p / '.git').exists():
+            repo_root = p
+            break
+    if repo_root is None:
+        return None
+    git_cfg = repo_root / '.git' / 'config'
+    if not git_cfg.is_file():
+        return None
+    cfg_txt = git_cfg.read_text(encoding='utf-8', errors='ignore')
+    m = re.search(r'github\.com[:/]([^/\s]+/[^/\s.]+?)(?:\.git)?\s*$', cfg_txt, re.M)
+    if not m:
+        return None
+    return repo_root, m.group(1), 'main'
+
+
+def fix_commonmark_bold_for_zhihu(line: str) -> str:
+    """Safely normalize **bold** spans left-to-right so CommonMark/Zhihu Markdown never leaks literal **."""
+    if '**' not in line:
+        return line
+    inline_code_re = re.compile(r'(`+[^`]*`+)')
+    bold_re = re.compile(r'\*\*([^\n*]+?(?:\*[^\n*]+?)*)\*\*')
+    punct_set = set('“”‘’（）()【】[]《》<>「」『』，。；：、！？,.!?:;—–-')
+
+    def _fix_segment(seg: str) -> str:
+        if '**' not in seg:
+            return seg
+        codes = {}
+
+        def _stash(m):
+            k = f'ZXQIC{len(codes)}ZXQ'
+            codes[k] = m.group(0)
+            return k
+
+        protected = inline_code_re.sub(_stash, seg)
+        out = []
+        last = 0
+        for m in bold_re.finditer(protected):
+            prefix = protected[last:m.start()]
+            inner = m.group(1)
+            after_char = protected[m.end():m.end() + 1]
+            before_char = (out[-1][-1:] if out and not prefix else prefix[-1:]) if (prefix or out) else ''
+
+            trail_punct = ''
+            if len(inner) > 1 and inner[-1] in '。；：，、' and after_char and not after_char.isspace():
+                trail_punct = inner[-1]
+                inner = inner[:-1]
+
+            need_lead = bool(before_char and not before_char.isspace() and before_char not in punct_set and inner and inner[0] in punct_set)
+            eff_after = trail_punct or after_char
+            need_trail = bool(eff_after and not eff_after.isspace() and eff_after not in punct_set and inner and inner[-1] in punct_set)
+
+            out.append(prefix)
+            if need_lead:
+                out.append(' ')
+            out.append(f'**{inner}**')
+            if need_trail:
+                out.append(' ')
+            if trail_punct:
+                out.append(trail_punct)
+            last = m.end()
+        out.append(protected[last:])
+        res = ''.join(out)
+        for k, v in codes.items():
+            res = res.replace(k, v)
+        return res
+
+    if line.lstrip().startswith('|') and line.rstrip().endswith('|'):
+        return '|'.join(_fix_segment(c) for c in line.split('|'))
+    return _fix_segment(line)
+
+
+def build_zhihu_markdown(source: Path, raw_title: str, body_md: str):
+    """Build Zhihu-Column-import-ready Markdown, clean title and clickable HTML footer."""
+    m_pref = re.match(r'^《从LLM到Agent》\s*([S]?\d+\.\d+)\s*[｜|]\s*(.+)$', raw_title)
+    zhihu_title = m_pref.group(2).strip() if m_pref else raw_title
+    sec_num = m_pref.group(1) if m_pref else ''
+
+    gh = detect_github_repo(source)
+    lines = body_md.splitlines()
+    out_lines = [f'# {zhihu_title}', '']
+    in_code = False
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        s = line.strip()
+        if s.startswith('```') or s.startswith('~~~'):
+            in_code = not in_code
+            out_lines.append(line)
+            i += 1
+            continue
+        if in_code:
+            out_lines.append(line)
+            i += 1
+            continue
+
+        m_img = re.match(r'^!\[([^\]]*)\]\(([^)]+)\)$', s)
+        if m_img:
+            alt_text, img_rel = m_img.group(1).strip(), m_img.group(2).strip()
+            j = i + 1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            caption = alt_text
+            consumed = False
+            if j < len(lines):
+                m_cap = re.match(r'^\*(图\s*\d+[^*]+)\*$', lines[j].strip())
+                if m_cap:
+                    caption = m_cap.group(1).strip()
+                    consumed = True
+
+            img_target = img_rel
+            img_file = (source.parent / unquote(img_rel)).resolve()
+            if gh and img_file.is_file():
+                repo_root, owner_repo, branch = gh
+                try:
+                    rel_posix = img_file.relative_to(repo_root).as_posix()
+                    enc = '/'.join(quote(seg, safe='') for seg in rel_posix.split('/'))
+                    img_target = f'https://cdn.jsdelivr.net/gh/{owner_repo}@{branch}/{enc}'
+                except ValueError:
+                    pass
+            out_lines.append(f'![{caption}]({img_target})')
+            i = (j + 1) if consumed else (i + 1)
+            continue
+
+        out_lines.append(fix_commonmark_bold_for_zhihu(line))
+        i += 1
+
+    footer_html = ''
+    if gh and sec_num:
+        _, owner_repo, _ = gh
+        repo_url = f'https://github.com/{owner_repo}'
+        out_lines.extend([
+            '',
+            '---',
+            '',
+            f'> 本文为《从大模型到智能体》系列专栏第 **{sec_num}** 节。完整目录、配图源码与持续更新见 GitHub 开源仓库：[{owner_repo}]({repo_url})',
+        ])
+        footer_html = (
+            '<hr style="border:0;border-top:1px solid #e2eaf2;margin:28px 0;">'
+            '<blockquote style="margin:18px 0;padding:12px 16px;border-left:3px solid #056DE8;background:#f5f9ff;border-radius:0 4px 4px 0;">'
+            f'<p style="margin:0;color:#53667a;font-size:14.5px;line-height:1.8;">本文为《从大模型到智能体》系列专栏第 <strong style="color:#056DE8;font-weight:700;">{html.escape(sec_num)}</strong> 节。完整目录、配图源码与持续更新见 GitHub 开源仓库：'
+            f'<a href="{repo_url}" target="_blank" rel="noopener noreferrer" style="color:#056DE8;text-decoration:none;border-bottom:1px solid rgba(5,109,232,0.35);">{html.escape(owner_repo)}</a></p>'
+            '</blockquote>'
+        )
+    return zhihu_title, '\n'.join(out_lines).rstrip() + '\n', footer_html
+
+
 def render(source):
     if not shutil.which('pandoc'):
         raise ValueError('需要 Pandoc 3，请检查 pandoc 是否在 PATH 中')
@@ -470,9 +621,25 @@ def render(source):
         else '升级版腾讯技术工程风，可直接复制到公众号编辑器'
     )
 
+    zhihu_title, zhihu_md, zhihu_footer_html = build_zhihu_markdown(source, title, body_md)
+    zhihu_filename = source.stem + '-知乎.md'
+
     template = TEMPLATE.read_text(encoding='utf-8')
-    parts = {'TITLE': html.escape(title), 'META': meta_html, 'ARTICLE': body, 'STATUS': status}
-    rendered = re.sub(r'@@(TITLE|META|ARTICLE|STATUS)@@', lambda m: parts[m[1]], template)
+    parts = {
+        'TITLE': html.escape(title),
+        'META': meta_html,
+        'ARTICLE': body,
+        'STATUS': status,
+        'ZHIHU_TITLE': html.escape(zhihu_title),
+        'ZHIHU_MD': html.escape(zhihu_md),
+        'ZHIHU_FILENAME': html.escape(zhihu_filename, quote=True),
+        'ZHIHU_FOOTER_HTML': zhihu_footer_html,
+    }
+    rendered = re.sub(
+        r'@@(TITLE|META|ARTICLE|STATUS|ZHIHU_TITLE|ZHIHU_MD|ZHIHU_FILENAME|ZHIHU_FOOTER_HTML)@@',
+        lambda m: parts[m[1]],
+        template,
+    )
 
     # Self-check for leaked ** outside <pre>
     no_pre = re.sub(r'<pre[^>]*>.*?</pre>', '', body, flags=re.S)

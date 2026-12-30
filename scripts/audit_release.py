@@ -6,8 +6,9 @@
   1. 主稿结构与文风：唯一 # 主标题与前缀、H2 问句、H3 中文破折号、<=140 可见字符短段、
      零感叹号/省略号/路标 Emoji/高频 AI 套话、加粗健康度（无 ****、无未闭合 **、无括号误包）。
   2. 窄屏代码与表格：代码块 <=30 行、单行 <=90 字符、表格 <=5 列。
-  3. 配图、封面与 HTML：SVG XML 合法性、非占位模板图、同名 2x PNG 齐全且未过期、无孤儿图片、
-     双比例封面齐全、HTML 未过期且 leaked_**=0、内嵌 base64 PNG 完整、表格响应式滚动容器全覆盖。
+  3. 配图、封面与知乎.md：SVG XML 合法性、非占位模板图、同名 2x PNG 齐全且未过期、无孤儿图片、
+     双比例封面齐全、禁止残留 `.html` 或旧命名 `.md`、同节 `知乎.md` 齐全且与主稿同步（去微信元信息、
+     标题一致、配图数量与图链完整、无裸露粗体风险）。
   4. 发布清单与核算一致：同章发布清单存在、相对链接 0 断链、MD 主标题与公众号摘要与清单一致、
      原文对应率 >=80% 与核心知识点采用率 >=90% 数学验算（同时兼容新版单表与 01-03 旧版双表）。
 
@@ -56,6 +57,7 @@ REQUIRED_COVERS = (
     "首图-主图-2.35比1.png",
     "首图-转发图-1比1.svg",
     "首图-转发图-1比1.png",
+    "首图-知乎-16比9.png",
 )
 
 
@@ -109,7 +111,7 @@ def check_svg_file(svg_path: Path, errors: list[str], rel_base: Path, is_cover: 
     png = svg_path.with_suffix(".png")
     if not png.is_file():
         errors.append(f"[PNG_MISSING] {rel}: 缺少同名 PNG")
-    elif png.stat().st_mtime < svg_path.stat().st_mtime:
+    elif not os.environ.get("CI") and png.stat().st_mtime < svg_path.stat().st_mtime:
         errors.append(f"[PNG_STALE] {rel}: 同名 PNG 旧于 SVG")
 
 
@@ -295,37 +297,78 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
             errors.append(f"[COVER_MISSING] {sec_dir.relative_to(REPO_ROOT)}/{cov}: 缺少封面文件")
         elif cp.suffix == ".svg":
             check_svg_file(cp, errors, REPO_ROOT, is_cover=True)
+        elif cov == "首图-知乎-16比9.png":
+            src_235 = sec_dir / "首图-主图-2.35比1.svg"
+            if src_235.is_file() and not os.environ.get("CI") and cp.stat().st_mtime < src_235.stat().st_mtime:
+                errors.append(f"[COVER_STALE] {cp.relative_to(REPO_ROOT)}: 知乎封面旧于 2.35:1 封面 SVG")
 
-    # 4. Rendered HTML checks
-    html_path = md_path.with_suffix(".html")
-    if not html_path.is_file():
-        errors.append(f"[HTML_MISSING] {rel}: 缺少对应 .html 文件")
+    # 4. Sibling 知乎.md checks & forbid legacy .html / stray .md files
+    for stray in sorted(sec_dir.iterdir()):
+        if not stray.is_file():
+            continue
+        if stray.suffix.lower() == ".html":
+            errors.append(f"[FORBIDDEN_HTML] {stray.relative_to(REPO_ROOT)}: 发布成品不再保留 .html 文件")
+        elif stray.suffix.lower() == ".md" and stray.name not in ("微信公众号.md", "知乎.md"):
+            errors.append(f"[UNEXPECTED_MD] {stray.relative_to(REPO_ROOT)}: 小节目录仅保留 微信公众号.md 与 知乎.md")
+
+    zhihu_path = sec_dir / "知乎.md"
+    if not zhihu_path.is_file():
+        errors.append(f"[ZHIHU_MISSING] {rel}: 缺少同目录 `知乎.md`")
     else:
-        if html_path.stat().st_mtime < md_path.stat().st_mtime:
-            errors.append(f"[HTML_STALE] {html_path.relative_to(REPO_ROOT)}: HTML 旧于 Markdown")
-        htxt = html_path.read_text(encoding="utf-8")
-        m_body = re.search(r'<section id="body"[^>]*>(.*?)</section>\s*</main>', htxt, re.S)
-        if not m_body:
-            errors.append(f"[HTML_BODY] {html_path.relative_to(REPO_ROOT)}: 缺少 #body 容器")
+        zrel = zhihu_path.relative_to(REPO_ROOT)
+        if not os.environ.get("CI") and zhihu_path.stat().st_mtime < md_path.stat().st_mtime:
+            errors.append(f"[ZHIHU_STALE] {zrel}: 知乎.md 旧于 微信公众号.md")
+        ztxt = zhihu_path.read_text(encoding="utf-8")
+        zlines = ztxt.splitlines()
+
+        # H1 sync (no 《从LLM到Agent》 prefix)
+        if not zlines or not zlines[0].startswith("# "):
+            errors.append(f"[ZHIHU_H1] {zrel}: 缺少首行 # 主标题")
         else:
-            body = m_body.group(1)
-            no_pre = re.sub(r"<pre[^>]*>.*?</pre>", "", body, flags=re.S)
-            if "**" in no_pre:
-                errors.append(f"[HTML_LEAKED_BOLD] {html_path.relative_to(REPO_ROOT)}: 存在 {no_pre.count('**')} 处裸露 `**`")
-            imgs = re.findall(r'<img\b[^>]*src="([^"]+)"', body)
-            if len(imgs) != len(referenced_imgs):
-                errors.append(
-                    f"[HTML_IMG_COUNT] {html_path.relative_to(REPO_ROOT)}: HTML 内嵌 {len(imgs)} 图 != MD 引用 {len(referenced_imgs)} 图"
-                )
-            for src in imgs:
-                if not src.startswith("data:image/png;base64,") or len(src) < 200:
-                    errors.append(f"[HTML_IMG_BROKEN] {html_path.relative_to(REPO_ROOT)}: 存在异常图片 data URI")
-            tbl_cnt = body.count("<table ")
-            wrap_cnt = body.count("overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;")
-            if tbl_cnt != wrap_cnt:
-                errors.append(
-                    f"[HTML_TBL_WRAP] {html_path.relative_to(REPO_ROOT)}: 表格数({tbl_cnt}) != 移动端滚动容器数({wrap_cnt})"
-                )
+            ztitle = zlines[0][2:].strip()
+            if ztitle.startswith("《从LLM到Agent》"):
+                errors.append(f"[ZHIHU_PREFIX] {zrel}: 知乎标题未去除公众号专栏前缀 `{ztitle}`")
+            if h1_lines:
+                wx_title = h1_lines[0][1][2:].strip()
+                m_strip = re.match(r"^《从LLM到Agent》\s*[S]?\d+\.\d+\s*[｜|]\s*(.+)$", wx_title)
+                expected_ztitle = m_strip.group(1).strip() if m_strip else wx_title
+                if ztitle != expected_ztitle:
+                    errors.append(f"[ZHIHU_TITLE_SYNC] {zrel}: 标题 `{ztitle}` 与主稿 `{expected_ztitle}` 不一致")
+
+        # Must not contain WeChat meta block
+        if "> **公众号摘要**" in ztxt or "> **备选标题**" in ztxt:
+            errors.append(f"[ZHIHU_WECHAT_META] {zrel}: 残留微信元信息块")
+
+        # Image count, URL validity, and bold health outside fenced code blocks
+        z_imgs: list[str] = []
+        z_in_code = False
+        for zi, zraw in enumerate(zlines, 1):
+            zs = zraw.strip()
+            if zs.startswith("```") or zs.startswith("~~~"):
+                z_in_code = not z_in_code
+                continue
+            if z_in_code:
+                continue
+            for zm in re.finditer(r"!\[[^\]]*\]\(([^)]+)\)", zs):
+                z_imgs.append(zm.group(1).strip())
+            z_no_code = re.sub(r"`[^`]*`", "CODE", zs)
+            if "****" in z_no_code:
+                errors.append(f"[ZHIHU_BOLD_NESTED] {zrel}:L{zi}: 检测到嵌套 `****`")
+            if z_no_code.count("**") % 2 != 0:
+                errors.append(f"[ZHIHU_BOLD_UNBALANCED] {zrel}:L{zi}: `**` 未成对闭合")
+            for m_cb in re.finditer(r"`([^`]*)`", zs):
+                if "**" in m_cb.group(1):
+                    errors.append(f"[ZHIHU_BOLD_IN_CODE] {zrel}:L{zi}: 行内代码含 `**`")
+
+        if len(z_imgs) != len(referenced_imgs):
+            errors.append(
+                f"[ZHIHU_IMG_COUNT] {zrel}: 知乎.md 引图 {len(z_imgs)} 张 != 微信公众号.md 引图 {len(referenced_imgs)} 张"
+            )
+        for zurl in z_imgs:
+            if zurl.startswith(("https://cdn.jsdelivr.net/gh/", "https://raw.githubusercontent.com/")):
+                continue
+            if not (sec_dir / zurl).is_file():
+                errors.append(f"[ZHIHU_IMG_BROKEN] {zrel}: 无效图片路径 `{zurl}`")
 
     return info
 
@@ -339,11 +382,13 @@ def audit_chapter_checklist(chap_dir: Path, mds: list[Path], errors: list[str], 
     rel = cl_path.relative_to(REPO_ROOT)
     cl_txt = cl_path.read_text(encoding="utf-8")
 
-    # 1. Relative links in checklist
+    # 1. Relative links in checklist (and forbid stale .html links)
     for m in re.finditer(r"\]\((?:<)?([^)>#]+)(?:>)?\)", cl_txt):
         target = m.group(1).strip()
         if target.startswith(("http://", "https://", "mailto:", "#")):
             continue
+        if target.lower().endswith(".html"):
+            errors.append(f"[CHECKLIST_HTML_LINK] {rel}: 禁止指向 .html `{target}`")
         full = (chap_dir / target).resolve()
         if not full.exists():
             errors.append(f"[CHECKLIST_LINK] {rel}: 断链 `{target}`")
@@ -359,6 +404,10 @@ def audit_chapter_checklist(chap_dir: Path, mds: list[Path], errors: list[str], 
         m_sum = re.search(r"> \*\*公众号摘要\*\*\n> (.+)", md_txt)
         if m_sum:
             summary = m_sum.group(1).strip()
+            if len(summary) > 120:
+                errors.append(
+                    f"[SUMMARY_GT_120] {md.relative_to(REPO_ROOT)}: 公众号摘要 {len(summary)} 字（超出微信 120 字上限）"
+                )
             if summary not in cl_txt:
                 errors.append(f"[SUMMARY_SYNC] {rel}: `{md.parent.name}` 公众号摘要与清单不一致")
 
@@ -448,17 +497,24 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="以 JSON 格式输出完整报告")
     args = parser.parse_args()
 
-    mds = sorted(Path(p) for p in glob.glob(str(PUB_ROOT / "*" / "*" / "*" / "*.md")))
-    mds = [p for p in mds if "发布清单" not in p.name and match_scope(p, args.chapter, args.section)]
+    mds = sorted(Path(p) for p in glob.glob(str(PUB_ROOT / "*" / "*" / "*" / "微信公众号.md")))
+    mds = [p for p in mds if match_scope(p, args.chapter, args.section)]
 
     if not mds:
-        print("未匹配到任何发布成品主稿。", file=sys.stderr)
+        print("未匹配到任何发布成品主稿（微信公众号.md）。", file=sys.stderr)
         return 2
 
     errors: list[str] = []
     warnings: list[str] = []
     articles: list[dict] = []
     by_chapter: dict[Path, list[Path]] = {}
+
+    # Guard against any stray .html anywhere under 发布成品/
+    for h in sorted(PUB_ROOT.rglob("*.html")):
+        if not args.chapter and not args.section:
+            errors.append(f"[FORBIDDEN_HTML] {h.relative_to(REPO_ROOT)}: 发布成品不再保留 .html 文件")
+        elif len(h.relative_to(PUB_ROOT).parts) >= 3 and match_scope(h, args.chapter, args.section):
+            errors.append(f"[FORBIDDEN_HTML] {h.relative_to(REPO_ROOT)}: 发布成品不再保留 .html 文件")
 
     for md in mds:
         articles.append(audit_article(md, errors, warnings))

@@ -7,11 +7,19 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;color:#1b2736}
-header,main{max-width:710px;margin:auto;background:#fff;padding:18px 28px}
-header{position:sticky;top:0;border-bottom:1px solid #e2eaf2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:10}
-button{font:inherit;font-size:14px;padding:8px 14px;border:1px solid #c9ddf2;border-radius:6px;background:#fff;color:#3b82d6;cursor:pointer;font-weight:500}
-button:last-of-type{background:#3b82d6;border-color:#3b82d6;color:#fff}
-output{font-size:13px;color:#6b7785}
+header,main{max-width:710px;margin:auto;background:#fff;padding:16px 28px}
+header{position:sticky;top:0;border-bottom:1px solid #e2eaf2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:10}
+.mode-tabs{display:inline-flex;border:1px solid #cfe0f2;border-radius:6px;overflow:hidden;margin-right:4px}
+.mode-tabs button{border:0;border-radius:0;padding:6px 12px;font-size:13px;background:#f7f9fc;color:#53667a}
+.mode-tabs button.active{background:#3b82d6;color:#fff;font-weight:600}
+body.mode-zhihu .mode-tabs{border-color:#b3d4fc}
+body.mode-zhihu .mode-tabs button.active{background:#056DE8;color:#fff}
+.actions{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:13.5px;padding:7px 12px;border:1px solid #c9ddf2;border-radius:6px;background:#fff;color:#3b82d6;cursor:pointer;font-weight:500}
+button.primary{background:#3b82d6;border-color:#3b82d6;color:#fff}
+button.zhihu-primary{background:#056DE8;border-color:#056DE8;color:#fff}
+button.zhihu{border-color:#b3d4fc;background:#f2f7ff;color:#056DE8}
+output{font-size:13px;color:#6b7785;flex-basis:100%}
 .meta-card{margin:0 0 20px;padding:12px 16px;background:#f7f9fc;border:1px solid #dce6f0;border-radius:6px;font-size:13.5px;line-height:1.7;color:#3e4753}
 .meta-card summary{cursor:pointer;font-weight:700;color:#3b82d6}
 .meta-card p{margin:6px 0}
@@ -19,42 +27,207 @@ output{font-size:13px;color:#6b7785}
 .meta-card code{font:13px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#1e6bb8;background:#eff5fc;padding:1px 4px;border-radius:3px}
 h1{font-size:24px;line-height:1.48;text-wrap:balance;overflow-wrap:anywhere;margin:8px 0 20px;color:#111}
 main{padding-bottom:52px}
+#zhihu-body strong[data-zhihu-term]{cursor:pointer;border-bottom:1px dashed rgba(5,109,232,0.38);transition:opacity .15s}
+#zhihu-body strong[data-zhihu-term]:hover{opacity:.78}
 @media(max-width:520px){header,main{padding:14px 20px}h1{font-size:22px}}
 @media print{header,.meta-card{display:none}body{background:white}}
 </style>
 </head>
-<body>
-<header><button data-copy="title">复制标题</button><button data-copy="body">复制正文</button><output role="status">@@STATUS@@</output></header>
-<main>
+<body class="mode-wechat">
+<header>
+  <div class="mode-tabs" role="tablist" aria-label="预览模式">
+    <button type="button" class="active" data-mode="wechat">微信预览</button>
+    <button type="button" data-mode="zhihu">知乎预览</button>
+  </div>
+  <div class="actions" id="wechat-actions">
+    <button type="button" data-copy="title">复制标题</button>
+    <button type="button" class="primary" data-copy="body">复制微信正文</button>
+  </div>
+  <div class="actions" id="zhihu-actions" hidden>
+    <button type="button" class="zhihu" data-zhihu="copy-title">复制知乎标题</button>
+    <button type="button" class="zhihu-primary" data-zhihu="copy-rich">复制知乎正文</button>
+    <button type="button" class="zhihu" data-zhihu="copy-md">复制知乎MD</button>
+    <button type="button" class="zhihu" data-zhihu="download-md">下载知乎MD</button>
+  </div>
+  <output role="status">@@STATUS@@</output>
+</header>
+<main id="wechat-main">
 @@META@@<h1 id="title">@@TITLE@@</h1>
 <section id="body" style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue','Microsoft YaHei',sans-serif;font-size:15.5px;line-height:1.85;color:#3e4753;text-align:left;overflow-wrap:anywhere;word-break:normal;letter-spacing:0.4px;">@@ARTICLE@@</section>
 </main>
+<main id="zhihu-main" hidden>
+<h1 id="zhihu-title">@@ZHIHU_TITLE@@</h1>
+<section id="zhihu-body" style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue','Microsoft YaHei',sans-serif;font-size:15.5px;line-height:1.85;color:#191b1f;text-align:left;overflow-wrap:anywhere;word-break:normal;letter-spacing:0.2px;"></section>
+</main>
+<textarea id="zhihu-md" data-filename="@@ZHIHU_FILENAME@@" hidden>@@ZHIHU_MD@@</textarea>
+<template id="zhihu-footer-tpl">@@ZHIHU_FOOTER_HTML@@</template>
 <script>
-for(const button of document.querySelectorAll("button")){
+const ZHIHU_BLUE="#056DE8";
+const statusEl=document.querySelector("output");
+const wechatMain=document.getElementById("wechat-main");
+const zhihuMain=document.getElementById("zhihu-main");
+const wechatActions=document.getElementById("wechat-actions");
+const zhihuActions=document.getElementById("zhihu-actions");
+const zhihuBody=document.getElementById("zhihu-body");
+const zhihuTitle=document.getElementById("zhihu-title");
+const zhihuEl=document.getElementById("zhihu-md");
+const zhihuFooterTpl=document.getElementById("zhihu-footer-tpl");
+let zhihuBuilt=false;
+
+function buildZhihuPreview(){
+  if(zhihuBuilt) return;
+  const src=document.getElementById("body");
+  zhihuBody.innerHTML="";
+  for(const node of src.childNodes){
+    zhihuBody.appendChild(node.cloneNode(true));
+  }
+  // Apply Zhihu brand blue (#056DE8) to headings, links, lead quote and bold terms
+  for(const h2 of zhihuBody.querySelectorAll("h2")){
+    h2.style.borderLeftColor=ZHIHU_BLUE;
+  }
+  const firstBq=zhihuBody.querySelector("blockquote");
+  if(firstBq&&firstBq.style.borderLeftColor){
+    firstBq.style.borderLeftColor=ZHIHU_BLUE;
+  }
+  for(const a of zhihuBody.querySelectorAll("a")){
+    a.style.color=ZHIHU_BLUE;
+    a.style.borderBottomColor="rgba(5,109,232,0.35)";
+    if(!a.getAttribute("href").startsWith("#")){
+      a.target="_blank";
+      a.rel="noopener noreferrer";
+    }
+  }
+  for(const st of zhihuBody.querySelectorAll("strong")){
+    if(st.closest("th")) continue;
+    st.style.color=ZHIHU_BLUE;
+    st.style.fontWeight="700";
+    const term=(st.textContent||"").trim();
+    const isShortTerm=term.length>=2&&term.length<=24&&!/^表\s*\d/.test(term)&&!/[。！？]/.test(term);
+    if(isShortTerm&&!st.closest("a")){
+      st.dataset.zhihuTerm=term;
+      st.title="点击在知乎搜索“"+term+"”";
+      st.onclick=(e)=>{
+        e.stopPropagation();
+        window.open("https://www.zhihu.com/search?type=content&q="+encodeURIComponent(term),"_blank","noopener,noreferrer");
+      };
+    }
+  }
+  for(const th of zhihuBody.querySelectorAll("th")){
+    th.style.color=ZHIHU_BLUE;
+    th.style.background="#eef5ff";
+    th.style.borderColor="#c7ddfa";
+  }
+  if(zhihuFooterTpl&&zhihuFooterTpl.innerHTML.trim()){
+    const wrap=document.createElement("div");
+    wrap.innerHTML=zhihuFooterTpl.innerHTML;
+    while(wrap.firstChild) zhihuBody.appendChild(wrap.firstChild);
+  }
+  zhihuBuilt=true;
+}
+
+function setMode(mode){
+  const isZhihu=mode==="zhihu";
+  if(isZhihu) buildZhihuPreview();
+  document.body.classList.toggle("mode-zhihu",isZhihu);
+  document.body.classList.toggle("mode-wechat",!isZhihu);
+  wechatMain.hidden=isZhihu;
+  zhihuMain.hidden=!isZhihu;
+  wechatActions.hidden=isZhihu;
+  zhihuActions.hidden=!isZhihu;
+  for(const b of document.querySelectorAll(".mode-tabs button")){
+    b.classList.toggle("active",b.dataset.mode===mode);
+  }
+  statusEl.textContent=isZhihu
+    ?"知乎预览（品牌蓝 #056DE8 加粗，加粗词与外链均可点击；支持复制正文或导出知乎 MD）"
+    :"@@STATUS@@";
+}
+
+for(const b of document.querySelectorAll(".mode-tabs button")){
+  b.onclick=()=>setMode(b.dataset.mode);
+}
+
+async function copyPlainText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    return true;
+  }catch{
+    const ta=document.createElement("textarea");
+    ta.value=text;
+    ta.style.cssText="position:fixed;opacity:0;pointer-events:none";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok=false;
+    try{ok=document.execCommand("copy")}catch{}
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+async function copyRichSection(el,okMsg){
+  const plain=el.innerText;
+  const rich=el.cloneNode(true);
+  rich.removeAttribute("id");
+  for(const st of rich.querySelectorAll("strong[data-zhihu-term]")){
+    st.removeAttribute("data-zhihu-term");
+    st.removeAttribute("title");
+  }
+  try{
+    await navigator.clipboard.write([new ClipboardItem({
+      "text/html":new Blob([rich.outerHTML],{type:"text/html"}),
+      "text/plain":new Blob([plain],{type:"text/plain"})
+    })]);
+    statusEl.textContent=okMsg;
+    return;
+  }catch{
+    const selection=window.getSelection();
+    const range=document.createRange();
+    range.selectNodeContents(el);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    let ok=false;
+    try{ok=document.execCommand("copy")}catch{}
+    if(!ok){statusEl.textContent="已选中，请按 ⌘C 或 Ctrl+C 复制";return}
+    selection.removeAllRanges();
+    statusEl.textContent=okMsg;
+  }
+}
+
+for(const button of document.querySelectorAll("button[data-copy]")){
   button.onclick=async()=>{
     const el=document.getElementById(button.dataset.copy);
-    const status=document.querySelector("output");
-    const plain=el.innerText;
-    const rich=el.cloneNode(true);
-    rich.removeAttribute("id");
-    try{
-      if(el.id==="title") await navigator.clipboard.writeText(plain);
-      else await navigator.clipboard.write([new ClipboardItem({
-        "text/html":new Blob([rich.outerHTML],{type:"text/html"}),
-        "text/plain":new Blob([plain],{type:"text/plain"})
-      })]);
-    }catch{
-      const selection=window.getSelection();
-      const range=document.createRange();
-      range.selectNodeContents(el);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      let ok=false;
-      try{ok=document.execCommand("copy")}catch{}
-      if(!ok){status.textContent="已选中，请按 ⌘C 或 Ctrl+C 复制";return}
-      selection.removeAllRanges();
+    if(el.id==="title"){
+      const ok=await copyPlainText(el.innerText);
+      statusEl.textContent=ok?"标题已复制":"复制失败";
+    }else{
+      await copyRichSection(el,el.querySelector("img")?"微信正文已复制，请核对粘贴后的图片":"微信正文已复制");
     }
-    status.textContent=el.id==="title"?"标题已复制":el.querySelector("img")?"正文已复制，请核对粘贴后的图片":"正文已复制";
+  };
+}
+
+for(const button of document.querySelectorAll("button[data-zhihu]")){
+  button.onclick=async()=>{
+    const act=button.dataset.zhihu;
+    if(act==="copy-title"){
+      const ok=await copyPlainText(zhihuTitle.innerText);
+      statusEl.textContent=ok?"知乎标题已复制":"复制失败";
+    }else if(act==="copy-rich"){
+      buildZhihuPreview();
+      await copyRichSection(zhihuBody,"知乎富文本正文已复制（品牌蓝 #056DE8 加粗）");
+    }else if(act==="copy-md"){
+      const ok=await copyPlainText(zhihuEl.value);
+      statusEl.textContent=ok?"知乎 Markdown 已复制（含远程图链与居中图注）":"复制失败，请点击“下载知乎MD”";
+    }else if(act==="download-md"){
+      const blob=new Blob([zhihuEl.value],{type:"text/markdown;charset=utf-8"});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;
+      a.download=zhihuEl.dataset.filename||"article-zhihu.md";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      statusEl.textContent="已下载 "+a.download+"，可在知乎专栏「写文章 → 导入文档」直接导入";
+    }
   };
 }
 </script>
