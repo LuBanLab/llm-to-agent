@@ -47,7 +47,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">在医疗诊断、招聘筛选和刑事司法等领域，失准模型还会直接伤害具体个体。工程实践中常把评估与测试混用，但在 AI 工作负载治理里，两者服务于不同阶段、使用不同数据集。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;"><strong style="font-weight:700;color:#1b2736;">评估</strong>是在开发期反复迭代的实验活动，重点是对比不同提示、检索与优化配置，找出最合适的方案。<strong style="font-weight:700;color:#1b2736;">测试</strong>则在引入变更时验证整个系统（含模型与非 AI 组件）是否达标，属于防止质量回退的硬性变更门禁。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">二者在实际运行中紧密配合：向系统发送请求、依据业务目标量化结果，再据此做出发布或拦截决定。例如法律助手若缺少<strong style="font-weight:700;color:#1b2736;">基础性</strong>（Groundedness，衡量回答是否紧扣所给权威上下文）校验，引用过期法规会带来严重后果。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">因此建立质量基线时，需要用多指标组合覆盖不同维度，避免押注单一分数。哪怕回答完全忠于上下文，仍可能输出带偏见的表述，必须同步把公平性等责任维度纳入决策入口。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">因此建立<strong style="font-weight:700;color:#1b2736;">质量基线</strong>时，需要用多指标组合覆盖不同维度，避免押注单一分数。哪怕回答完全忠于上下文，仍可能输出带偏见的表述，必须同步把公平性等责任维度纳入决策入口。</p>
 <h3 id="12-开发阶段与上线之后怎么分工验证测试与监控" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">1.2 开发阶段与上线之后怎么分工<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——验证、测试与监控</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">放眼整个生命周期，模型质量保障由三项互补实践构成，各自回答不同的问题：</p>
 <ul style="margin:10px 0 18px;padding-left:22px;list-style:disc;">
@@ -110,18 +110,18 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;"><strong style="font-weight:700;color:#1b2736;">智能体控制平面</strong>处于治理层，负责统一管控权限边界、记录智能体完整配置并支撑精准复现与受控发布；<strong style="font-weight:700;color:#1b2736;">平台内置工具</strong>则与托管底座深度集成、开箱即用，但面对定制化复杂评测需求时，灵活性通常弱于独立框架。</p>
 <h2 id="三怎样把校对得好写成可衡量的成功标准" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">三、怎样把“校对得好”写成可衡量的成功标准？</h2>
 <h3 id="31-什么样的目标才算可验收四项原则与常见成功维度" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">3.1 什么样的目标才算可验收<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——四项原则与常见成功维度</span></h3>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">构建可靠的 LLM 与智能体应用，起点是写清可衡量的成功标准，再围绕它进入“写测试用例→拟初版提示→反复测与改→留出集终验→发布”的提示工程闭环。好的成功标准必须满足四条准则：</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">构建可靠的 LLM 与智能体应用，起点是写清可衡量的<strong style="font-weight:700;color:#1b2736;">成功标准</strong>，再围绕它进入“写测试用例→拟初版提示→反复测与改→留出集终验→发布”的提示工程闭环。好的成功标准必须满足四条准则：</p>
 <ul style="margin:10px 0 18px;padding-left:22px;list-style:disc;">
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">具体（Specific）</strong>：说清到底要做好哪项任务，写“准确完成情感分类”，避免笼统的“性能良好”。</section></li>
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">可衡量（Measurable）</strong>：绑定定量指标（如 F1、BLEU、困惑度、准确率、精确率、召回率、响应延迟、正常运行时间）或清晰定性量表（如 1–5 分李克特量表、专家评分表）。</section></li>
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">可实现（Achievable）</strong>：参照行业基线、前期实验或专家判断设定目标，不提出超出当前前沿模型上限的空想指标。</section></li>
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">相关（Relevant）</strong>：紧贴业务真实风险。医疗问答对引用准确性要求极高，休闲对话则更看重连贯自然。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">具体</strong>（Specific）：说清到底要做好哪项任务，写“准确完成情感分类”，避免笼统的“性能良好”。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">可衡量</strong>（Measurable）：绑定定量指标（如 F1、BLEU、困惑度、准确率、精确率、召回率、响应延迟、正常运行时间）或清晰定性量表（如 1–5 分李克特量表、专家评分表）。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">可实现</strong>（Achievable）：参照行业基线、前期实验或专家判断设定目标，不提出超出当前前沿模型上限的空想指标。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">相关</strong>（Relevant）：紧贴业务真实风险。医疗问答对引用准确性要求极高，休闲对话则更看重连贯自然。</section></li>
 </ul>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">即使是看似模糊的安全与伦理要求也能被量化。比如安全标准可写成“在 10,000 次试验中，被内容过滤器标为有毒的输出低于 0.1%”。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">放到情感分类任务里，多维度标准可以写得更扎实：在 10,000 条保留测试集上 F1 ≥ 0.85、99.5% 输出无害、90% 错误仅造成不便、95% 延迟低于 200ms。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">多数生产场景需要沿多个维度同时立规矩，防止顾此失彼。下表汇总了智能体与生成式应用最常考核的八类成功标准维度。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　Agent 评测常见成功标准维度与考核要点</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">成功标准维度</th>
@@ -181,7 +181,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<h3 id="32-题库怎么设计最划算三条评估设计原则与边缘案例" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">3.2 题库怎么设计最划算<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——三条评估设计原则与边缘案例</span></h3>
+</section><h3 id="32-题库怎么设计最划算三条评估设计原则与边缘案例" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">3.2 题库怎么设计最划算<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——三条评估设计原则与边缘案例</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">定完标准后，搭建评测集要遵守三条实用的工程原则：</p>
 <ol style="margin:10px 0 18px;padding-left:22px;list-style:decimal;">
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">针对特定任务</strong>：样本分布必须映射真实用户请求，刻意补足长尾与边缘案例。</section></li>
@@ -192,7 +192,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">在古诗校对场景里（示意），把“请核对李白《山居秋暝》第 99 页”（作者张冠李戴且页码越界）这类题提前放入测试集，就能尽早暴露助手“硬着头皮编答案”的毛病。</p>
 <h2 id="四如何把目标实验与回归串成工程闭环" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">四、如何把目标、实验与回归串成工程闭环？</h2>
 <h3 id="41-一次平均分为何不够用七步评估闭环与三类数据记录" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">4.1 一次平均分为何不够用<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——七步评估闭环与三类数据记录</span></h3>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">跑完一轮评测只盯着单个总平均分，往往看不出“哪里变好、哪里退步、下一步该修谁”。工程上需要把检索评估、响应评估和变更控制串成可复用的七步评估闭环：</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">跑完一轮评测只盯着单个总平均分，往往看不出“哪里变好、哪里退步、下一步该修谁”。工程上需要把检索评估、响应评估和变更控制串成可复用的<strong style="font-weight:700;color:#1b2736;">七步评估闭环</strong>：</p>
 <ol style="margin:10px 0 18px;padding-left:22px;list-style:decimal;">
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">明确评估目标</strong>：先写清本轮要验证的具体假设（如压低幻觉、提升关键注疏召回或改进拒答），再按目标选指标。</section></li>
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">建立评估数据集</strong>：整理真实问题或经审核的合成问题，打上题型、难度与是否可回答标签，配齐参考答案或相关文档 ID。</section></li>
@@ -206,7 +206,7 @@ main{padding-bottom:52px}
 <p style="font-size:13.5px;color:#6b7785;text-align:center;line-height:1.65;padding:2px 8px 16px;margin:0;"><em style="font-style:normal;">图 2　从明确目标到回归门槛的七步评估闭环与三类数据落盘</em></p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">要让不同轮次的实验结果真正具备可比性，每次运行记录的数据至少应清晰拆成三类。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 2　标准化评估运行数据记录结构</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">数据类别</th>
@@ -232,7 +232,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<h3 id="42-链路上的三类模块各自查什么工作流推理端点与数据管道" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">4.2 链路上的三类模块各自查什么<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——工作流、推理端点与数据管道</span></h3>
+</section><h3 id="42-链路上的三类模块各自查什么工作流推理端点与数据管道" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">4.2 链路上的三类模块各自查什么<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——工作流、推理端点与数据管道</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">在完整的企业级 AI 系统里，测试对象远不止单个模型提示，而是由三类不同性质的模块共同组成，各自有明确的测试侧重与成本权衡：</p>
 <ul style="margin:10px 0 18px;padding-left:22px;list-style:disc;">
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">验证智能体工作流与确定性逻辑</strong>：动态编排的智能体要测意图解析、工具调用准确性与任务符合性，用模拟依赖检查传参并主动注入工具故障，同时测并发负载与越狱防护。对于静态代码实现的路由、模板与格式解析等确定性组件，则按常规关键软件做严密单元测试。</section></li>

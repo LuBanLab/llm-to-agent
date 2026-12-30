@@ -44,7 +44,7 @@ STYLES = {
     'blockquote': f'margin:20px 0;padding:14px 16px;border-left:3px solid {COLOR_QUOTE_BORDER};background:{COLOR_QUOTE_BG};border-radius:0 4px 4px 0;',
     'a': f'color:{COLOR_PRIMARY};text-decoration:none;border-bottom:1px solid #b6d4f4;overflow-wrap:anywhere;',
     'strong': f'font-weight:700;color:{COLOR_STRONG};',
-    'table': 'width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;',
+    'table': 'width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;',
     'th': f'padding:9px 10px;border:1px solid {COLOR_TH_BORDER};background:{COLOR_TH_BG};color:{COLOR_TH_TEXT};font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;',
     'td': CELL + 'font-size:14px;color:#283745;',
     'code': f'font:13.5px/1.6 {FONT_MONO};color:{COLOR_PRIMARY_TEXT};background:{COLOR_PRIMARY_LIGHT};padding:2px 5px;border-radius:3px;',
@@ -399,6 +399,27 @@ def pandoc_to_html(md_text):
     )
 
 
+def wrap_tables_for_mobile(doc):
+    """Wrap <table> in a touch-scrollable <section> so wide tables never crush on narrow mobile screens."""
+    for parent in list(doc.iter()):
+        for idx, child in enumerate(list(parent)):
+            if child.tag != 'table':
+                continue
+            first_tr = child.find('.//tr')
+            col_count = len(first_tr) if first_tr is not None else 0
+            if col_count >= 5:
+                existing = child.attrib.get('style', '')
+                child.set('style', existing + 'min-width:520px;')
+            wrapper = ET.Element('section')
+            wrapper.set(
+                'style',
+                'max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;',
+            )
+            parent.remove(child)
+            wrapper.append(child)
+            parent.insert(idx, wrapper)
+
+
 def render(source):
     if not shutil.which('pandoc'):
         raise ValueError('需要 Pandoc 3，请检查 pandoc 是否在 PATH 中')
@@ -430,6 +451,7 @@ def render(source):
     normalize_li_for_wechat(doc)
     state = {'img_count': 0, 'lead_done': False, 'seen_h2': False}
     style_tree(doc, source.parent, state)
+    wrap_tables_for_mobile(doc)
     # Keep the separator and technical term together on narrow screens.
     for heading in doc.iter('h3'):
         if len(heading) or not re.match(r'^\d+\.\d+ ', heading.text or ''):

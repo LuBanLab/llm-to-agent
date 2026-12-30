@@ -89,7 +89,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">给诗词问答模型设一组简化的参数。共 12 层，每层有 4 个键值头。每个头的键和值各有 64 个数，每个数占 2 字节。假定所有层都完整保留每个位置。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">一层的一个位置要存 (64 + 64) × 4 × 2 = 1,024 字节。12 层合计 12,288 字节，也就是 12 KiB。这里采用二进制容量单位，1 KiB 为 1,024 字节，1 MiB 为 1,024 KiB。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　单条序列的键值数据量，按每个位置 12 KiB 估算，末列以 MiB 为单位</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">位置数</th>
@@ -115,7 +115,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">如果同时回答十六位读者的问题，每条序列各有 4,096 个位置，彼此也不共享存储，合计就是 16 × 48 = 768 MiB。单条能放下的长文，多人同时读时就要再算一次。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">如果同时回答十六位读者的问题，每条序列各有 4,096 个位置，彼此也不共享存储，合计就是 16 × 48 = 768 MiB。单条能放下的长文，多人同时读时就要再算一次。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">这里数的是键和值本身。部署时，模型权重、计算过程的临时空间和缓存管理也要占内存。有的实现分块分配，有的提前预留，实际读到的<strong style="font-weight:700;color:#1b2736;">显存占用</strong>和表里的理论数可以不同。</p>
 <h3 id="32-查询头很多键值也要存同样多份吗mqa-与分组查询注意力gqa" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">3.2 查询头很多，键值也要存同样多份吗<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——MQA 与分组查询注意力（GQA）</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第 1.3 节介绍过多头注意力。每个<strong style="font-weight:700;color:#1b2736;">查询头</strong>都可以有各自的键和值，也可以让几个查询头使用同一组键和值。估算缓存容量时，重要的是实际有多少组键和值需要保存。</p>
@@ -144,7 +144,7 @@ main{padding-bottom:52px}
 <h3 id="43-同样叫缓存命中后究竟省了哪一步三种缓存机制对照" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">4.3 同样叫缓存，命中后究竟省了哪一步<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——三种缓存机制对照</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">同一个“缓存”可能指不同的东西。键值缓存保存模型计算的中间结果，提示缓存关注重复的输入能否复用。有些服务把相同前缀的键和值留给后续请求使用，这就用键值缓存实现了提示缓存。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 2　上下文窗口与三种缓存的区别</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">概念</th>
@@ -175,7 +175,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">拿“这里的‘还’怎么读”做个检查。若“明月何时照我还”已经从输入里删掉，单凭这个问题就难以确定读音。若原句还在，哪怕它的键和值已经算过，这行诗仍占着窗口里的位置。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">拿“这里的‘还’怎么读”做个检查。若“明月何时照我还”已经从输入里删掉，单凭这个问题就难以确定读音。若原句还在，哪怕它的键和值已经算过，这行诗仍占着窗口里的位置。</p>
 <h2 id="五放得下的资料模型一定能用好吗" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">五、放得下的资料，模型一定能用好吗？</h2>
 <h3 id="51-把同一条注释放到开头中间和结尾有何差异中间信息遗失与大海捞针" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">5.1 把同一条注释放到开头、中间和结尾有何差异<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——中间信息遗失与大海捞针</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">有些模型处理长输入时，利用中间位置的信息不如开头和结尾稳定。这种现象叫作<strong style="font-weight:700;color:#1b2736;">中间信息遗失</strong>。不同模型、不同任务的表现有差异，单看窗口标出的容量，很难知道在手头的文档上会怎样。</p>
@@ -194,7 +194,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">给示范留多少空间，也得算进<strong style="font-weight:700;color:#1b2736;">输入预算</strong>。增加一组例子，就少了一部分给原文、检索结果或回答的余量。如果增加的例子只是重复了已经清楚的格式，可以先删去，再检查回答是否仍然符合要求。</p>
 <h3 id="53-什么时候该把资料留在窗口外面大窗口与检索增强生成rag取舍" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">5.3 什么时候该把资料留在窗口外面<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——大窗口与检索增强生成（RAG）取舍</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">需要前后对读、比较全篇时，大窗口能把更多相关段落同时留下。只查一句诗的出处时，让模型每次从头处理整本诗集，额外的输入可能远多于真正需要的依据。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;"><strong style="font-weight:700;color:#1b2736;">检索增强生成</strong>（RAG）可以把完整材料放在外部，需要时先查出相关段落，连同问题送入窗口。这样可以反复使用同一批资料，窗口里只放本次需要的部分。<strong style="font-weight:700;color:#1b2736;">检索到哪些段落，也就决定了模型这次有哪些外部资料可用。</strong></p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;"><strong style="font-weight:700;color:#1b2736;">检索增强生成</strong>（RAG）可以把完整材料放在外部，需要时先查出相关段落，连同问题送入窗口。这样可以反复使用同一批资料，窗口里只放本次需要的部分。检索到哪些段落，也就决定了模型这次有哪些外部资料可用。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">需要概括一部很长的诗话，还可以把文字分段，先得到各段摘要，再汇总。如果任务要求核对一个字的异文，摘要里恰好省掉了这个字，就得保留能回到原文的路径。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">多步任务里，还要为工具返回的内容预留空间。应用可以在每轮检查长度，保留任务目标和必要的依据，避免一次很长的查询结果挤掉原来的要求，影响接下来要执行的动作。</p>
 <h2 id="六总结" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">六、总结</h2>

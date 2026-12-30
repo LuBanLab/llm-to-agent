@@ -67,9 +67,9 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">此外，多视角交叉审校也有明确前提。如果所有参与复核的智能体都用同一个基础模型、读取同一份有误的数据并共享同一套隐含假设，它们很可能集体认同同一个错误，交叉检查就无法保证正确性。</p>
 <h2 id="二怎么沿复杂度阶梯选出最省事的架构" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">二、怎么沿复杂度阶梯选出最省事的架构？</h2>
 <h3 id="21-从单次调用到多智能体编排架构复杂度阶梯" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">2.1 从单次调用到多智能体编排<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——架构复杂度阶梯</span></h3>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">智能体架构分布在一条连续的复杂度光谱上，每往上一级都会增加协调开销、端到端延迟与故障面。选型的基本原则很朴素：始终选择能可靠满足当前需求的最低复杂度层级。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">智能体架构分布在一条连续的复杂度光谱上，每往上一级都会增加<strong style="font-weight:700;color:#1b2736;">协调开销</strong>、端到端延迟与故障面。选型的基本原则很朴素：始终选择能可靠满足当前需求的最低复杂度层级。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　智能体系统架构复杂度阶梯与选型对照</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">复杂度层级</th>
@@ -111,7 +111,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">回到“明月”选本的两种需求（示意）：如果输入里已经贴全《山居秋暝》原文，只需列出诗中意象或核对“松间照”三字，第一级直接模型调用就能一步完成。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">回到“明月”选本的两种需求（示意）：如果输入里已经贴全《山居秋暝》原文，只需列出诗中意象或核对“松间照”三字，第一级直接模型调用就能一步完成。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">如果手头只有影印件编号，需要模型先检索卷号、再调 OCR 识图、发现缺页后换查异本，步骤依赖上一步发现，就该用第三级单智能体配工具。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">官方架构实践普遍建议，项目早期优先从单智能体起步。先把核心推理逻辑、系统提示词、工具描述和 <strong style="font-weight:700;color:#1b2736;">ReAct</strong> 推理循环打磨扎实，确实触碰到单智能体上限时，再考虑升级为<strong style="font-weight:700;color:#1b2736;">子智能体</strong>（Subagent）或多智能体编排。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">当单智能体需要同时管理多项不同职责、工具和知识源不断增加时，可预测性会明显下降，表现为延迟拉长、误选工具或任务失败。此时就需要沿着<strong style="font-weight:700;color:#1b2736;">复杂度阶梯</strong>评估是否引入专业分工与<strong style="font-weight:700;color:#1b2736;">上下文工程</strong>隔离策略。</p>
@@ -147,7 +147,7 @@ main{padding-bottom:52px}
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">多方频繁修改同一共享对象</strong>：比如三份注本查完后，需要逐句推敲并统一整篇终稿的措辞与体例。每改一处都牵动上下文连贯性，由一名汇总智能体统一落笔、再交独立复核者检查，比三方同时改稿可靠得多。</section></li>
 </ul>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">这里还有一个工程实践中容易踩的新坑：前沿大模型（如 Claude Opus 4.6 及后续版本）已经原生支持主动编排子智能体，甚至带有较强的“自动委派倾向”。哪怕直接执行一次 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">grep</code> 搜索就够了，模型也可能顺手拉起一个子智能体去探索代码库。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">因此，在定义子智能体工具时，除了写清工具描述，还必须在系统提示词里加上明确的抑制性约束：明确告知模型，只有当子任务可并行、需要隔离上下文或属于互不共享状态的独立工作流时才委派；面对简单操作、顺序依赖、单文件编辑或需连贯保持上下文的步骤，直接动手处理。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">因此，在定义子智能体工具时，除了写清工具描述，还必须在系统提示词里加上明确的<strong style="font-weight:700;color:#1b2736;">抑制性约束</strong>：明确告知模型，只有当子任务可并行、需要隔离上下文或属于互不共享状态的独立工作流时才委派；面对简单操作、顺序依赖、单文件编辑或需连贯保持上下文的步骤，直接动手处理。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">上线前更稳妥的做法是先做小规模<strong style="font-weight:700;color:#1b2736;">概念验证</strong>（POC）：保留原有单智能体作为对照基线，用同一批测试集同时比对结果完整率、端到端耗时、令牌成本与排错难度，确认拆分收益确实超过协调成本再全面铺开。</p>
 <h2 id="四企业场景与代理式-rag-怎样接住多智能体" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">四、企业场景与代理式 RAG 怎样接住多智能体？</h2>
 <h3 id="41-哪些行业任务天然适合分工典型企业场景模式" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">4.1 哪些行业任务天然适合分工<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——典型企业场景模式</span></h3>

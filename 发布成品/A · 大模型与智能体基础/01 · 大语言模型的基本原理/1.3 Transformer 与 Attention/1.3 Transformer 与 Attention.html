@@ -82,7 +82,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">具体做法是先对每个分数求指数，也就是把自然常数 e 提到相应的次方。再把这几个正数加起来，用每一个正数除以总和。即使原来的分数里有负数，这样算出的权重也都是正的。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">三个分数分别求指数，约为 4.113、2.028 和 1。总和约为 7.141。第一项占 4.113 ÷ 7.141，约为 0.576。其余两项分别约为 0.284 和 0.140。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　三个位置怎样分到权重，数值取近似值</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">原文位置</th>
@@ -108,7 +108,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">这里的 0.576 分给了输入中的一个位置。模型最后预测下一个词元时也会用到 Softmax，那次分配的对象才是词表里的候选词元。两次计算可以用同一个函数，得到的结果用途不同。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">这里的 0.576 分给了输入中的一个位置。模型最后预测下一个词元时也会用到 Softmax，那次分配的对象才是词表里的候选词元。两次计算可以用同一个函数，得到的结果用途不同。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">这一步给“春风”的权重最大。要是把 0.576 当成下一步会写出“春风”的概率，连候选范围都弄错了。接下来要写的“江南”，根本没出现在这三个位置里。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">一行权重总共只有 1。一个位置能分到多少，还要看它和哪些位置放在一起比较。假设去掉“又”，只保留“春风”和“绿”，两者的分数暂时不改。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">这时“春风”占 4.113 ÷ (4.113 + 1)，约为 0.804。刚才同一个分数只能分到 0.576。两次算的是同一个查询和同一个键，变的是参与分配的总数。</p>

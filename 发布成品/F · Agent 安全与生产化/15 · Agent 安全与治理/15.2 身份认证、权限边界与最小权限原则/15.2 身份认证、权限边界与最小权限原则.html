@@ -31,7 +31,7 @@ main{padding-bottom:52px}
 <li>B1：《从LLM到Agent》15.2｜最小权限、零信任与非人类身份：Agent 权限架构全景</li>
 <li>B2：《从LLM到Agent》15.2｜机器身份比人多百倍：智能体认证、权限与蔓延治理</li>
 </ul>
-<p><strong>公众号摘要</strong> 当古籍编辑部的初校助手、检索代理与刊行服务共用高权限长期密钥时，一次凭据外泄或提示注入就足以篡改整座底稿库。从最小权限与 RBAC/ABAC、零信任架构与智能体权限边界、非人类身份与基于 AI 的密钥检测，到影子 AI 与智能体蔓延控制平面，拆清生产级智能体身份与纵深安全体系。</p>
+<p><strong>公众号摘要</strong> 古籍编辑部的初校助手、检索代理与刊行服务若共用高权限长期密钥，一次凭据外泄或提示注入就足以篡改底稿库。从最小权限与 RBAC/ABAC、零信任与智能体权限边界、非人类身份与 AI 密钥检测，到影子 AI 与智能体蔓延控制平面，拆清生产级身份与纵深安全体系。</p>
 <p><strong>首图文件：</strong>同目录下 <code>首图-主图-2.35比1.png</code> 与 <code>首图-转发图-1比1.png</code>。</p></details>
 <h1 id="title">《从LLM到Agent》15.2｜Agent 身份和最小权限怎么划？</h1>
 <section id="body" style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue','Microsoft YaHei',sans-serif;font-size:15.5px;line-height:1.85;color:#3e4753;text-align:left;overflow-wrap:anywhere;word-break:normal;letter-spacing:0.4px;"><blockquote style="margin:18px 0 22px;padding:14px 18px;border-left:4px solid #3b82d6;background:#f7f9fc;border-radius:0 6px 6px 0;">
@@ -53,7 +53,7 @@ main{padding-bottom:52px}
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">注销</strong>：人员离职、服务退役或任务结束时彻底撤权，不留无人看管的旧账户成为黑客跳板。</section></li>
 </ol>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">更严格的形态是<strong style="font-weight:700;color:#1b2736;">即时访问</strong>（JIT）：彻底取消常设权限，需要跑数据库迁移时临时申请 4 小时窗口，超时自动收回。它能根除休眠账户隐患，但对日常高频操作会带来审批摩擦，接入遗留系统也较复杂。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">落地中还常遇两道阻力：一是调岗或临时授权未回收造成的<strong style="font-weight:700;color:#1b2736;">权限蔓延</strong>；二是审批太死板迫使员工借同事账号或转向未批准工具。报告显示 20% 的泄露涉及影子 AI，需借特权访问管理（<strong style="font-weight:700;color:#1b2736;">PAM</strong>）保管库、关联人力的身份治理平台（<strong style="font-weight:700;color:#1b2736;">IGA</strong>）与自助 JIT 审批平衡安全与效率。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">落地中还常遇两道阻力：一是调岗或临时授权未回收造成的<strong style="font-weight:700;color:#1b2736;">权限蔓延</strong>；二是审批太死板迫使员工借同事账号或转向未批准工具。报告显示 20% 的泄露涉及影子 AI，需借<strong style="font-weight:700;color:#1b2736;">特权访问管理</strong>（PAM）保管库、关联人力的<strong style="font-weight:700;color:#1b2736;">身份治理平台</strong>（IGA）与自助 JIT 审批平衡安全与效率。</p>
 <h3 id="12-角色属性与控制表怎么选rbac-模型与主流框架对照" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">1.2 角色、属性与控制表怎么选<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——RBAC 模型与主流框架对照</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">权限原则需借访问控制模型落地。<strong style="font-weight:700;color:#1b2736;">基于角色的访问控制</strong>（RBAC）把权限打包进预定义角色再分配给主体，既简化入离职与第三方协作，也方便向监管机构交代谁在何时访问了敏感数据。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">NIST 为所有 RBAC 系统定下三条基本规则：必须先完成角色分配才能行使权限，主体须经角色授权才能承担该角色，权限只授予经合法分配角色的授权对象。按精细度，RBAC 依次演进出四种模型：</p>
@@ -65,7 +65,7 @@ main{padding-bottom:52px}
 </ul>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">真实生产环境往往不只靠 RBAC 单打独斗，架构师需要在五种经典访问控制框架之间按粒度与成本取舍。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　五种主流访问控制框架机理与适用场景对照</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">控制框架</th>
@@ -107,7 +107,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">比如在古籍编辑部（示意），用 RBAC 给初校助手划定“草稿检索员”角色后，还可叠加 <strong style="font-weight:700;color:#1b2736;">ABAC</strong> 规则：仅允许在工作时段经内网受控容器读取草稿，深夜从陌生外部节点发起批量拉取一律拦截。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">比如在古籍编辑部（示意），用 RBAC 给初校助手划定“草稿检索员”角色后，还可叠加 <strong style="font-weight:700;color:#1b2736;">ABAC</strong> 规则：仅允许在工作时段经内网受控容器读取草稿，深夜从陌生外部节点发起批量拉取一律拦截。</p>
 <h2 id="二零信任怎样管住智能体的每一次调用" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">二、零信任怎样管住智能体的每一次调用？</h2>
 <h3 id="21-边界防火墙失效后靠什么守门零信任三原则五支柱与-ztna" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">2.1 边界防火墙失效后靠什么守门<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——零信任三原则、五支柱与 ZTNA</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">过去企业习惯靠外围防火墙划出“内网可信、外网危险”的防线。多云架构、SaaS、远程办公与大量外部 API 抹平了这道静态边界，攻击者一旦突破外围或买通内鬼，就能在平坦内网里畅行无阻。</p>
@@ -132,7 +132,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">传统 IAM 面向人类，依赖密码与 MFA 弹窗。NHI 涵盖八类形态：AI 与智能体身份、机器身份、服务账户、云服务主体（含托管身份）、临时工作量身份、RPA/ETL 脚本机器人、无服务器函数及 CI/CD 管道账户。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">它们无法点 MFA，常被赋予过高特权，且极易在系统下线后沦为无人过问的僵尸账号。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 2　非人类身份（NHI）五大安全威胁与工程治理对策</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">威胁维度</th>
@@ -168,15 +168,15 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">面对 AI 智能体这种新物种，企业还需将身份治理与 MITRE ATT&amp;CK 威胁库联动，优先排查高危漏洞，并由 DevOps、网安、ITOps 与平台工程团队依托统一 IAM 单一事实源协同推进。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">面对 AI 智能体这种新物种，企业还需将身份治理与 MITRE ATT&amp;CK 威胁库联动，优先排查高危漏洞，并由 DevOps、网安、ITOps 与平台工程团队依托统一 IAM 单一事实源协同推进。</p>
 <h3 id="32-证书与密钥如何自动轮换吊销机器身份管理mim生命周期" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">3.2 证书与密钥如何自动轮换吊销<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——机器身份管理（MIM）生命周期</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">NHI 体系下，专门绑定服务器、虚拟机、容器、网络设备与物联网终端的分支称为机器身份。AI 智能体常跨界调用工作负载与服务身份，底层加密通信依然离不开<strong style="font-weight:700;color:#1b2736;">机器身份管理</strong>（MIM）。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">机器靠六类凭据自证身份：加密通信的 TLS/SSL 证书、远程运维的 SSH 密钥对、防篡改的代码签名证书、长周期（数周至数年）设备证书、按分钟或小时动态签发的短期工作负载证书，以及物联网/运营技术证书。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">完整的 MIM 平台把凭据压进四步自动化生命周期，并由五大核心技术托底：</p>
 <ol style="margin:10px 0 18px;padding-left:22px;list-style:decimal;">
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">发现与盘点</strong>：全网扫描云端、配置与代码库，揪出遗忘服务器里的孤立 SSH 密钥和隐蔽证书。</section></li>
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">颁发与配置</strong>：依托公钥基础设施（<strong style="font-weight:700;color:#1b2736;">PKI</strong>，含证书颁发机构 CA 与审批职责分离的注册机构 RA），按最小权限下发短期凭据。</section></li>
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">轮换与续期</strong>：借证书生命周期管理（<strong style="font-weight:700;color:#1b2736;">CLM</strong>）与机密保管库在 90 天至一年到期前自动换新，既压缩被盗窗口又防止过期停机。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">颁发与配置</strong>：依托<strong style="font-weight:700;color:#1b2736;">公钥基础设施</strong>（PKI，含证书颁发机构 CA 与审批职责分离的注册机构 RA），按最小权限下发短期凭据。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">轮换与续期</strong>：借<strong style="font-weight:700;color:#1b2736;">证书生命周期管理</strong>（CLM）与机密保管库在 90 天至一年到期前自动换新，既压缩被盗窗口又防止过期停机。</section></li>
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">吊销与注销</strong>：设备退役或疑遭泄露时，经证书吊销列表（CRL）或在线证书状态协议（OCSP）实时作废；核心根私钥锁进防篡改<strong style="font-weight:700;color:#1b2736;">硬件安全模块</strong>（HSM），配合 PAM 管控临时运维。</section></li>
 </ol>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">推行 MIM 要避开三个常见坑：多团队各用工具造成的可见性碎片化、创建人离职留下的所有权真空，以及对静态硬编码老系统盲目开启全自动轮换引发的意外断服。</p>
@@ -219,7 +219,7 @@ main{padding-bottom:52px}
 <h3 id="52-ai-安全和传统信息安全差在哪攻防双视角与成本账" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">5.2 AI 安全和传统信息安全差在哪<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——攻防双视角与成本账</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">架构落地前，安全团队还要厘清 <strong style="font-weight:700;color:#1b2736;">AI 安全</strong>与传统信息安全的本质差异。两者互为底座与上层专防，需要按不同防护对象和评估标准叠加部署。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 3　传统信息安全与 AI 安全的四维核心差异</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">对比维度</th>
@@ -250,7 +250,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">行业语境里的 <strong style="font-weight:700;color:#1b2736;">AI 安全性（AI Security）</strong> 兼具“保护 AI 免遭攻击”与“用 AI 增强网安防线”双重含义。当 75% 的资深网安从业者遭遇攻击上升、其中 85% 归因于对手使用生成式 AI 时，防守方也要将 AI 接入 SOC、EDR 与 SOAR。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">行业语境里的 <strong style="font-weight:700;color:#1b2736;">AI 安全性</strong>（AI Security）兼具“保护 AI 免遭攻击”与“用 AI 增强网安防线”双重含义。当 75% 的资深网安从业者遭遇攻击上升、其中 85% 归因于对手使用生成式 AI 时，防守方也要将 AI 接入 SOC、EDR 与 SOAR。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">借助机器学习与生成式 AI，安全团队可实现海量遥测异常检测、零日威胁搜寻、自动化事件隔离与预测性攻防推演，把分析师从繁琐日志中解放出来。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">这笔投入有明确的成本账：IBM《数据泄露成本报告》显示，全球单起泄露平均补救成本为 445 万美元；未部署 AI 安全的组织平均高达 536 万美元（高出均值 18.6%），有限部署即可降至 404 万美元。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">广泛采用安全 AI 与自动化的组织，识别遏制泄露平均快 108 天，平均节省 176 万美元（降幅近 40%）。前提是 AI 工具旨在增强而非取代人类分析师，且必须先守住自身数据治理与防漂移监控底线。</p>

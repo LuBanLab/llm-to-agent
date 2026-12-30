@@ -61,7 +61,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">输入给模型、用来说明任务或提供材料的文字，常叫作<strong style="font-weight:700;color:#1b2736;">提示词</strong>（Prompt）。它可以只有一个问题，也可以有很长的背景、原文和回答示范。生成回答时，提示里的信息同样参与下一步的预测。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">比较下面两次提问。两次最后留下的都是“明月”两个字，差别在于开头。一次写的是“补全曹植《七哀诗》中的这一句”，另一次写的是“补全王维《山居秋暝》中的这一句”。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　两次都从“明月”续写，作者和篇名决定了该接哪一句</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">提供的线索</th>
@@ -82,7 +82,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">要是模型在训练中学到了这些作品和作者的联系，前面的作者和篇名就能影响后面几个字的概率。离空缺最近的两个字虽然一样，整段前文已经不同。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">要是模型在训练中学到了这些作品和作者的联系，前面的作者和篇名就能影响后面几个字的概率。离空缺最近的两个字虽然一样，整段前文已经不同。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">有些问题给的线索很少，本来就有多种答案。补充作者和篇名能缩小范围。至于模型能不能把指定的诗一字不差地接完，还取决于它学到了什么，能否准确利用这些线索。</p>
 <h2 id="二文字之间的联系怎样学进模型" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">二、文字之间的联系怎样学进模型？</h2>
 <h3 id="21-文字怎样先变成可计算的数字分词嵌入与神经网络" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">2.1 文字怎样先变成可计算的数字<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——分词、嵌入与神经网络</span></h3>

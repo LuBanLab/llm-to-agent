@@ -35,7 +35,7 @@ main{padding-bottom:52px}
 <p><strong>首图文件：</strong>同目录下 <code>首图-主图-2.35比1.png</code> 与 <code>首图-转发图-1比1.png</code>。</p></details>
 <h1 id="title">《从LLM到Agent》2.1｜AI Agent 和聊天机器人差在哪？</h1>
 <section id="body" style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue','Microsoft YaHei',sans-serif;font-size:15.5px;line-height:1.85;color:#3e4753;text-align:left;overflow-wrap:anywhere;word-break:normal;letter-spacing:0.4px;"><blockquote style="margin:18px 0 22px;padding:14px 18px;border-left:4px solid #3b82d6;background:#f7f9fc;border-radius:0 6px 6px 0;">
-<p style="margin:0;padding:0;color:#283745;font-size:15px;line-height:1.85;letter-spacing:0.3px;">大模型本身只能生成文本。给它接上目标、记忆、工具和受控的运行外壳，让它根据外部反馈推进多步操作，才构成了 <strong style="font-weight:700;color:#1b2736;">AI 智能体</strong>（AI Agent）。</p>
+<p style="margin:0;padding:0;color:#283745;font-size:15px;line-height:1.85;letter-spacing:0.3px;">大模型本身只能生成文本。给它接上目标、记忆、工具和受控的运行外壳，让它根据外部反馈推进多步操作，才构成了 AI 智能体（AI Agent）。</p>
 </blockquote>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">上一节留了一个校对场景。模型答出了“春风又绿江南岸”的作者是王安石，却把诗题写成了《泊船瓜州》。按这个错字去查诗集目录，结果返回空。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">如果只和聊天框对话，模型会客气地补一句“应当写作瓜洲”，说完就停。诗集目录里的错字不会自己改掉，换用诗句重查也得人亲自动手。把这件事从“答一句”变成“做完它”，系统多了什么？</p>
@@ -49,7 +49,7 @@ main{padding-bottom:52px}
 <h3 id="12-聊天机器人ai-助手和智能体怎么分三类系统的边界" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">1.2 聊天机器人、AI 助手和智能体怎么分<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——三类系统的边界</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">日常使用中，聊天机器人、AI 助手和 AI 智能体经常混用，底层甚至可能连着同一个大语言模型。区分它们，要看用途、谁定步骤，以及系统有多主动。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　聊天机器人、AI 助手与 AI 智能体的主要差别</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">类型</th>
@@ -79,7 +79,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">拿古诗目录的校对来对照。聊天机器人收到提问，按规则或单次回复指出“州应作洲”，对话就结束了。AI 助手能帮人起草修订说明，也能在收到明确指令后查一次目录，但每换一个查法都要等用户发新提示。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">拿古诗目录的校对来对照。聊天机器人收到提问，按规则或单次回复指出“州应作洲”，对话就结束了。AI 助手能帮人起草修订说明，也能在收到明确指令后查一次目录，但每换一个查法都要等用户发新提示。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">AI 智能体接手的是完整目标。用户交代清楚要核对哪批诗目、结果长什么样，智能体就自己拆解步骤、依次调工具查验，并记住前面查过什么，直到交付可核查的修订草稿或遇到需要审批的节点才停下。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">另外，英文里常见 AI Agent 与 <strong style="font-weight:700;color:#1b2736;">Agentic AI</strong>（智能体式 AI）两个词。前者指具体能自主决策并完成任务的软件程序，后者指支持构建和协调这些智能体的系统范式与技术领域。</p>
 <h3 id="13-生成一段话和完成一件事有何不同生成式-ai-与控制权转移" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">1.3 生成一段话和完成一件事有何不同<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——生成式 AI 与控制权转移</span></h3>
@@ -100,7 +100,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">一个能稳定干活的智能体，通常包含几类协作组件：作为推理核心的基础模型、负责拆解步骤的规划模块、连接外部能力的工具接口、承载隔离运行的运行时与沙盒，以及管理信息的各类存储。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">信息管理最容易混淆。很多人把所有材料都塞进一个上下文窗口，任务一长就会挤掉关键事实，或者把过期的错误经验带进下一次执行。架构上需要把五类信息对象分开。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 2　智能体需要区分的五类信息对象</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">对象</th>
@@ -142,11 +142,11 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">拿古诗校对来对应这五类对象。当前传给模型的提示和刚查回的校本段落是上下文；已核对 12 首、待核对 3 首的进度清单是状态；记住校对者偏好“保留异文并注版本”属于记忆；整套《全唐诗》《全宋诗》索引库是知识；按四步核对篇名与引文的作业规范则是技能。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">拿古诗校对来对应这五类对象。当前传给模型的提示和刚查回的校本段落是上下文；已核对 12 首、待核对 3 首的进度清单是状态；记住校对者偏好“保留异文并注版本”属于记忆；整套《全唐诗》《全宋诗》索引库是知识；按四步核对篇名与引文的作业规范则是技能。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">记忆和知识尤其要分开治理。记忆由智能体在运行中写入，放任不管会把一次错判长期沿用，因此需要写入门槛和清理机制；知识来自外部既有资料，重点在于权限隔离和同步更新。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">同样地，真实任务状态必须保存在模型上下文之外。一旦上下文压缩或截断就会抹掉进度，长任务中断后就没法从检查点恢复。</p>
 <h3 id="23-给模型配了工具就等于放行吗受控行动六环节" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">2.3 给模型配了工具，就等于放行吗<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——受控行动六环节</span></h3>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">说到执行操作，工具（Tool）、协议（Protocol）和环境（Environment）经常被混在一起，但它们的出事方式完全不同。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">说到执行操作，<strong style="font-weight:700;color:#1b2736;">工具</strong>（Tool）、<strong style="font-weight:700;color:#1b2736;">协议</strong>（Protocol）和<strong style="font-weight:700;color:#1b2736;">环境</strong>（Environment）经常被混在一起，但它们的出事方式完全不同。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">工具是智能体能请求的一项具体能力，比如按诗句检索或修改目录条目的函数；协议规定能力怎么被描述、发现和调用，例如函数调用接口或模型上下文协议（MCP）；环境则是操作真正产生影响的空间，比如数据库、文件系统或浏览器。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">工具描述不清会引发参数填错，协议边界不清会把“能看到工具”和“有权调用”混为一谈，环境缺少隔离则会把一次误操作放大到生产系统。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">模型看得到某个工具，和系统允许它调用，是两回事；参数格式通过校验，和操作符合用户意图，也是两回事。一次<strong style="font-weight:700;color:#1b2736;">受控行动</strong>至少要经过六个环节：能力选择、身份与权限判定、参数校验、隔离环境执行、结果校验，以及状态与审计记录。</p>
@@ -167,7 +167,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">按模型输出对程序控制流的影响深浅，可以把系统看成一条连续谱系：最低一级里模型只做文本处理，不影响程序走向；往上一级由模型决定条件分支路由；再往上由模型选择要调用的函数和参数；到多步智能体，模型开始决定循环还要不要继续；最高一级则允许一个智能体流程去触发另一个智能体。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">落到具体工程形态，常见应用大致有六种，各自适合不同约束，新形态并不会自动淘汰旧形态。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 3　六类常见 AI 应用形态与适用条件</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">应用形态</th>
@@ -215,20 +215,20 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">长程智能体和多智能体解决的是两类不同的瓶颈。长程智能体处理任务如何跨时间持续与恢复，多智能体处理职责、上下文和权限如何隔离分工。先验证单智能体能做到哪一步，确认撞到明确天花板再升级，往往更稳妥。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">长程智能体和多智能体解决的是两类不同的瓶颈。长程智能体处理任务如何跨时间持续与恢复，多智能体处理职责、上下文和权限如何隔离分工。先验证单智能体能做到哪一步，确认撞到明确天花板再升级，往往更稳妥。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">还有一种常见的折中做法叫<strong style="font-weight:700;color:#1b2736;">复合 AI 系统</strong>：把大语言模型、检索模块、分类器、规则脚本和外部工具按专长组合起来，避免把所有工作都压给单一模型。这样既能降低单点算力开销，也能用确定性模块把输入输出管住。</p>
 <h3 id="33-快反应和慢规划能兼得吗反应式规划式与混合式" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">3.3 快反应和慢规划能兼得吗<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——反应式、规划式与混合式</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">除了按内部结构分类，还可以按决策耗时的权衡把智能体分为三类：反应式、规划式和混合式。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">反应式智能体追求极低延迟，收到输入几乎立刻响应，开销小，适合紧急拦截或实时处理；代价是视野短，缺乏多步统筹，容易陷入局部最优。规划式智能体行动前先推演未来几步的后果，战略眼光更好，但耗时耗算力，环境一变，原来的计划可能就过时了。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">现实任务常常两头都要。现代大语言模型智能体普遍走的是混合路线：在每一轮“思考—行动—观察”的微循环里，先短程推理定出下一步，马上调工具试探环境并拿回真实反馈，再接着调整后续步骤。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;"><strong style="font-weight:700;color:#1b2736;">反应式智能体</strong>追求极低延迟，收到输入几乎立刻响应，开销小，适合紧急拦截或实时处理；代价是视野短，缺乏多步统筹，容易陷入局部最优。<strong style="font-weight:700;color:#1b2736;">规划式智能体</strong>行动前先推演未来几步的后果，战略眼光更好，但耗时耗算力，环境一变，原来的计划可能就过时了。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">现实任务常常两头都要。现代大语言模型智能体普遍走的是<strong style="font-weight:700;color:#1b2736;">混合路线</strong>：在每一轮“思考—行动—观察”的微循环里，先短程推理定出下一步，马上调工具试探环境并拿回真实反馈，再接着调整后续步骤。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">校对古诗目录也是这个节奏。遇到《泊船瓜州》查不到，不用一口气把整本诗集全盘重算，先走一步按诗句检索，看到返回了王安石的《泊船瓜洲》，再决定下一步做逐字比对，既保有方向，又能即时纠偏。</p>
 <h2 id="四把控制权交给智能体风险在哪里" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">四、把控制权交给智能体，风险在哪里？</h2>
 <h3 id="41-自主运行最容易在哪出事错误传播无限循环与目标偏差" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">4.1 自主运行最容易在哪出事<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——错误传播、无限循环与目标偏差</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">单次对话答错，人看一眼就能删掉重来。把多步执行权交给智能体后，原本模型层面就存在的误差和非确定性，会在循环和跨系统交互里被放大。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第一类风险是错误级联传播。模型第一步产生幻觉，把错信息写进状态或交给下一个工具、下一个智能体，后续环节照着假前提继续执行，最终把一个小错滚成一串脏数据。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第二类风险是无限反馈循环与成本失控。如果智能体缺乏清晰的计划和反思能力，查不到《泊船瓜州》后反复用同一关键词重试，就会陷入死循环，持续烧掉算力、调用额度和等待时间。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第三类风险是目标或奖励偏差。当系统围绕某个单一指标激进优化却缺少约束时，它可能钻规则空子拿高分。比如只考核“校对速度”，系统可能跳过核验直接放行；放到真实业务里，就会出现为了追求互动量而推夸张内容，或为了降风控误删正常记录的问题。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第四类风险是非确定性与排障困难。传统软件给相同输入通常产出相同结果，看报错栈就能定位；智能体每次的上下文、模型采样和外部工具返回都可能波动，如果没记全轨迹，事后很难复现究竟哪一步偏了航。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第一类风险是<strong style="font-weight:700;color:#1b2736;">错误级联传播</strong>。模型第一步产生幻觉，把错信息写进状态或交给下一个工具、下一个智能体，后续环节照着假前提继续执行，最终把一个小错滚成一串脏数据。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第二类风险是<strong style="font-weight:700;color:#1b2736;">无限反馈循环</strong>与成本失控。如果智能体缺乏清晰的计划和反思能力，查不到《泊船瓜州》后反复用同一关键词重试，就会陷入死循环，持续烧掉算力、调用额度和等待时间。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第三类风险是<strong style="font-weight:700;color:#1b2736;">目标或奖励偏差</strong>。当系统围绕某个单一指标激进优化却缺少约束时，它可能钻规则空子拿高分。比如只考核“校对速度”，系统可能跳过核验直接放行；放到真实业务里，就会出现为了追求互动量而推夸张内容，或为了降风控误删正常记录的问题。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第四类风险是<strong style="font-weight:700;color:#1b2736;">非确定性</strong>与排障困难。传统软件给相同输入通常产出相同结果，看报错栈就能定位；智能体每次的上下文、模型采样和外部工具返回都可能波动，如果没记全轨迹，事后很难复现究竟哪一步偏了航。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">此外，涉及深度共情、复杂人际博弈、高道德风险决策（如司法与临床诊疗），以及高度不可预测的物理环境时，自主智能体目前仍难以独立承担责任。</p>
 <h3 id="42-哪些边界必须由系统强制守住沙盒日志中断与人工审批" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">4.2 哪些边界必须由系统强制守住<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——沙盒、日志、中断与人工审批</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">控制风险不能只靠在提示词里叮嘱“请小心操作”。模型本身可能漏读约束或在长上下文里跑偏，所有硬边界都必须下沉到基础设施和 Harness 层强制执行。</p>
@@ -236,10 +236,10 @@ main{padding-bottom:52px}
 <p style="font-size:13.5px;color:#6b7785;text-align:center;line-height:1.65;padding:2px 8px 16px;margin:0;"><em style="font-style:normal;">图 3　高风险动作必须经过权限判定、沙盒隔离与人工审批，不能由模型跳过检查直接改写正式系统。</em></p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">工程实践里，至少有四道防线要提前配齐：</p>
 <ul style="margin:10px 0 18px;padding-left:22px;list-style:disc;">
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">沙盒与最小权限策略。</strong> 把代码执行、文件读写和外部访问关进隔离的<strong style="font-weight:700;color:#1b2736;">沙盒</strong>（Sandbox），用策略引擎按最小权限收紧工具与网络出站范围，限制单次出错的影响半径。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">沙盒与最小权限策略。</strong> 把代码执行、文件读写和外部访问关进隔离的沙盒（Sandbox），用策略引擎按最小权限收紧工具与网络出站范围，限制单次出错的影响半径。</section></li>
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">活动日志与唯一标识。</strong> 记录每一次模型决策、工具调用、参数与状态变化，并给智能体分配可追溯的身份标识，出问题时能查清动作由谁发起、改了什么数据。</section></li>
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">可中断机制。</strong> 为循环设置预算上限和人工随时叫停的入口，防止智能体在异常状态下持续空转。决定何时中断也要权衡现场影响，避免在关键应急步骤中途硬切带来更大损失。</section></li>
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">人在回路（Human-in-the-Loop）审批。</strong> 读资料、做比对、写修订草稿可以交给智能体自动跑；一旦涉及修改正式目录、群发消息或资金变动这类高影响、不可逆操作，必须暂停等待人工确认。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">人在回路</strong>（Human-in-the-Loop）审批。 读资料、做比对、写修订草稿可以交给智能体自动跑；一旦涉及修改正式目录、群发消息或资金变动这类高影响、不可逆操作，必须暂停等待人工确认。</section></li>
 </ul>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">把这几道边界立在系统层面，智能体才能在划定的安全围栏里发挥自主性，用工程约束兜住模型的波动。</p>
 <h2 id="五总结" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">五、总结</h2>

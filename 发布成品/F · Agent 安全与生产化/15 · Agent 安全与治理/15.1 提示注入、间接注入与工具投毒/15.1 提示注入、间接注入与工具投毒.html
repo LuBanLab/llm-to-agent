@@ -65,13 +65,13 @@ main{padding-bottom:52px}
 <p style="font-size:13.5px;color:#6b7785;text-align:center;line-height:1.65;padding:2px 8px 16px;margin:0;"><em style="font-style:normal;">图 1　直接提示注入与间接提示注入混入模型序列并劫持工具调用的路径对比</em></p>
 <h3 id="13-无法靠过滤根治时该怎么缓释多层提示防护实践" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">1.3 无法靠过滤根治时该怎么缓释<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——多层提示防护实践</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">由于无法在不毁掉自然语言灵活性的前提下把用户输入彻底锁死，甚至连专门训练的注入检测模型本身也可能被绕过，防御提示词注入必须依赖多层缓释。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">针对单次推理链路，工程上常将五道基础手段组合部署：用输入校验与专用护栏模型提前扫描已知模式，同时给开发者提示与用户输入加上清晰边界标记；对检索回来的外部文档在送入主模型前做二次护栏检查，并建立来源信任分级。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">更关键的兜底在模型之外：用数据丢失防护（<strong style="font-weight:700;color:#1b2736;">DLP</strong>）拦截输入输出里的密钥与隐私信息；对后端数据库和接口严格执行最小权限原则，即便模型被骗也碰不到越权资产；涉及发信、改库等实质动作时引入人机回圈（HITL）由人工复核放行。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">针对单次推理链路，工程上常将五道基础手段组合部署：用<strong style="font-weight:700;color:#1b2736;">输入校验</strong>与专用护栏模型提前扫描已知模式，同时给开发者提示与用户输入加上清晰边界标记；对检索回来的外部文档在送入主模型前做二次护栏检查，并建立<strong style="font-weight:700;color:#1b2736;">来源信任分级</strong>。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">更关键的兜底在模型之外：用<strong style="font-weight:700;color:#1b2736;">数据丢失防护</strong>（DLP）拦截输入输出里的密钥与隐私信息；对后端数据库和接口严格执行最小权限原则，即便模型被骗也碰不到越权资产；涉及发信、改库等实质动作时引入<strong style="font-weight:700;color:#1b2736;">人机回圈</strong>（HITL）由人工复核放行。</p>
 <h2 id="二大模型应用整体面临哪些头号风险" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">二、大模型应用整体面临哪些头号风险？</h2>
 <h3 id="21-除提示注入外还有哪九类漏洞owasp-llm-十大风险" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">2.1 除提示注入外还有哪九类漏洞<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——OWASP LLM 十大风险</span></h3>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">提示词注入只是冰山一角。开放式 Web 应用安全项目（<strong style="font-weight:700;color:#1b2736;">OWASP</strong>）于 2023 年 10 月发布面向大语言模型应用的十大安全风险清单，并在 2025 版中继续将提示词注入列为头号威胁（LLM01）。把这十类漏洞拉成全景表，能看清风险怎样贯穿训练、推理与集成全过程。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">提示词注入只是冰山一角。<strong style="font-weight:700;color:#1b2736;">开放式 Web 应用安全项目</strong>（OWASP）于 2023 年 10 月发布面向大语言模型应用的十大安全风险清单，并在 2025 版中继续将提示词注入列为头号威胁（LLM01）。把这十类漏洞拉成全景表，能看清风险怎样贯穿训练、推理与集成全过程。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　OWASP LLM 应用十大风险全景与核心缓解路径</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">编号与风险名称</th>
@@ -132,7 +132,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">围绕这十类风险，组织还需在基础设施层布设配套防线：实时分析网络流量并建立数据包级可见性，用 WAF 阻挡借模型输出的经典 Web 攻击，借助远程浏览器隔离（RBI）隔断恶意代码影响，并在全链路落地零信任最小权限访问。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">围绕这十类风险，组织还需在基础设施层布设配套防线：实时分析网络流量并建立数据包级可见性，用 WAF 阻挡借模型输出的经典 Web 攻击，借助<strong style="font-weight:700;color:#1b2736;">远程浏览器隔离</strong>（RBI）隔断恶意代码影响，并在全链路落地零信任最小权限访问。</p>
 <h3 id="22-高风险业务引入现成模型卡在哪生成式-ai-商业合规隐患" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">2.2 高风险业务引入现成模型卡在哪<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——生成式 AI 商业合规隐患</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">生成式 AI 市场正快速扩张，Precedence Research 估算全球规模将从 2022 年的 107.9 亿美元增至 2032 年的约 1180.6 亿美元（复合年增长率 27.02%）。金融、医疗与政企机构直接接入现成基础模型时，会正面撞上三道现实红线。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第一道红线是互联网底座数据的失真与版权隐患。海量网络文本夹杂虚假信息、历史偏见与受版权保护的作品，模型按统计模式复现时极易引发声誉危机与版税纠纷。</p>
@@ -150,7 +150,7 @@ main{padding-bottom:52px}
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">记忆中毒</strong>：篡改记录近期操作与偏好的持久记忆。哪怕单次会话结束，被污染的历史经验仍会长期扭曲它后续的规划与决策。</section></li>
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">权限泄露</strong>：处于自动化枢纽的智能体若长期保有过期或冗余权限，攻击者接管后即可顺势改配置、发消息、提权或拖库。</section></li>
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">身份认证与访问控制欺骗</strong>：窃取智能体凭据后冒充合法身份，借自动化高速能力在内网快速横向移动，放大单点失陷后果。</section></li>
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">远程代码执行（RCE）</strong>：针对具备代码解释器或主机执行权的智能体注入恶意指令，直接突破沙箱或在宿主机窃取凭据。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">远程代码执行</strong>（RCE）：针对具备代码解释器或主机执行权的智能体注入恶意指令，直接突破沙箱或在宿主机窃取凭据。</section></li>
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">级联故障与资源过载</strong>：多智能体协作中，受损节点的异常输出会顺消息流污染下游直至全局瘫痪；海量超载请求则可直接耗尽算力。</section></li>
 </ul>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">在古籍校勘助手里（示意），攻击者若在某篇公开校勘笔记中埋入间接注入，让助手把“优先采信某私人博客版本”写进长期记忆，再借工具把《泊船瓜洲》全库底稿发往外部接口，一次阅读就会串联起间接注入、记忆中毒、工具滥用与数据外泄四重事故。</p>
@@ -197,7 +197,7 @@ tool_validation:
 </ul>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">按攻击者掌握的信息量，上述手法还分<strong style="font-weight:700;color:#1b2736;">黑匣攻击</strong>（仅访问输出）与<strong style="font-weight:700;color:#1b2736;">白匣攻击</strong>（可查看开源权重与结构，构造更精准）。在最具挑战的逃避攻击里，学术与安全界最关注三种经典算法：</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 2　三种经典逃避攻击算法机理与成本对比</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">攻击算法</th>
@@ -207,28 +207,28 @@ tool_validation:
 </thead>
 <tbody>
 <tr>
-<td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">快速梯度符号法（FGSM）</td>
+<td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;"><strong style="font-weight:700;color:#1b2736;">快速梯度符号法</strong>（FGSM）</td>
 <td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">沿损失函数梯度方向做单步跃迁，快速生成人眼难察的扰动</td>
 <td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">仅需 1 次梯度计算，速度快但扰动较弱，单独加固后仍易被攻破</td>
 </tr>
 <tr>
-<td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#f8fafd;">预测梯度下降（PGD）</td>
+<td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#f8fafd;"><strong style="font-weight:700;color:#1b2736;">预测梯度下降</strong>（PGD）</td>
 <td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#f8fafd;">分数十至数百次微步迭代叠加扰动，并用边界约束防止偏离基线</td>
 <td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#f8fafd;">计算开销显著上升，被视作最强的基于梯度基准攻击，过关才具实质稳健性</td>
 </tr>
 <tr>
-<td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">Carlini &amp; Wagner（C&amp;W）</td>
+<td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;"><strong style="font-weight:700;color:#1b2736;">Carlini &amp; Wagner</strong>（C&amp;W）</td>
 <td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">跳过显式梯度，将最小改动量且强制误分类建模为纯优化问题</td>
 <td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">优化开销最高，能找出欺骗模型所需的极少像素或极微妙改动</td>
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">针对逃避攻击的主流防御是在干净语料外混入对抗扰动样本一起训练。MIT 2018 年论文指出，这笔加固账有明确代价：既大幅抬高算力成本，也可能使模型在干净样本上的标准准确度略降。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">针对逃避攻击的主流防御是在干净语料外混入对抗扰动样本一起训练。MIT 2018 年论文指出，这笔加固账有明确代价：既大幅抬高算力成本，也可能使模型在干净样本上的标准准确度略降。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">因此实战中不能只押注单点对抗训练，还要结合运行时异常与入侵检测，并对照 NIST 2024 年 AI 风险管理报告搭建治理框架。</p>
 <h2 id="五怎样在黑客之前先找到系统漏洞" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">五、怎样在黑客之前先找到系统漏洞？</h2>
 <h3 id="51-道德黑客怎么给-ai-系统做压力测试红队测试流程" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">5.1 道德黑客怎么给 AI 系统做压力测试<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——红队测试流程</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">防守方如果只按自己设想的合规用法做测试，永远摸不清真实对手会从哪条缝隙钻进来。根据 IBM X-Force 威胁情报指数，全球执行一次勒索软件攻击的平均耗时从 2019 年的 68 天骤降到 2023 年的不到 4 天，缩短了 94%，被动等出事再补洞已经来不及。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;"><strong style="font-weight:700;color:#1b2736;">红队测试</strong>正是把对抗视角提前搬进内部：经组织正式授权的道德黑客遵守严格行为准则，不造成真实业务破坏，却全套复刻真实攻击者的战术、技术与程序（TTP），与负责防守的蓝队展开实战化攻防演练。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;"><strong style="font-weight:700;color:#1b2736;">红队测试</strong>正是把对抗视角提前搬进内部：经组织正式授权的道德黑客遵守严格行为准则，不造成真实业务破坏，却全套复刻真实攻击者的战术、技术与程序（TTP），与负责防守的<strong style="font-weight:700;color:#1b2736;">蓝队</strong>展开实战化攻防演练。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">一场完整的红队演习通常持续数周到一个月，分三步推进：先借公开信息、开源情报与主动侦察摸清资产轮廓；再对攻击面关键薄弱点发起多路模拟进攻；收尾时与 IT 及安全团队召开复盘简报会，交出攻击路径与优先修复建议。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">演习覆盖的目标涵盖 AI 模型、训练数据集、Web 应用、加密机制，以及防火墙、端点检测响应（EDR）、扩展检测响应（XDR）、入侵检测（IDS）与安全编排自动化响应（SOAR）等防御栈。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">实战中红队常结合六类技法：社会工程（鱼叉、语音与短信钓鱼）、物理安全测试、应用渗透测试、网络流量嗅探、共享存储投毒，以及针对弱口令与历史泄露凭据的暴力破解。</p>

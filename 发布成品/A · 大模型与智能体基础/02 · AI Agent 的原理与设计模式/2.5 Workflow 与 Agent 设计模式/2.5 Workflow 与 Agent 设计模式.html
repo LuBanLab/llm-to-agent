@@ -48,7 +48,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">真实业务里，Workflow 和 Agent 长期共存，最常见的落地结构是<strong style="font-weight:700;color:#1b2736;">混合形态</strong>（Hybrid）。一种做法是在确定性工作流的某个节点里嵌入智能体，把它的自主范围锁死在这一步；另一种做法是反过来，让智能体去调用经过充分测试的工作流或技能，复用可靠方法，免得每次都从头推理。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">选型时有一条重要原则：<strong style="font-weight:700;color:#1b2736;">从能可靠满足需求的最低复杂度层级起步。</strong> 每往上跨一级，都会引入新的协调开销、延迟、成本和故障模式。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　从单次调用到多智能体编排的复杂度阶梯</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">形态层级</th>
@@ -84,7 +84,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">只有在单智能体确实撞到上下文上限、工具过载、安全权限必须隔离或并行提速的硬瓶颈时，引入多智能体编排才划算。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">只有在单智能体确实撞到上下文上限、工具过载、安全权限必须隔离或并行提速的硬瓶颈时，引入多智能体编排才划算。</p>
 <h2 id="二多步骤任务有哪些核心编排模式" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">二、多步骤任务有哪些核心编排模式？</h2>
 <h3 id="21-步骤前后依赖和互不干扰怎么排顺序编排与并发编排" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">2.1 步骤前后依赖和互不干扰怎么排<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——顺序编排与并发编排</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">当多个处理节点需要串联或协同，先看步骤之间有没有前后依赖。</p>
@@ -105,7 +105,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">需要多方专家共同权衡时，可以用<strong style="font-weight:700;color:#1b2736;">群聊协调</strong>（圆桌讨论），由聊天管理器控制各只读专家在共享线程里轮流发言，适合合规审查和编辑会审；为避免失控和死循环，通常建议把群聊里的智能体数量控制在三个以内，并设定清晰终止目标。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">对于事先根本画不出步骤图的开放难题，则对应上一节提到的<strong style="font-weight:700;color:#1b2736;">磁性编排</strong>（动态任务账本），由管理代理动态增删和重排子任务。下表汇总了五种核心编排模式的取舍边界。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 2　五种核心多智能体编排模式选型对照</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">编排模式</th>
@@ -147,7 +147,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<h2 id="三复杂流程怎么做成有状态可恢复的系统" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">三、复杂流程怎么做成有状态、可恢复的系统？</h2>
+</section><h2 id="三复杂流程怎么做成有状态可恢复的系统" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">三、复杂流程怎么做成有状态、可恢复的系统？</h2>
 <h3 id="31-为什么真实工作流常画成一张图状态图循环图与检查点" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">3.1 为什么真实工作流常画成一张图<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——状态图、循环图与检查点</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">实际项目里很少只用单一模式，往往是多种模式混搭：前段顺序清洗，中段并发核查，遇到缺口打回循环重写，发布前暂停等人工审批。要把这类带分支、带回环的流程讲清楚、跑得稳，工程框架普遍抽象成<strong style="font-weight:700;color:#1b2736;">有状态图</strong>（State Graph）。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">在图编排里（例如 LangGraph 或 ADK 的图工作流），每个<strong style="font-weight:700;color:#1b2736;">节点</strong>代表一次工具调用、一段确定性代码或一个智能体，<strong style="font-weight:700;color:#1b2736;">边</strong>代表固定转换或按当前状态判定的条件分支；允许路径指回上游节点，就构成了智能体必需的<strong style="font-weight:700;color:#1b2736;">循环图</strong>。</p>

@@ -76,7 +76,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">如果手里只有原来的概率，也可以演示这个变化。温度取 0.5 时，将各个概率分别平方，再除以所有平方数的总和。取 2 时，则把平方换成开平方，最后同样要让总和回到 1。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">仍然用前面的五个候选。把概率分别平方，得到 0.25、0.09、0.01、0.0036 和 0.0016，合计 0.3552。第一项占 0.25 ÷ 0.3552，约为 70.4%。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　只调整温度，各列独立计算，百分比四舍五入</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">词元</th>
@@ -112,7 +112,7 @@ main{padding-bottom:52px}
 </tr>
 </tbody>
 </table>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">“照”从 50% 升到 70.4%，“松”仍排第二，概率却从 30% 降到了 25.3%。两者的差距从 20 个百分点扩大到约 45 个百分点。如果原来概率最高的恰好是一个错误的接法，降低温度也可能让这个错误重复出现。</p>
+</section><p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">“照”从 50% 升到 70.4%，“松”仍排第二，概率却从 30% 降到了 25.3%。两者的差距从 20 个百分点扩大到约 45 个百分点。如果原来概率最高的恰好是一个错误的接法，降低温度也可能让这个错误重复出现。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">调高温度有时会得到不常见的表达，也可能让上下文难以衔接。把它理解为控制随机程度更准确。能写出多少种变化，和这些变化里有多少符合原题，是两件需要分别检查的事。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">如果要求补全王维的诗，问题里却连作者和篇名都没给，先把线索补全比反复调整温度更直接。要是任务本来就想收集几种可能的接法，才有理由给其他候选多留些机会。</p>
 <h3 id="22-固定候选数量还是固定覆盖概率top-k-与-top-p核采样" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">2.2 固定候选数量，还是固定覆盖概率<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——Top-k 与 Top-p（核采样）</span></h3>

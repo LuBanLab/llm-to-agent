@@ -68,7 +68,7 @@ main{padding-bottom:52px}
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">对照图 1 的古诗校勘追踪树（示意）：同一 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">trace_id</code> 挂着四层节点，入口根跨度触发规划模型跨度，返回 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">tool_use</code> 指令后派生出 MCP 书影检索跨度，结果再回流给最终生成跨度。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">如果规划跨度发出的参数就已经写成 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">edition="乙本"</code>，根因在模型决策；如果参数写的是 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">甲本</code> 而书影库返回了乙本内容，根因就在检索工具侧。</p>
 <h3 id="22-标准化的轨迹跨度长什么样自动注入与-genai-语义约定" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">2.2 标准化的轨迹跨度长什么样<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——自动注入与 GenAI 语义约定</span></h3>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">主流智能体框架大多已内置 OpenTelemetry 集成，但仍需把 SDK 嵌入运行时。对 Python 开发的智能体，可用 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">opentelemetry-instrument</code> 命令自动注入，从启动参数或环境变量读取配置并挂载追踪，省去逐处手写埋点。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">主流智能体框架大多已内置 OpenTelemetry 集成，但仍需把 SDK 嵌入运行时。对 Python 开发的智能体，可用 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">opentelemetry-instrument</code> 命令<strong style="font-weight:700;color:#1b2736;">自动注入</strong>，从启动参数或环境变量读取配置并挂载追踪，省去逐处手写埋点。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">为确保不同框架的数据能被任意后端读懂，行业正统一采用 <strong style="font-weight:700;color:#1b2736;">OpenTelemetry GenAI 语义约定</strong>。核心属性含 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">session.id</code>、<code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">gen_ai.system</code>、<code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">gen_ai.operation.name</code>、<code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">gen_ai.request.model</code> 及词元统计。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">同时，协议用标准化事件记录用户消息与模型决策输出。下面是一段符合该约定的古诗校勘模型规划跨度样本（示意）：</p>
 <pre style="margin:18px 0;padding:14px 16px;background:#282c34;color:#abb2bf;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,0.16);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;"><code style="font:13.5px/1.68 Menlo,Consolas,'SFMono-Regular',monospace;color:#abb2bf;background:transparent;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;">{
@@ -90,15 +90,16 @@ main{padding-bottom:52px}
     <span style="color:#98c379;">"gen_ai.usage.output_tokens"</span>: <span style="color:#d19a66;">76</span>,
     <span style="color:#98c379;">"gen_ai.usage.total_tokens"</span>: <span style="color:#d19a66;">519</span>
   },
-  <span style="color:#98c379;">"events"</span>: [
-    {
-      <span style="color:#98c379;">"name"</span>: <span style="color:#98c379;">"gen_ai.choice"</span>,
-      <span style="color:#98c379;">"attributes"</span>: {
-        <span style="color:#98c379;">"finish_reason"</span>: <span style="color:#98c379;">"tool_use"</span>,
-        <span style="color:#98c379;">"message"</span>: <span style="color:#98c379;">"{\"toolUse\":{\"name\":\"lookup_edition\",\"input\":{\"poem\":\"泊船瓜洲\",\"edition\":\"乙本\"}}}"</span>
-      }
+  <span style="color:#98c379;">"events"</span>: [{
+    <span style="color:#98c379;">"name"</span>: <span style="color:#98c379;">"gen_ai.choice"</span>,
+    <span style="color:#98c379;">"attributes"</span>: {
+      <span style="color:#98c379;">"finish_reason"</span>: <span style="color:#98c379;">"tool_use"</span>,
+      <span style="color:#98c379;">"message"</span>: { <span style="color:#98c379;">"toolUse"</span>: {
+        <span style="color:#98c379;">"name"</span>: <span style="color:#98c379;">"lookup_edition"</span>,
+        <span style="color:#98c379;">"input"</span>: { <span style="color:#98c379;">"poem"</span>: <span style="color:#98c379;">"泊船瓜洲"</span>, <span style="color:#98c379;">"edition"</span>: <span style="color:#98c379;">"乙本"</span> }
+      }}
     }
-  ]
+  }]
 }</code></pre>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">看这段 JSON 样本里的三个线索：耗时从 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">09:09:33.427Z</code> 到 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">09:09:34.932Z</code> 共 1,505 毫秒，输入 443 词元加输出 76 词元恰好等于 519 总词元，状态码为 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">OK</code>。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">但往下看 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">gen_ai.choice</code> 事件，<code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">finish_reason</code> 为 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">tool_use</code>，调用参数里的 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">edition</code> 却填成了 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">乙本</code>。这就是“接口全绿但语义已偏”的直接铁证。</p>
@@ -126,15 +127,19 @@ main{padding-bottom:52px}
 
 public <span style="color:#c678dd;font-weight:600;">class</span> ToolPerformanceInterceptor extends ToolInterceptor {
   @Override
-  public ToolCallResponse interceptToolCall(ToolCallRequest req, ToolCallHandler next) {
+  public ToolCallResponse interceptToolCall(
+      ToolCallRequest req, ToolCallHandler next) {
     long start = System.currentTimeMillis();
     <span style="color:#c678dd;font-weight:600;">try</span> {
       ToolCallResponse resp = next.call(req);
-      logMetric(<span style="color:#98c379;">"tool_ok:"</span> + req.getToolName(), <span style="color:#d19a66;">0</span>, System.currentTimeMillis() - start);
+      long costMs = System.currentTimeMillis() - start;
+      logMetric(<span style="color:#98c379;">"tool_ok:"</span> + req.getToolName(), <span style="color:#d19a66;">0</span>, costMs);
       <span style="color:#c678dd;font-weight:600;">return</span> resp;
     } catch (Exception e) {
-      logError(req.getToolName(), System.currentTimeMillis() - start, e.getMessage());
-      <span style="color:#c678dd;font-weight:600;">return</span> ToolCallResponse.of(req.getToolCallId(), req.getToolName(), <span style="color:#98c379;">"工具执行失败: "</span> + e.getMessage());
+      long costMs = System.currentTimeMillis() - start;
+      logError(req.getToolName(), costMs, e.getMessage());
+      String err = <span style="color:#98c379;">"工具执行失败: "</span> + e.getMessage();
+      <span style="color:#c678dd;font-weight:600;">return</span> ToolCallResponse.of(req.getToolCallId(), req.getToolName(), err);
     }
   }
 }</code></pre>
@@ -151,7 +156,7 @@ public <span style="color:#c678dd;font-weight:600;">class</span> ToolPerformance
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">它把四项核心能力收进同一界面：借助 LCEL 可视化追踪提示与中间链条的调试、基于数据集比对版本回归的测试、按准确性与连贯性跑基准的评估，以及实时追踪延迟错误率并联动告警的监控。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">当然，LangSmith 也有清晰边界：它要求团队兼具大模型与 DevOps 经验，初学者上手曲线较陡；生态上与 LangChain 深度耦合，脱离该体系的团队适配成本更高；企业级大规模高频评估与海量轨迹留存也会带来显著费用增长。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 1　MLflow、Langfuse 与 LangSmith 核心能力与选型对比</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;min-width:520px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">平台名称</th>
@@ -185,7 +190,7 @@ public <span style="color:#c678dd;font-weight:600;">class</span> ToolPerformance
 </tr>
 </tbody>
 </table>
-<h3 id="32-生产环境怎样顺着轨迹归因脱敏运维路由排障与全流程分析" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">3.2 生产环境怎样顺着轨迹归因<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——脱敏运维、路由排障与全流程分析</span></h3>
+</section><h3 id="32-生产环境怎样顺着轨迹归因脱敏运维路由排障与全流程分析" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">3.2 生产环境怎样顺着轨迹归因<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——脱敏运维、路由排障与全流程分析</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">开发期为了方便排障，前端界面常把模型思考过程和工具入参直接打印在屏幕上。但一旦上线，出于数据安全与商业合规考量，这些内部细节必须从用户侧界面彻底隐去，改由后端异步推送到 Langfuse 这类观测平台供工程师审阅。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">结合线上运维经验，执行轨迹最常帮团队秒级破案的有两类高频场景。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">第一类是<strong style="font-weight:700;color:#1b2736;">多模型主备路由混用故障</strong>。团队常在网关配置主备模型交替路由，对话途中切到备用模型却突然报错。</p>
@@ -194,7 +199,7 @@ public <span style="color:#c678dd;font-weight:600;">class</span> ToolPerformance
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">两款模型都能返回结果，调出轨迹对比各自生成的 SQL 与工具步骤，就能看清哪款模型在过滤条件与边界处理上更严谨，从而把分析任务路由给更合适的模型。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">把单条轨迹里的归因步骤收成一张排障速查表，遇到“结果与底本不符”时，按从上游到下游的顺序核查，就能避免在错误环节盲改提示词。</p>
 <p style="font-size:14.5px;line-height:24px;color:#1b2736;padding:14px 0 4px;margin:0;"><strong style="font-weight:700;color:#1b2736;">表 2　古诗校勘错答的四步轨迹归因对照</strong></p>
-<table style="width:100%;border-collapse:collapse;margin:10px 0 22px;table-layout:auto;font-size:14px;">
+<section style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 22px;"><table style="width:100%;border-collapse:collapse;margin:0;table-layout:auto;font-size:14px;">
 <thead>
 <tr>
 <th style="padding:9px 10px;border:1px solid #cfe0f2;background:#eaf3fc;color:#1d5494;font-weight:700;text-align:center;font-size:14px;line-height:22px;overflow-wrap:anywhere;">观察到的偏差</th>
@@ -225,11 +230,11 @@ public <span style="color:#c678dd;font-weight:600;">class</span> ToolPerformance
 </tr>
 </tbody>
 </table>
-<h2 id="四单条轨迹查完后怎样防长期退化并实现运维闭环" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">四、单条轨迹查完后，怎样防长期退化并实现运维闭环？</h2>
+</section><h2 id="四单条轨迹查完后怎样防长期退化并实现运维闭环" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">四、单条轨迹查完后，怎样防长期退化并实现运维闭环？</h2>
 <h3 id="41-昨天还很准的系统为什么慢慢变差模型漂移与响应质量监控" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">4.1 昨天还很准的系统为什么慢慢变差<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——模型漂移与响应质量监控</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">修完单条错答轨迹还不算结束。传统软件只要代码不动，行为基本恒定；AI 模型面对不断演变的真实用户请求和外部数据，即使一行代码没改，也可能逐渐产生偏离预期的输出，这种现象叫<strong style="font-weight:700;color:#1b2736;">模型漂移</strong>。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">靠单次抽查很难察觉缓慢退化，必须按批次聚合相似轨迹，盯紧三项模型漂移预警信号：响应模式随时间推移出现新的一致性偏差、输出质量或相关性曲线持续滑坡、以及延迟波动或算力利用率异常变化。漂移检测的价值在于提前预警，在准确率跌破业务红线前触发人工或自动干预。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">在响应质量维度，团队需要持续追踪五项核心指标：不同提示类型下的幻觉频率（定位诱发胡说的提问模式）、依赖外部核验或人工抽检的事实准确性、相似输入下的输出一致性、答案与用户意图的提示相关性，以及按提示类型拆分的延迟跟踪。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">在<strong style="font-weight:700;color:#1b2736;">响应质量</strong>维度，团队需要持续追踪五项核心指标：不同提示类型下的幻觉频率（定位诱发胡说的提问模式）、依赖外部核验或人工抽检的事实准确性、相似输入下的输出一致性、答案与用户意图的提示相关性，以及按提示类型拆分的延迟跟踪。</p>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">对应到古诗校勘场景（示意）：如果本周把“乙本误引”全部归聚到同一个 <code style="font:13.5px/1.6 Menlo,Consolas,'SFMono-Regular',monospace;color:#2463a8;background:#f0f6fd;padding:2px 5px;border-radius:3px;">experiment_id</code> 行李标签下，发现它们都集中在切流到新路由后的长注本查询里，就能立刻回滚路由策略，而不必等读者投诉积压成片。</p>
 <h3 id="42-海量轨迹看不过来怎么办手动观测局限与基于代理的自主排障" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">4.2 海量轨迹看不过来怎么办<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——手动观测局限与基于代理的自主排障</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">当线上智能体每天产出数百万条跨度与海量日志时，靠工程师肉眼翻图表很快撞墙。手动监控不仅耗费大量人力、极易漏看异常，而且根本无法随系统规模线性扩展，导致故障发现变慢、排障效率骤降。</p>
