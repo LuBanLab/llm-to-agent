@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 416" role="img" aria-labelledby="t d">
 <title id="t">AI 数据飞轮六步闭环与四类人类协作者分工</title>
-<desc id="d">上半部分展示数据处理、模型定制、模型评估、AI 护栏实施、自定义模型部署与企业数据优化构成的六步连续飞轮；下半部分展示数据工程师、AI 软件开发者、IT 与 MLOps 及人机回圈四类协作者分工。</desc>
+<desc id="d">上半部分展示数据处理、模型定制、模型评估、AI 护栏实施、自定义模型部署与企业数据优化构成的六步连续飞轮；下半部分展示数据工程师、AI 软件开发者、IT 与 MLOps 及人在回路四类协作者分工。</desc>
 <defs>
   <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
@@ -88,6 +88,6 @@
 <text x="418" y="378" text-anchor="middle" font-size="9.5" fill="#64748b">安全部署与权限管控</text>
 
 <rect x="500" y="344" width="142" height="44" rx="4" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.1"/>
-<text x="571" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">人机回圈与系统</text>
+<text x="571" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#1d5494">人在回路与系统</text>
 <text x="571" y="378" text-anchor="middle" font-size="9.5" fill="#3e4753">审核知识并一致回馈</text>
 </svg>

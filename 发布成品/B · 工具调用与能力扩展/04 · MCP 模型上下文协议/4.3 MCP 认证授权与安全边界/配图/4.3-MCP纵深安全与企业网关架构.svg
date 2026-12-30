@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390" role="img" aria-labelledby="t d">
 <title id="t">MCP 端到端四层纵深安全与企业网关架构</title>
-<desc id="d">按请求流向展示传输加密、身份授权、工具权限与审批防护栏、企业网关与合规审计四层安全防线</desc>
+<desc id="d">按请求流向展示传输加密、身份授权、工具权限与审批护栏、企业网关与合规审计四层安全防线</desc>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="640" height="390" fill="#ffffff"/>
 
@@ -27,7 +27,7 @@
 <rect x="20" y="190" width="128" height="76" rx="6" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.4"/>
 <text x="84" y="222" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d5494">第 3 层</text>
 <text x="84" y="242" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5494">工具权限与防护</text>
-<text x="164" y="214" font-size="11.5" font-weight="600" fill="#1f2937">允许/拒绝列表 · 动态审批（require_approval）· 输入输出防护栏</text>
+<text x="164" y="214" font-size="11.5" font-weight="600" fill="#1f2937">允许/拒绝列表 · 动态审批（require_approval）· 输入输出护栏</text>
 <text x="164" y="236" font-size="11" fill="#3e4753">configs &gt; default_config 缩窄工具面；高危写入人工审批；扫描拦截密钥外泄</text>
 <text x="164" y="254" font-size="10.5" fill="#c84b31">警示：MCP 图像结果先于业务代码入模，警惕间接提示注入，仅连可信源</text>
 

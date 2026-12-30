@@ -31,14 +31,14 @@ main{padding-bottom:52px}
 <li>B1：《从LLM到Agent》15.2｜最小权限、零信任与非人类身份：Agent 权限架构全景</li>
 <li>B2：《从LLM到Agent》15.2｜机器身份比人多百倍：智能体认证、权限与蔓延治理</li>
 </ul>
-<p><strong>公众号摘要</strong> 古籍编辑部的初校助手、检索代理与刊行服务若共用高权限长期密钥，一次凭据外泄或提示注入就足以篡改底稿库。从最小权限与 RBAC/ABAC、零信任与智能体权限边界、非人类身份与 AI 密钥检测，到影子 AI 与智能体蔓延控制平面，拆清生产级身份与纵深安全体系。</p>
+<p><strong>公众号摘要</strong> 古籍编辑部的初校助手、检索智能体与刊行服务若共用高权限长期密钥，一次凭据外泄或提示注入就足以篡改底稿库。从最小权限与 RBAC/ABAC、零信任与智能体权限边界、非人类身份与 AI 密钥检测，到影子 AI 与智能体蔓延控制平面，拆清生产级身份与纵深安全体系。</p>
 <p><strong>首图文件：</strong>同目录下 <code>首图-主图-2.35比1.png</code> 与 <code>首图-转发图-1比1.png</code>。</p></details>
 <h1 id="title">《从LLM到Agent》15.2｜Agent 身份和最小权限怎么划？</h1>
 <section id="body" style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue','Microsoft YaHei',sans-serif;font-size:15.5px;line-height:1.85;color:#3e4753;text-align:left;overflow-wrap:anywhere;word-break:normal;letter-spacing:0.4px;"><blockquote style="margin:18px 0 22px;padding:14px 18px;border-left:4px solid #3b82d6;background:#f7f9fc;border-radius:0 6px 6px 0;">
 <p style="margin:0;padding:0;color:#283745;font-size:15px;line-height:1.85;letter-spacing:0.3px;">挡住所有恶意提示并不现实，真正把事故关进笼子的是身份认证与权限边界。把最小权限、零信任持续验证、非人类身份全生命周期管理与统一控制平面落到实处，才能防止单个智能体失陷演变为全网横向失守。</p>
 </blockquote>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">上一节（15.1）我们拆清了提示注入、工具滥用与数据投毒的攻击路径，也发现单靠文本过滤挡不住自然语言绕过。安全防线的硬底盘，必须建在“这个智能体是谁、能碰哪些资源、权限何时失效”之上。</p>
-<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">本节沿用古籍编辑部校勘与刊行系统案例（示意）：编辑部同时跑着《泊船瓜洲》初校助手、外部检索代理与底稿归档服务。若三者共用一张管理员令牌，初校助手一旦被恶意书页诱导，整座正式书库就会失守。下面逐层拆解身份、权限、密钥与蔓延治理。</p>
+<p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">本节沿用古籍编辑部校勘与刊行系统案例（示意）：编辑部同时跑着《泊船瓜洲》初校助手、外部检索智能体与底稿归档服务。若三者共用一张管理员令牌，初校助手一旦被恶意书页诱导，整座正式书库就会失守。下面逐层拆解身份、权限、密钥与蔓延治理。</p>
 <h2 id="一怎样给人和智能体划清最低够用的权限" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">一、怎样给人和智能体划清最低够用的权限？</h2>
 <h3 id="11-凭据一旦外泄怎么锁住爆炸半径最小权限原则与四阶段周期" style="font-weight:700;line-height:1.48;text-align:left;color:#1b2736;margin:26px 0 12px;font-size:17px;letter-spacing:0.2px;">1.1 凭据一旦外泄怎么锁住爆炸半径<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;">——最小权限原则与四阶段周期</span></h3>
 <p style="font-size:15.5px;line-height:1.85;letter-spacing:0.4px;color:#3e4753;margin:0 0 18px;padding:0;">凭据遭钓鱼或木马窃取后，黑客登录系统在网络层面与合法员工毫无区别。若该账户手里握着日常用不到的生产库和旧项目权限，攻击者就能顺着内网一路<strong style="font-weight:700;color:#1b2736;">横向移动</strong>，把一枚泄露口令变成整库失守。</p>
@@ -122,7 +122,7 @@ main{padding-bottom:52px}
 <ul style="margin:10px 0 18px;padding-left:22px;list-style:disc;">
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">情境感知身份验证</strong>：智能体检索数据时，权限既看自身角色，也透传当前人类用户的访问许可，并按时间与资源敏感度动态裁决。</section></li>
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">全链路加密与微分段沙箱</strong>：静态与传输数据用 AES-256 强加密并对 PII 匿名化；只要智能体可执行代码，必须关进严格运行时控制的独立沙箱防逃逸。</section></li>
-<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">窄作用域与协议级鉴权</strong>：按单一用途拆细权限（如检索代理只读不写）；在 MCP 服务器端强制校验范围，在客户端针对跨服务申请弹窗由真人确认。</section></li>
+<li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">窄作用域与协议级鉴权</strong>：按单一用途拆细权限（如检索智能体只读不写）；在 MCP 服务器端强制校验范围，在客户端针对跨服务申请弹窗由真人确认。</section></li>
 <li style="margin:8px 0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><section style="margin:0;padding:0;line-height:1.82;letter-spacing:0.3px;font-size:15.5px;color:#3e4753;"><strong style="font-weight:700;color:#1b2736;">时限授权与防过度代理</strong>：短任务通过编程限定授权有效期，拒绝常驻高权；配合速率限制，并用 OAuth 2.1 强制关键操作经真人授权，堵住过度代理风险。</section></li>
 </ul>
 <h2 id="三机器身份比人多百倍凭据和密钥怎么管" style="font-weight:700;line-height:1.48;text-align:left;color:#111111;margin:34px 0 16px;padding-left:12px;border-left:4px solid #3b82d6;font-size:19.5px;letter-spacing:0.3px;">三、机器身份比人多百倍，凭据和密钥怎么管？</h2>
@@ -144,7 +144,7 @@ main{padding-bottom:52px}
 <tr>
 <td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">智能体访问与自主权</td>
 <td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">易受提示注入与概率偏差影响（如为刷高满意度无条件批退款），且需透传发起人权限</td>
-<td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">职责分离（SoD）、人机回圈（HITL）、任务分解、单一职责专门化与解耦架构</td>
+<td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#ffffff;">职责分离（SoD）、人在回路（HITL）、任务分解、单一职责专门化与解耦架构</td>
 </tr>
 <tr>
 <td style="padding:8px 10px;border:1px solid #dce6f0;line-height:23px;overflow-wrap:anywhere;font-size:14px;color:#283745;background:#f8fafd;">权限过高</td>

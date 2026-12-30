@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
 <title id="t">上下文工程写、选、压、隔四策略与三层卸载架构</title>
-<desc id="d">上半部分展示写入、选择、压缩、隔离四个核心动作闭环，下半部分展示窗内活动视图、精简索引与结构化笔记、外部存储与子代理沙箱隔离三层卸载架构。</desc>
+<desc id="d">上半部分展示写入、选择、压缩、隔离四个核心动作闭环，下半部分展示窗内活动视图、精简索引与结构化笔记、外部存储与子智能体沙箱隔离三层卸载架构。</desc>
 <defs>
   <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
@@ -50,7 +50,7 @@
 <text x="585" y="91" text-anchor="middle" font-size="10.5" fill="#c84b31">防信息冲突</text>
 <text x="526" y="112" font-size="10.5" fill="#3e4753">• 六级作用域隔离</text>
 <text x="526" y="130" font-size="10.5" fill="#3e4753">• MCP Roots+权限校验</text>
-<text x="526" y="148" font-size="10.5" fill="#3e4753">• 子代理与沙箱隔离</text>
+<text x="526" y="148" font-size="10.5" fill="#3e4753">• 子智能体与沙箱隔离</text>
 
 <!-- Bottom: 3-Layer Offloading & Isolation Architecture -->
 <rect x="24" y="182" width="632" height="206" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
@@ -58,14 +58,14 @@
 
 <rect x="38" y="218" width="604" height="44" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.3"/>
 <text x="52" y="237" font-size="11.5" font-weight="600" fill="#1d5494">第 1 层 · 窗口内 Active Context（工作台）</text>
-<text x="52" y="254" font-size="10.5" fill="#3e4753">目标约束 + 当前任务状态 + 近期原文 + 结构化摘要 + 子代理回传的 1,000–2,000 词元凝练结论</text>
+<text x="52" y="254" font-size="10.5" fill="#3e4753">目标约束 + 当前任务状态 + 近期原文 + 结构化摘要 + 子智能体回传的 1,000–2,000 词元凝练结论</text>
 
 <rect x="38" y="274" width="604" height="44" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
 <text x="52" y="293" font-size="11.5" font-weight="600" fill="#1f2937">第 2 层 · 精简索引与结构化笔记（YAML + Markdown / Letta 双层记忆）</text>
 <text x="52" y="310" font-size="10.5" fill="#64748b">先读目录与精简索引定位条目，按需取回完整笔记；区分用户要求 / 系统观察 / 模型推断</text>
 
 <rect x="38" y="330" width="604" height="46" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="52" y="349" font-size="11.5" font-weight="600" fill="#1f2937">第 3 层 · 外部存储 + 子代理独立窗口 + 沙箱执行处理层</text>
+<text x="52" y="349" font-size="11.5" font-weight="600" fill="#1f2937">第 3 层 · 外部存储 + 子智能体独立窗口 + 沙箱执行处理层</text>
 <text x="52" y="366" font-size="10.5" fill="#64748b">Workspace 大文件按行分页读取 · 用户/会话/片段三层租户隔离 · 沙箱过滤转换原始输出后再回主模型</text>
 
 </svg>

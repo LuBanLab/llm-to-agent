@@ -14,11 +14,11 @@
 <path d="M148 88 L188 112" stroke="#3b82d6" stroke-width="1.5"/>
 
 <rect x="192" y="20" width="142" height="52" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
-<text x="263" y="43" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">底本异文代理</text>
+<text x="263" y="43" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">底本异文智能体</text>
 <text x="263" y="62" text-anchor="middle" font-size="11.5" fill="#3e4753">并发查询多版本</text>
 
 <rect x="192" y="86" width="142" height="52" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
-<text x="263" y="109" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">典故考据代理</text>
+<text x="263" y="109" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1d5494">典故考据智能体</text>
 <text x="263" y="128" text-anchor="middle" font-size="11.5" fill="#3e4753">并发检索并消歧</text>
 
 <!-- Fan in to Synthesizer / Verifier -->

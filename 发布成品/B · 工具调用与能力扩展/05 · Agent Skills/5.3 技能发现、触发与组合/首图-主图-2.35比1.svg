@@ -29,6 +29,6 @@
 
   <rect x="0" y="186" width="326" height="54" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="163" y="211" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2937">组合执行与基线迭代</text>
-  <text x="163" y="231" text-anchor="middle" font-size="13" fill="#64748b">子代理隔离 · 容器复用 · 盲 A/B 评测</text>
+  <text x="163" y="231" text-anchor="middle" font-size="13" fill="#64748b">子智能体隔离 · 容器复用 · 盲 A/B 评测</text>
 </g>
 </svg>

@@ -44,6 +44,13 @@ BANNED_AI_PHRASES = (
     "拉通",
 )
 SIGNPOST_EMOJIS = ("1️⃣", "2️⃣", "3️⃣", "4️⃣", "⚠️", "💡", "🚀", "⬇️", "✅", "❌", "👉", "🔥")
+DRIFTED_TERMS = {
+    "人机回圈": "人在回路",
+    "子代理": "子智能体",
+    "父代理": "父智能体",
+    "多代理": "多智能体",
+    "持续精调": "持续微调",
+}
 REQUIRED_COVERS = (
     "首图-主图-2.35比1.svg",
     "首图-主图-2.35比1.png",
@@ -243,6 +250,9 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
         for phrase in BANNED_AI_PHRASES:
             if phrase in clean_s:
                 warnings.append(f"[AI_PHRASE] {rel}:L{i}: 含禁用/高频 AI 套话 `{phrase}`")
+        for bad_term, std_term in DRIFTED_TERMS.items():
+            if bad_term in clean_s:
+                errors.append(f"[TERM_DRIFT] {rel}:L{i}: 术语不统一 `{bad_term}` -> 应统一为 `{std_term}`")
 
         # Visible char length <= 140 for prose & list lines (exclude blockquotes)
         if not s.startswith(">"):

@@ -74,5 +74,5 @@
 <text x="458" y="280" font-size="10.5" fill="#1f2937">1. 公开榜单仅作初筛标尺</text>
 <text x="458" y="302" font-size="10.5" fill="#1f2937">2. 仓库级任务参考 SWE-bench</text>
 <text x="458" y="324" font-size="10.5" fill="#1f2937">3. 叠加内部业务测试集</text>
-<text x="458" y="346" font-size="10.5" font-weight="600" fill="#1d5494">4. 保留人机回圈把关安全</text>
+<text x="458" y="346" font-size="10.5" font-weight="600" fill="#1d5494">4. 保留人在回路把关安全</text>
 </svg>

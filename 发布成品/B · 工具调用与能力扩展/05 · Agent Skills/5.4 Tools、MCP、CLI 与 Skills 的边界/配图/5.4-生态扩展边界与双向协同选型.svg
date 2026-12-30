@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="t d">
 <title id="t">智能体本地生态五类扩展机制的职责边界</title>
-<desc id="d">对比 CLAUDE.md、Skills、MCP Skill、子代理与 Hook 五类机制在加载时机、执行隔离、远端限制和强制级别上的分工。</desc>
+<desc id="d">对比 CLAUDE.md、Skills、MCP Skill、子智能体与 Hook 五类机制在加载时机、执行隔离、远端限制和强制级别上的分工。</desc>
 <defs>
   <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
@@ -47,7 +47,7 @@
 
 <!-- Row 2: 2 wide cards -->
 <rect x="24" y="220" width="308" height="162" rx="6" fill="#ffffff" stroke="#3b82d6" stroke-width="1.3"/>
-<text x="40" y="245" font-size="12.5" font-weight="600" fill="#1d5494">4. 子代理（Subagent）与上下文隔离</text>
+<text x="40" y="245" font-size="12.5" font-weight="600" fill="#1d5494">4. 子智能体（Subagent）与上下文隔离</text>
 <text x="40" y="264" font-size="10.5" fill="#64748b">独立执行窗口 · 区分“隔离运行”与“对话分叉”</text>
 <line x1="40" y1="275" x2="316" y2="275" stroke="#cbd5e1" stroke-width="1"/>
 <text x="40" y="296" font-size="11" fill="#3e4753">• 技能配 context: fork → 不可见先前对话</text>

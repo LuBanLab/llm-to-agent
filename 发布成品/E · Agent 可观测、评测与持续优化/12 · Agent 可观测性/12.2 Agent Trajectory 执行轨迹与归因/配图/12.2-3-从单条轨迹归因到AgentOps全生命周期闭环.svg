@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" role="img" aria-labelledby="t d">
 <title id="t">从单条轨迹归因到 AgentOps 全生命周期运维闭环</title>
-<desc id="d">展示三层演进结构：上层由单条会话重播扩展到多轨迹漂移监测与基于代理的自主排障，下层接入 AgentOps 开发、测试沙盒、监控、反馈与治理五阶段闭环。</desc>
+<desc id="d">展示三层演进结构：上层由单条会话重播扩展到多轨迹漂移监测与基于智能体的自主排障，下层接入 AgentOps 开发、测试沙盒、监控、反馈与治理五阶段闭环。</desc>
 <defs>
   <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M1,1 L9,5 L1,9 z" fill="#3b82d6"/>
@@ -34,7 +34,7 @@
 <line x1="437" y1="109" x2="458" y2="109" stroke="#3b82d6" stroke-width="1.5" marker-end="url(#arr-b)"/>
 
 <rect x="462" y="48" width="194" height="122" rx="6" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="559" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">3. 代理自主排障</text>
+<text x="559" y="71" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2937">3. 智能体自主排障</text>
 <text x="476" y="94" font-size="10.5" fill="#3e4753">• 实时检测 + AI 根因归纳</text>
 <text x="476" y="114" font-size="10.5" fill="#3e4753">• 预置策略自动止血与降级</text>
 <text x="476" y="134" font-size="10.5" fill="#3e4753">• 预测性维护 + 持续学习</text>
