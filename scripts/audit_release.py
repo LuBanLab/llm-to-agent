@@ -8,10 +8,8 @@
      加粗健康度（无 ****、无未闭合 **、无括号误包）。
   2. 窄屏代码与表格：代码块 <=30 行、单行 <=90 字符、表格 <=5 列。
   3. 配图、封面与知乎.md：SVG XML 合法性、非占位模板图、同名 2x PNG 齐全且未过期、无孤儿图片、
-     双比例封面齐全、禁止残留 `.html` 或旧命名 `.md`、同节 `知乎.md` 齐全且与主稿同步（去微信元信息、
-     标题与主稿及发布清单完全一致、配图数量与图链完整、无裸露粗体风险）。
-  4. 发布清单与核算一致：同章发布清单存在、相对链接 0 断链、每节发布卡含合规主推标题前缀与 <=120 字公众号摘要且与主稿标题同步、
-     章节依据对应率（新版三分表：官方原文+公众号原文 >=90%、过渡词 <=10%；存量二分表：可对应 >=80%）与核心知识点采用率 >=90% 数学验算。
+     三比例封面齐全、禁止残留 `.html` 或旧命名 `.md`、同节 `知乎.md` 齐全且与主稿同步（去微信元信息、
+     首行标题与主稿完全一致、配图数量与图链完整、无裸露粗体风险）。
 
 用法示例：
   python3 scripts/audit_release.py                # 验收全部发布成品
@@ -324,7 +322,7 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
         ztxt = zhihu_path.read_text(encoding="utf-8")
         zlines = ztxt.splitlines()
 
-        # H1 check (must keep 《从LLM到Agent》X.Y｜ prefix; exact sync with checklist checked in audit_chapter_checklist)
+        # H1 check (must keep 《从LLM到Agent》X.Y｜ prefix and match 微信公众号.md H1)
         if not zlines or not zlines[0].startswith("# "):
             errors.append(f"[ZHIHU_H1] {zrel}: 缺少首行 # 主标题")
         else:
@@ -332,6 +330,10 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
             expected_zprefix = f"《从LLM到Agent》{sec_num}｜"
             if not ztitle.startswith(expected_zprefix):
                 errors.append(f"[ZHIHU_PREFIX] {zrel}: 知乎标题缺少前缀 `{expected_zprefix}` -> `{ztitle}`")
+            if lines and lines[0].startswith("# "):
+                md_title = lines[0][2:].strip()
+                if ztitle != md_title:
+                    errors.append(f"[ZHIHU_TITLE_SYNC] {zrel}: 标题 `{ztitle}` 与主稿标题 `{md_title}` 不一致")
 
         # Must not contain WeChat meta block
         if "> **公众号摘要**" in ztxt or "> **备选标题**" in ztxt:
@@ -371,167 +373,6 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
     return info
 
 
-def audit_chapter_checklist(chap_dir: Path, mds: list[Path], errors: list[str], warnings: list[str]) -> None:
-    cls = list(chap_dir.glob("*发布清单*.md"))
-    if len(cls) != 1:
-        errors.append(f"[CHECKLIST_COUNT] {chap_dir.relative_to(REPO_ROOT)}: 应有唯一发布清单，当前 {len(cls)} 份")
-        return
-    cl_path = cls[0]
-    rel = cl_path.relative_to(REPO_ROOT)
-    cl_txt = cl_path.read_text(encoding="utf-8")
-
-    # 1. Relative links in checklist (and forbid stale .html links)
-    for m in re.finditer(r"\]\((?:<)?([^)>#]+)(?:>)?\)", cl_txt):
-        target = m.group(1).strip()
-        if target.startswith(("http://", "https://", "mailto:", "#")):
-            continue
-        if target.lower().endswith(".html"):
-            errors.append(f"[CHECKLIST_HTML_LINK] {rel}: 禁止指向 .html `{target}`")
-        full = (chap_dir / target).resolve()
-        if not full.exists():
-            errors.append(f"[CHECKLIST_LINK] {rel}: 断链 `{target}`")
-
-    # 2. Title, summary & Zhihu H1 sync for every section in this chapter
-    for md in mds:
-        sec_dir = md.parent
-        sec_num = sec_dir.name.split()[0]
-        m_card = re.search(rf"^### {re.escape(sec_num)} 发布卡\b.*?(?=^### |\Z)", cl_txt, re.M | re.S)
-        if not m_card:
-            errors.append(f"[CHECKLIST_CARD_MISSING] {rel}: 缺少 `### {sec_num} 发布卡`")
-            continue
-        card = m_card.group(0)
-        m_title = re.search(r"^- \*\*主推标题\*\*[　\s]+(.+)$", card, re.M)
-        if not m_title:
-            errors.append(f"[CHECKLIST_TITLE_MISSING] {rel}: `### {sec_num} 发布卡` 缺少 `- **主推标题**`")
-        else:
-            wx_title = m_title.group(1).strip()
-            expected_prefix = f"《从LLM到Agent》{sec_num}｜"
-            if not wx_title.startswith(expected_prefix):
-                errors.append(f"[CHECKLIST_TITLE_PREFIX] {rel}: 主推标题缺少前缀 `{expected_prefix}` -> `{wx_title}`")
-            md_lines = md.read_text(encoding="utf-8").splitlines()
-            if md_lines and md_lines[0].startswith("# "):
-                md_title = md_lines[0][2:].strip()
-                if md_title != wx_title:
-                    errors.append(
-                        f"[TITLE_SYNC] {md.relative_to(REPO_ROOT)}: "
-                        f"主稿标题 `{md_title}` 与清单主推标题 `{wx_title}` 不一致"
-                    )
-            zhihu_path = sec_dir / "知乎.md"
-            if zhihu_path.is_file():
-                zlines = zhihu_path.read_text(encoding="utf-8").splitlines()
-                if zlines and zlines[0].startswith("# "):
-                    ztitle = zlines[0][2:].strip()
-                    if ztitle != wx_title:
-                        errors.append(
-                            f"[ZHIHU_TITLE_SYNC] {zhihu_path.relative_to(REPO_ROOT)}: "
-                            f"标题 `{ztitle}` 与清单主推标题 `{wx_title}` 不一致"
-                        )
-        m_sum = re.search(r"^- \*\*公众号摘要\*\*[　\s]+(.+)$", card, re.M)
-        if not m_sum:
-            errors.append(f"[CHECKLIST_SUMMARY_MISSING] {rel}: `### {sec_num} 发布卡` 缺少 `- **公众号摘要**`")
-        else:
-            summary = m_sum.group(1).strip()
-            if len(summary) > 120:
-                errors.append(
-                    f"[SUMMARY_GT_120] {rel} ({sec_num}): 公众号摘要 {len(summary)} 字（超出微信 120 字上限）"
-                )
-
-    # 3. Acceptance table math verification (dynamically parsed by Markdown header names)
-    checked_rows = 0
-    cl_lines = cl_txt.splitlines()
-    cur_headers: list[str] = []
-
-    def col_idx(headers: list[str], *keywords: str) -> int | None:
-        for idx, h in enumerate(headers):
-            if any(k in h for k in keywords):
-                return idx
-        return None
-
-    for idx_line, line in enumerate(cl_lines):
-        s = line.strip()
-        if not (s.startswith("|") and s.endswith("|")):
-            cur_headers = []
-            continue
-        cells = [c.strip() for c in s.strip("|").split("|")]
-        # Detect table header row
-        if idx_line + 1 < len(cl_lines) and re.match(r"^\|[\s:-]+\|", cl_lines[idx_line + 1].strip()):
-            cur_headers = cells
-            continue
-        if re.match(r"^\|[\s:-]+\|", s):
-            continue
-        if not cur_headers or not cells or not re.match(r"^(?:S)?\d+\.\d+$", cells[0]):
-            continue
-        if len(cells) != len(cur_headers):
-            continue
-
-        sec = cells[0]
-        i_off = col_idx(cur_headers, "官方原文", "官方摘录")
-        i_wx = col_idx(cur_headers, "公众号原文", "知识补充")
-        i_corr = col_idx(cur_headers, "可对应")
-        i_add = col_idx(cur_headers, "过渡词", "过渡衔接", "新增")
-        i_tot = col_idx(cur_headers, "讲解总数")
-        i_rate = col_idx(cur_headers, "对应率", "对应比例")
-        i_core = col_idx(cur_headers, "核心总数")
-        i_adopt = col_idx(cur_headers, "实质采用")
-        i_part = col_idx(cur_headers, "部分采用")
-        i_miss = col_idx(cur_headers, "未采用")
-        i_arate = col_idx(cur_headers, "采用率")
-        i_verdict = col_idx(cur_headers, "验收")
-
-        if i_off is not None and i_wx is not None and i_add is not None and i_tot is not None:
-            if all(cells[k].isdigit() for k in (i_off, i_wx, i_add, i_tot)):
-                checked_rows += 1
-                off = int(cells[i_off])
-                wx = int(cells[i_wx])
-                added = int(cells[i_add])
-                total = int(cells[i_tot])
-                grounded = off + wx
-                if grounded + added != total:
-                    errors.append(f"[MATH_CHARS] {rel} ({sec}): {off}+{wx}+{added} != {total}")
-                if total == 0 or (grounded / total) < 0.90:
-                    errors.append(f"[LOW_CORR] {rel} ({sec}): 章节依据对应率 < 90% ({grounded}/{total})")
-                elif i_rate is not None:
-                    expected_pct = f"{grounded / total * 100:.2f}%"
-                    if expected_pct not in cells[i_rate]:
-                        warnings.append(f"[PCT_ROUND] {rel} ({sec}): 对应率 `{cells[i_rate]}` vs 计算 {expected_pct}")
-        elif i_corr is not None and i_add is not None and i_tot is not None:
-            if cells[i_corr].isdigit() and cells[i_add].isdigit() and cells[i_tot].isdigit():
-                checked_rows += 1
-                corr, added, total = int(cells[i_corr]), int(cells[i_add]), int(cells[i_tot])
-                if corr + added != total:
-                    errors.append(f"[MATH_CHARS] {rel} ({sec}): {corr}+{added} != {total}")
-                if total == 0 or (corr / total) < 0.80:
-                    errors.append(f"[LOW_CORR] {rel} ({sec}): 原文对应率 < 80% ({corr}/{total})")
-                elif i_rate is not None:
-                    expected_pct = f"{corr / total * 100:.2f}%"
-                    if expected_pct not in cells[i_rate]:
-                        warnings.append(f"[PCT_ROUND] {rel} ({sec}): 对应率 `{cells[i_rate]}` vs 计算 {expected_pct}")
-
-        if i_core is not None and i_adopt is not None and i_part is not None and i_miss is not None:
-            if all(cells[k].isdigit() for k in (i_core, i_adopt, i_part, i_miss)):
-                checked_rows += 1
-                core_tot, adopt, part, miss = (
-                    int(cells[i_core]),
-                    int(cells[i_adopt]),
-                    int(cells[i_part]),
-                    int(cells[i_miss]),
-                )
-                if adopt + part + miss != core_tot:
-                    errors.append(f"[MATH_CORE] {rel} ({sec}): {adopt}+{part}+{miss} != {core_tot}")
-                if core_tot == 0 or (adopt / core_tot) < 0.90:
-                    errors.append(f"[LOW_ADOPT] {rel} ({sec}): 核心知识点采用率 < 90% ({adopt}/{core_tot})")
-                elif i_arate is not None:
-                    expected_apct = f"{adopt / core_tot * 100:.2f}%"
-                    if expected_apct not in cells[i_arate] and f"{adopt / core_tot * 100:.0f}%" not in cells[i_arate]:
-                        warnings.append(f"[APCT_ROUND] {rel} ({sec}): 采用率 `{cells[i_arate]}` vs 计算 {expected_apct}")
-
-        if i_verdict is not None and "通过" not in cells[i_verdict]:
-            errors.append(f"[VERDICT] {rel} ({sec}): 验收状态非通过 (`{cells[i_verdict]}`)")
-
-    if checked_rows == 0:
-        warnings.append(f"[NO_ACCEPT_TABLE] {rel}: 未识别到标准验收数据行")
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--chapter", help="按章号前缀筛选（如 04、15、S01）")
@@ -562,9 +403,6 @@ def main() -> int:
     for md in mds:
         articles.append(audit_article(md, errors, warnings))
         by_chapter.setdefault(md.parent.parent, []).append(md)
-
-    for chap_dir, chap_mds in sorted(by_chapter.items()):
-        audit_chapter_checklist(chap_dir, chap_mds, errors, warnings)
 
     report = {
         "articles_checked": len(articles),

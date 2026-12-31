@@ -190,23 +190,6 @@ def build_remote_url(repo_rel_posix: str, image_mode: str, branch: str) -> str:
     raise ValueError(f"Unsupported remote image_mode: {image_mode}")
 
 
-def load_title_from_checklist(sec_dir: Path) -> str:
-    """Read `- **主推标题**` for this section from the sibling chapter publish checklist."""
-    sec_num = sec_dir.name.split()[0]
-    chap_dir = sec_dir.parent
-    cls = sorted(chap_dir.glob("*发布清单*.md"))
-    if not cls:
-        raise FileNotFoundError(f"找不到同章发布清单：{chap_dir}")
-    cl_txt = cls[0].read_text(encoding="utf-8")
-    m_card = re.search(rf"^### {re.escape(sec_num)} 发布卡\b.*?(?=^### |\Z)", cl_txt, re.M | re.S)
-    if not m_card:
-        raise ValueError(f"发布清单缺少 `### {sec_num} 发布卡`：{cls[0]}")
-    m_title = re.search(r"^- \*\*主推标题\*\*[　\s]+(.+)$", m_card.group(0), re.M)
-    if not m_title:
-        raise ValueError(f"发布清单 `### {sec_num} 发布卡` 缺少 `- **主推标题**`：{cls[0]}")
-    return m_title.group(1).strip()
-
-
 def strip_wechat_meta(md_text: str) -> tuple[str | None, str]:
     """Return (optional_h1_title, pure_body_without_wechat_meta)."""
     lines = md_text.splitlines()
@@ -318,7 +301,7 @@ def convert_to_zhihu_markdown(
     raw_text = wechat_md.read_text(encoding="utf-8-sig")
     raw_title, body = strip_wechat_meta(raw_text)
     if raw_title is None:
-        raw_title = load_title_from_checklist(sec_dir)
+        raise ValueError(f"主稿缺少首行 `# ` 主标题：{wechat_md}")
     zhihu_title = format_zhihu_title(raw_title, keep_prefix=keep_prefix)
 
     lines = body.splitlines()
@@ -383,9 +366,6 @@ def needs_zhihu_render(wechat_md: Path, force: bool) -> bool:
     z_mtime = zhihu_md.stat().st_mtime
     if z_mtime < wechat_md.stat().st_mtime:
         return True
-    for cl in wechat_md.parent.parent.glob("*发布清单*.md"):
-        if z_mtime < cl.stat().st_mtime:
-            return True
     return False
 
 
