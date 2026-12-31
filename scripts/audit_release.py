@@ -3,14 +3,15 @@
 《从大模型到智能体》发布成品一键预发布验收脚本（CI / Linter）。
 
 检查范围：
-  1. 主稿结构与文风：唯一 # 主标题与前缀、H2 问句、H3 中文破折号、<=140 可见字符短段、
-     零感叹号/省略号/路标 Emoji/高频 AI 套话、加粗健康度（无 ****、无未闭合 **、无括号误包）。
+  1. 主稿结构与文风：微信公众号.md 首行唯一 `# 《从LLM到Agent》X.Y｜标题`（禁止含备选标题、公众号摘要及前置 `---` 元信息分隔线，便于直接导入公众号）、
+     H2 问句、H3 全角冒号 `：`（兼容存量 `——`）、<=140 可见字符短段、零感叹号/省略号/路标 Emoji/高频 AI 套话、
+     加粗健康度（无 ****、无未闭合 **、无括号误包）。
   2. 窄屏代码与表格：代码块 <=30 行、单行 <=90 字符、表格 <=5 列。
   3. 配图、封面与知乎.md：SVG XML 合法性、非占位模板图、同名 2x PNG 齐全且未过期、无孤儿图片、
      双比例封面齐全、禁止残留 `.html` 或旧命名 `.md`、同节 `知乎.md` 齐全且与主稿同步（去微信元信息、
-     标题一致、配图数量与图链完整、无裸露粗体风险）。
-  4. 发布清单与核算一致：同章发布清单存在、相对链接 0 断链、MD 主标题与公众号摘要与清单一致、
-     原文对应率 >=80% 与核心知识点采用率 >=90% 数学验算（同时兼容新版单表与 01-03 旧版双表）。
+     标题与主稿及发布清单完全一致、配图数量与图链完整、无裸露粗体风险）。
+  4. 发布清单与核算一致：同章发布清单存在、相对链接 0 断链、每节发布卡含合规主推标题前缀与 <=120 字公众号摘要且与主稿标题同步、
+     章节依据对应率（新版三分表：官方原文+公众号原文 >=90%、过渡词 <=10%；存量二分表：可对应 >=80%）与核心知识点采用率 >=90% 数学验算。
 
 用法示例：
   python3 scripts/audit_release.py                # 验收全部发布成品
@@ -29,7 +30,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PUB_ROOT = REPO_ROOT / "发布成品"
+PUB_ROOT = REPO_ROOT / "成品"
 
 BANNED_AI_PHRASES = (
     "综上所述",
@@ -132,18 +133,31 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
         "img_refs": 0,
     }
 
-    # 1. H1 check (outside fenced code blocks)
+    # 1. H1 title & no WeChat meta block check (unique line-1 # 《从LLM到Agent》X.Y｜标题, no 备选标题/公众号摘要/leading ---)
     h1_lines = []
     _in_fence = False
+    _seen_h2 = False
     for i, l in enumerate(lines, 1):
         st = l.strip()
         if st.startswith("```") or st.startswith("~~~"):
             _in_fence = not _in_fence
             continue
-        if not _in_fence and l.startswith("# ") and not l.startswith("## "):
+        if _in_fence:
+            continue
+        if st.startswith("## "):
+            _seen_h2 = True
+        if l.startswith("# ") and not l.startswith("## "):
             h1_lines.append((i, l))
+        if "**备选标题**" in st or "**公众号摘要**" in st:
+            errors.append(
+                f"[WX_FORBIDDEN_META] {rel}:L{i}: 微信公众号.md 不应包含备选标题或公众号摘要（统一维护在同章发布清单）"
+            )
+        if not _seen_h2 and st == "---":
+            errors.append(
+                f"[WX_FORBIDDEN_META_SEP] {rel}:L{i}: 微信公众号.md 开篇不应保留元信息分隔线 `---`"
+            )
     if len(h1_lines) != 1 or h1_lines[0][0] != 1:
-        errors.append(f"[H1] {rel}: 需要首行唯一 # 主标题（当前 {len(h1_lines)} 个）")
+        errors.append(f"[H1] {rel}: 需要首行唯一 `# ` 主标题（当前 {len(h1_lines)} 个）")
     else:
         title = h1_lines[0][1][2:].strip()
         expected_prefix = f"《从LLM到Agent》{sec_num}｜"
@@ -155,8 +169,6 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
     code_start = 0
     code_lines_cnt = 0
     referenced_imgs: set[str] = set()
-    in_meta_header = True
-    seen_sep = False
 
     for i, raw in enumerate(lines, 1):
         s = raw.strip()
@@ -177,13 +189,6 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
                 errors.append(f"[CODE_LINE_LEN] {rel}:L{i}: 代码行长 {len(raw)} 字符 (>90)")
             continue
 
-        if in_meta_header and s == "---":
-            seen_sep = True
-            in_meta_header = False
-            continue
-        if in_meta_header and s.startswith("## "):
-            in_meta_header = False
-
         # Forbidden residuals
         if re.search(r"\^(?:bk|cn2612)-", s):
             errors.append(f"[RESIDUAL_BLOCK_ID] {rel}:L{i}: 残留块标识")
@@ -199,8 +204,8 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
         if s.startswith("### "):
             h3 = s[4:].strip()
             if re.match(r"^\d+\.\d+ ", h3):
-                if "——" not in h3:
-                    errors.append(f"[H3_FORMAT] {rel}:L{i}: 三级标题缺少中文破折号 `——`: `{h3}`")
+                if "：" not in h3 and "——" not in h3:
+                    errors.append(f"[H3_FORMAT] {rel}:L{i}: 三级标题缺少全角冒号 `：`（或存量 `——`）: `{h3}`")
                 if re.search(r"\s-\s", h3):
                     errors.append(f"[H3_HYPHEN] {rel}:L{i}: 三级标题误用半角短横线: `{h3}`")
             continue
@@ -234,10 +239,8 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
             if "**" in m_cb.group(1):
                 errors.append(f"[BOLD_IN_CODE] {rel}:L{i}: 行内代码含 `**` 会触发微信渲染泄漏")
 
-        # Skip meta blockquotes / dividers / empty lines for prose checks
+        # Skip dividers / empty lines / headings for prose checks
         if not s or s.startswith("---") or s.startswith("#"):
-            continue
-        if in_meta_header and s.startswith(">"):
             continue
 
         # Punctuation / AI-isms / signpost emoji (skip quoted strings & inline code)
@@ -321,19 +324,14 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
         ztxt = zhihu_path.read_text(encoding="utf-8")
         zlines = ztxt.splitlines()
 
-        # H1 sync (no 《从LLM到Agent》 prefix)
+        # H1 check (must keep 《从LLM到Agent》X.Y｜ prefix; exact sync with checklist checked in audit_chapter_checklist)
         if not zlines or not zlines[0].startswith("# "):
             errors.append(f"[ZHIHU_H1] {zrel}: 缺少首行 # 主标题")
         else:
             ztitle = zlines[0][2:].strip()
-            if ztitle.startswith("《从LLM到Agent》"):
-                errors.append(f"[ZHIHU_PREFIX] {zrel}: 知乎标题未去除公众号专栏前缀 `{ztitle}`")
-            if h1_lines:
-                wx_title = h1_lines[0][1][2:].strip()
-                m_strip = re.match(r"^《从LLM到Agent》\s*[S]?\d+\.\d+\s*[｜|]\s*(.+)$", wx_title)
-                expected_ztitle = m_strip.group(1).strip() if m_strip else wx_title
-                if ztitle != expected_ztitle:
-                    errors.append(f"[ZHIHU_TITLE_SYNC] {zrel}: 标题 `{ztitle}` 与主稿 `{expected_ztitle}` 不一致")
+            expected_zprefix = f"《从LLM到Agent》{sec_num}｜"
+            if not ztitle.startswith(expected_zprefix):
+                errors.append(f"[ZHIHU_PREFIX] {zrel}: 知乎标题缺少前缀 `{expected_zprefix}` -> `{ztitle}`")
 
         # Must not contain WeChat meta block
         if "> **公众号摘要**" in ztxt or "> **备选标题**" in ztxt:
@@ -393,23 +391,50 @@ def audit_chapter_checklist(chap_dir: Path, mds: list[Path], errors: list[str], 
         if not full.exists():
             errors.append(f"[CHECKLIST_LINK] {rel}: 断链 `{target}`")
 
-    # 2. Title & summary sync for every MD in this chapter
+    # 2. Title, summary & Zhihu H1 sync for every section in this chapter
     for md in mds:
-        md_txt = md.read_text(encoding="utf-8")
-        first_line = md_txt.splitlines()[0].strip()
-        if first_line.startswith("# "):
-            title = first_line[2:].strip()
-            if title not in cl_txt:
-                errors.append(f"[TITLE_SYNC] {rel}: 未匹配主稿标题 `{title}`")
-        m_sum = re.search(r"> \*\*公众号摘要\*\*\n> (.+)", md_txt)
-        if m_sum:
+        sec_dir = md.parent
+        sec_num = sec_dir.name.split()[0]
+        m_card = re.search(rf"^### {re.escape(sec_num)} 发布卡\b.*?(?=^### |\Z)", cl_txt, re.M | re.S)
+        if not m_card:
+            errors.append(f"[CHECKLIST_CARD_MISSING] {rel}: 缺少 `### {sec_num} 发布卡`")
+            continue
+        card = m_card.group(0)
+        m_title = re.search(r"^- \*\*主推标题\*\*[　\s]+(.+)$", card, re.M)
+        if not m_title:
+            errors.append(f"[CHECKLIST_TITLE_MISSING] {rel}: `### {sec_num} 发布卡` 缺少 `- **主推标题**`")
+        else:
+            wx_title = m_title.group(1).strip()
+            expected_prefix = f"《从LLM到Agent》{sec_num}｜"
+            if not wx_title.startswith(expected_prefix):
+                errors.append(f"[CHECKLIST_TITLE_PREFIX] {rel}: 主推标题缺少前缀 `{expected_prefix}` -> `{wx_title}`")
+            md_lines = md.read_text(encoding="utf-8").splitlines()
+            if md_lines and md_lines[0].startswith("# "):
+                md_title = md_lines[0][2:].strip()
+                if md_title != wx_title:
+                    errors.append(
+                        f"[TITLE_SYNC] {md.relative_to(REPO_ROOT)}: "
+                        f"主稿标题 `{md_title}` 与清单主推标题 `{wx_title}` 不一致"
+                    )
+            zhihu_path = sec_dir / "知乎.md"
+            if zhihu_path.is_file():
+                zlines = zhihu_path.read_text(encoding="utf-8").splitlines()
+                if zlines and zlines[0].startswith("# "):
+                    ztitle = zlines[0][2:].strip()
+                    if ztitle != wx_title:
+                        errors.append(
+                            f"[ZHIHU_TITLE_SYNC] {zhihu_path.relative_to(REPO_ROOT)}: "
+                            f"标题 `{ztitle}` 与清单主推标题 `{wx_title}` 不一致"
+                        )
+        m_sum = re.search(r"^- \*\*公众号摘要\*\*[　\s]+(.+)$", card, re.M)
+        if not m_sum:
+            errors.append(f"[CHECKLIST_SUMMARY_MISSING] {rel}: `### {sec_num} 发布卡` 缺少 `- **公众号摘要**`")
+        else:
             summary = m_sum.group(1).strip()
             if len(summary) > 120:
                 errors.append(
-                    f"[SUMMARY_GT_120] {md.relative_to(REPO_ROOT)}: 公众号摘要 {len(summary)} 字（超出微信 120 字上限）"
+                    f"[SUMMARY_GT_120] {rel} ({sec_num}): 公众号摘要 {len(summary)} 字（超出微信 120 字上限）"
                 )
-            if summary not in cl_txt:
-                errors.append(f"[SUMMARY_SYNC] {rel}: `{md.parent.name}` 公众号摘要与清单不一致")
 
     # 3. Acceptance table math verification (dynamically parsed by Markdown header names)
     checked_rows = 0
@@ -440,8 +465,10 @@ def audit_chapter_checklist(chap_dir: Path, mds: list[Path], errors: list[str], 
             continue
 
         sec = cells[0]
+        i_off = col_idx(cur_headers, "官方原文", "官方摘录")
+        i_wx = col_idx(cur_headers, "公众号原文", "知识补充")
         i_corr = col_idx(cur_headers, "可对应")
-        i_add = col_idx(cur_headers, "新增")
+        i_add = col_idx(cur_headers, "过渡词", "过渡衔接", "新增")
         i_tot = col_idx(cur_headers, "讲解总数")
         i_rate = col_idx(cur_headers, "对应率", "对应比例")
         i_core = col_idx(cur_headers, "核心总数")
@@ -451,7 +478,23 @@ def audit_chapter_checklist(chap_dir: Path, mds: list[Path], errors: list[str], 
         i_arate = col_idx(cur_headers, "采用率")
         i_verdict = col_idx(cur_headers, "验收")
 
-        if i_corr is not None and i_add is not None and i_tot is not None:
+        if i_off is not None and i_wx is not None and i_add is not None and i_tot is not None:
+            if all(cells[k].isdigit() for k in (i_off, i_wx, i_add, i_tot)):
+                checked_rows += 1
+                off = int(cells[i_off])
+                wx = int(cells[i_wx])
+                added = int(cells[i_add])
+                total = int(cells[i_tot])
+                grounded = off + wx
+                if grounded + added != total:
+                    errors.append(f"[MATH_CHARS] {rel} ({sec}): {off}+{wx}+{added} != {total}")
+                if total == 0 or (grounded / total) < 0.90:
+                    errors.append(f"[LOW_CORR] {rel} ({sec}): 章节依据对应率 < 90% ({grounded}/{total})")
+                elif i_rate is not None:
+                    expected_pct = f"{grounded / total * 100:.2f}%"
+                    if expected_pct not in cells[i_rate]:
+                        warnings.append(f"[PCT_ROUND] {rel} ({sec}): 对应率 `{cells[i_rate]}` vs 计算 {expected_pct}")
+        elif i_corr is not None and i_add is not None and i_tot is not None:
             if cells[i_corr].isdigit() and cells[i_add].isdigit() and cells[i_tot].isdigit():
                 checked_rows += 1
                 corr, added, total = int(cells[i_corr]), int(cells[i_add]), int(cells[i_tot])
@@ -509,7 +552,7 @@ def main() -> int:
     articles: list[dict] = []
     by_chapter: dict[Path, list[Path]] = {}
 
-    # Guard against any stray .html anywhere under 发布成品/
+    # Guard against any stray .html anywhere under 成品/
     for h in sorted(PUB_ROOT.rglob("*.html")):
         if not args.chapter and not args.section:
             errors.append(f"[FORBIDDEN_HTML] {h.relative_to(REPO_ROOT)}: 发布成品不再保留 .html 文件")

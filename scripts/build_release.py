@@ -3,8 +3,8 @@
 《从大模型到智能体》发布成品固定化构建流水线：
 1. 将缺失或过期的 SVG（正文配图 + 微信双比例封面）通过 macOS qlmanage + sips 转为精确 2x PNG；
 2. 基于每节 `首图-主图-2.35比1.svg` 无损扩展生成 16:9 知乎专栏封面 `首图-知乎-16比9.png`（1920x1080）；
-3. 从各小节主稿 `微信公众号.md` 增量生成同目录 `知乎.md`（去除微信元信息与标题前缀、
-   折叠居中图注、转换 jsDelivr/GitHub/本地图链、自动修正 CommonMark 粗体边界）。
+3. 从各小节主稿 `微信公众号.md`（含首行 `# 《从LLM到Agent》X.Y｜标题`，无备选标题/摘要元信息块）增量生成同目录 `知乎.md`
+   （保留完整 `# 《从LLM到Agent》X.Y｜标题`、折叠居中图注、转换 jsDelivr/GitHub/本地图链、自动修正 CommonMark 粗体边界）。
 
 用法示例：
   python3 scripts/build_release.py                  # 增量构建全库缺失/过期的 PNG、知乎封面与 知乎.md
@@ -26,7 +26,7 @@ import tempfile
 from urllib.parse import quote
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PUB_ROOT = REPO_ROOT / "发布成品"
+PUB_ROOT = REPO_ROOT / "成品"
 
 GITHUB_OWNER_REPO = "LuBanLab/llm-to-agent"
 GITHUB_BRANCH = "main"
@@ -190,16 +190,35 @@ def build_remote_url(repo_rel_posix: str, image_mode: str, branch: str) -> str:
     raise ValueError(f"Unsupported remote image_mode: {image_mode}")
 
 
-def strip_wechat_meta(md_text: str) -> tuple[str, str]:
-    """Return (raw_h1_title, body_without_wechat_meta)."""
+def load_title_from_checklist(sec_dir: Path) -> str:
+    """Read `- **主推标题**` for this section from the sibling chapter publish checklist."""
+    sec_num = sec_dir.name.split()[0]
+    chap_dir = sec_dir.parent
+    cls = sorted(chap_dir.glob("*发布清单*.md"))
+    if not cls:
+        raise FileNotFoundError(f"找不到同章发布清单：{chap_dir}")
+    cl_txt = cls[0].read_text(encoding="utf-8")
+    m_card = re.search(rf"^### {re.escape(sec_num)} 发布卡\b.*?(?=^### |\Z)", cl_txt, re.M | re.S)
+    if not m_card:
+        raise ValueError(f"发布清单缺少 `### {sec_num} 发布卡`：{cls[0]}")
+    m_title = re.search(r"^- \*\*主推标题\*\*[　\s]+(.+)$", m_card.group(0), re.M)
+    if not m_title:
+        raise ValueError(f"发布清单 `### {sec_num} 发布卡` 缺少 `- **主推标题**`：{cls[0]}")
+    return m_title.group(1).strip()
+
+
+def strip_wechat_meta(md_text: str) -> tuple[str | None, str]:
+    """Return (optional_h1_title, pure_body_without_wechat_meta)."""
     lines = md_text.splitlines()
     idx = 0
     while idx < len(lines) and not lines[idx].strip():
         idx += 1
-    if idx >= len(lines) or not lines[idx].startswith("# "):
-        raise ValueError("主稿缺少首行 # 主标题")
-    raw_title = lines[idx][2:].strip()
-    rest = "\n".join(lines[idx + 1 :]).lstrip("\n")
+    raw_title: str | None = None
+    if idx < len(lines) and lines[idx].startswith("# "):
+        raw_title = lines[idx][2:].strip()
+        rest = "\n".join(lines[idx + 1 :]).lstrip("\n")
+    else:
+        rest = "\n".join(lines[idx:]).lstrip("\n")
 
     if rest.startswith(">"):
         m_sep = re.search(r"\n---\s*\n", rest)
@@ -210,7 +229,7 @@ def strip_wechat_meta(md_text: str) -> tuple[str, str]:
     return raw_title, rest
 
 
-def format_zhihu_title(raw_title: str, keep_prefix: bool = False) -> str:
+def format_zhihu_title(raw_title: str, keep_prefix: bool = True) -> str:
     if keep_prefix:
         return raw_title
     m = re.match(r"^《从LLM到Agent》\s*([S]?\d+\.\d+)\s*[｜|]\s*(.+)$", raw_title)
@@ -291,13 +310,15 @@ def convert_to_zhihu_markdown(
     wechat_md: Path,
     image_mode: str = "jsdelivr",
     branch: str = GITHUB_BRANCH,
-    keep_prefix: bool = False,
+    keep_prefix: bool = True,
 ) -> tuple[str, int]:
     """Convert `微信公众号.md` into Zhihu Column Markdown text. Returns (text, img_count)."""
     sec_dir = wechat_md.parent
 
     raw_text = wechat_md.read_text(encoding="utf-8-sig")
     raw_title, body = strip_wechat_meta(raw_text)
+    if raw_title is None:
+        raw_title = load_title_from_checklist(sec_dir)
     zhihu_title = format_zhihu_title(raw_title, keep_prefix=keep_prefix)
 
     lines = body.splitlines()
@@ -359,7 +380,13 @@ def needs_zhihu_render(wechat_md: Path, force: bool) -> bool:
     zhihu_md = wechat_md.parent / "知乎.md"
     if not zhihu_md.exists():
         return True
-    return zhihu_md.stat().st_mtime < wechat_md.stat().st_mtime
+    z_mtime = zhihu_md.stat().st_mtime
+    if z_mtime < wechat_md.stat().st_mtime:
+        return True
+    for cl in wechat_md.parent.parent.glob("*发布清单*.md"):
+        if z_mtime < cl.stat().st_mtime:
+            return True
+    return False
 
 
 def main() -> int:
@@ -375,7 +402,11 @@ def main() -> int:
         help="知乎.md 配图地址模式：jsdelivr（默认）/ github / local",
     )
     parser.add_argument("--branch", default=GITHUB_BRANCH, help=f"远端分支名（默认 {GITHUB_BRANCH}）")
-    parser.add_argument("--keep-prefix", action="store_true", help="知乎.md 保留《从LLM到Agent》X.Y｜标题前缀")
+    parser.add_argument(
+        "--strip-prefix",
+        action="store_true",
+        help="知乎.md 去除《从LLM到Agent》X.Y｜标题前缀（默认保留完整前缀）",
+    )
     parser.add_argument("--force", action="store_true", help="忽略时间戳，强制全量重建")
     parser.add_argument("--dry-run", action="store_true", help="仅列出待构建文件，不写入磁盘")
     parser.add_argument("--scale", type=int, default=2, help="PNG 渲染倍率（默认 2）")
@@ -455,7 +486,7 @@ def main() -> int:
                     md,
                     image_mode=args.image_mode,
                     branch=args.branch,
-                    keep_prefix=args.keep_prefix,
+                    keep_prefix=not args.strip_prefix,
                 )
                 out_zhihu.write_text(content, encoding="utf-8")
                 print(f"[OK ZHIHU] {out_zhihu.relative_to(REPO_ROOT)} (imgs={img_cnt}, mode={args.image_mode})")

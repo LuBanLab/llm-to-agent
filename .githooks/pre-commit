@@ -9,7 +9,7 @@ STAGED="$(git diff --cached --name-only --diff-filter=ACMR)"
 RUN_RELEASE=0
 RUN_REPO=0
 
-printf '%s\n' "$STAGED" | grep -qE '^(发布成品/|scripts/(audit_release|build_release)\.py)' && RUN_RELEASE=1 || true
+printf '%s\n' "$STAGED" | grep -qE '^(成品/|scripts/(audit_release|build_release)\.py)' && RUN_RELEASE=1 || true
 printf '%s\n' "$STAGED" | grep -qE '^(章节/|资料/|README\.md|从大模型到智能体\.md|scripts/audit_repo\.py)' && RUN_REPO=1 || true
 
 if [ "$RUN_RELEASE" -eq 1 ]; then

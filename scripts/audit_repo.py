@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-《从大模型到智能体》全库结构、原文库与三张资料表批量自检脚本（对应 AGENTS.md 第六节）。
+《从大模型到智能体》全库结构、原文库与资料表批量自检脚本（对应 AGENTS.md 第六节）。
 
 检查范围：
   1. Obsidian 双链与章节正文：全库 [[...]] 断链、空标题、`## 资料` 残留、`^bk-`/`^cn2612-` 残留、
-     代码围栏闭合、`> **来源**` 双链指向 `资料/原文/` 真实文档。
-  2. 原文库（资料/原文/）：无空目录、无多余小节子目录（深度固定为 篇/章/文件.md）、全局文件名唯一、
+     代码围栏闭合、`> **来源**` 双链指向 `资料/官方原文/` 真实文档。
+  2. 官方原文库（资料/官方原文/）：篇名与章节目录一致、无空目录、只允许 篇/文件.md、全局文件名唯一、
      顶部保留 `**原文链接**`、禁止收录公众号/知乎平台文章。
-  3. 三张资料表（公众号.md / 知乎.md / 其他.md）：声明条数与实际条数一致、知乎单层列表、
-     公众号无空标题且与章节目录一致、跨三表 URL 规范去重（长链 __biz+mid+idx、短链路径、知乎规范路径）、
+  3. 资料表（公众号.md / 其他.md）：声明条数与实际条数一致、
+     公众号无空标题且与章节目录一致、跨表 URL 规范去重（长链 __biz+mid+idx、短链路径等）、
      无尾缀与块标识残留。
   4. README.md 相对链接：全部有效无断链。
   5. 可选 --stats 输出全书 20 章统计明细，便于同步 AGENTS.md 第七节与 README.md。
@@ -31,8 +31,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 BOOK_INDEX = REPO_ROOT / "从大模型到智能体.md"
 CHAP_ROOT = REPO_ROOT / "章节"
 DATA_ROOT = REPO_ROOT / "资料"
-RAW_ROOT = DATA_ROOT / "原文"
-PUB_ROOT = REPO_ROOT / "发布成品"
+RAW_ROOT = DATA_ROOT / "官方原文"
+PUB_ROOT = REPO_ROOT / "成品"
 README_PATH = REPO_ROOT / "README.md"
 
 
@@ -75,26 +75,30 @@ def check_raw_docs(errors: list[str], warnings: list[str]) -> tuple[dict[str, Pa
     raw_files: list[Path] = []
 
     if not RAW_ROOT.is_dir():
-        errors.append("[RAW_DIR] 缺少 `资料/原文/` 目录")
+        errors.append("[RAW_DIR] 缺少 `资料/官方原文/` 目录")
         return raw_by_stem, {}
 
-    # Walk for empty dirs and excessive depth
+    parts = {p.name for p in CHAP_ROOT.glob("*") if p.is_dir() and not p.name.startswith(".")}
     for dirpath, dirnames, filenames in os.walk(RAW_ROOT):
         p = Path(dirpath)
         rel = p.relative_to(RAW_ROOT)
         depth = len(rel.parts)
         visible_files = [f for f in filenames if not f.startswith(".")]
-        visible_dirs = [d for d in dirnames if not d.startswith(".")]
-        if depth > 0 and not visible_files and not visible_dirs:
-            errors.append(f"[RAW_EMPTY_DIR] 资料/原文/{rel}: 空目录")
-        if depth >= 3:
-            errors.append(f"[RAW_EXTRA_SUBDIR] 资料/原文/{rel}: 禁止建小节子目录")
+        dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+        if depth > 0 and not visible_files and not dirnames:
+            errors.append(f"[RAW_EMPTY_DIR] 资料/官方原文/{rel}: 空目录")
+        if depth == 1 and p.name not in parts:
+            errors.append(f"[RAW_PART] 资料/官方原文/{rel}: 篇名与章节目录不一致")
+        if depth > 1:
+            errors.append(f"[RAW_EXTRA_SUBDIR] 资料/官方原文/{rel}: 篇内不得再建子目录")
 
         for fn in sorted(visible_files):
             fp = p / fn
             if fp.suffix.lower() != ".md":
                 warnings.append(f"[RAW_NON_MD] {fp.relative_to(REPO_ROOT)}: 非 Markdown 文件")
                 continue
+            if depth == 0:
+                errors.append(f"[RAW_NO_PART] {fp.relative_to(REPO_ROOT)}: 请放入对应的篇目录")
             raw_files.append(fp)
             stem = fp.stem
             if stem in raw_by_stem:
@@ -182,7 +186,7 @@ def check_chapters_and_links(raw_by_stem: dict[str, Path], errors: list[str], wa
                     errors.append(f"[SOURCE_NO_LINK] {rel}:L{lineno}: `> **来源**` 缺少双链")
                 for lk in links:
                     if lk not in raw_by_stem:
-                        errors.append(f"[SOURCE_NOT_RAW] {rel}:L{lineno}: 来源双链 `[[{lk}]]` 未指向 `资料/原文/`")
+                        errors.append(f"[SOURCE_NOT_RAW] {rel}:L{lineno}: 来源双链 `[[{lk}]]` 未指向 `资料/官方原文/`")
             if is_section and s.startswith("> **知识补充**"):
                 total_supplements += 1
                 per_chap[fp.parent.name]["supplements"] += 1
@@ -219,7 +223,6 @@ def check_chapters_and_links(raw_by_stem: dict[str, Path], errors: list[str], wa
 
 def check_link_tables(errors: list[str], warnings: list[str]) -> dict:
     wx_path = DATA_ROOT / "公众号.md"
-    zh_path = DATA_ROOT / "知乎.md"
     other_path = DATA_ROOT / "其他.md"
 
     # Build valid part/chapter/section sets from 章节/
@@ -306,7 +309,6 @@ def check_link_tables(errors: list[str], warnings: list[str]) -> dict:
         counts[key_name] = bullet_cnt
 
     scan_table(wx_path, "wechat", check_declared=True, check_headings=True)
-    scan_table(zh_path, "zhihu", check_declared=True, flat_only=True)
     scan_table(other_path, "other", check_declared=False)
     return counts
 
@@ -369,12 +371,12 @@ def main() -> int:
             f"=== 全库结构与资料批量自检报告 ===\n"
             f"书稿正文：{st['chapters']} 章 / {st['sections']} 节 | {st['manuscript_lines']:,} 行 | "
             f"{st['official_excerpts']:,} 官方摘录块 | {st['knowledge_supplements']} 知识补充块\n"
-            f"本地原文：{st['raw_docs_cited']}/{st['raw_docs_total']} 篇已在章节引用"
+            f"官方原文：{st['raw_docs_cited']}/{st['raw_docs_total']} 篇已在章节引用"
             + (f"（未引用：{', '.join(st['raw_docs_uncited'])}）" if st["raw_docs_uncited"] else "")
             + "\n"
-            f"资料索引：公众号 {table_stats.get('wechat', 0)} 条 | 知乎 {table_stats.get('zhihu', 0)} 条 | "
+            f"资料索引：公众号 {table_stats.get('wechat', 0)} 条 | "
             f"其他 {table_stats.get('other', 0)} 条\n"
-            f"发布成品：{st['published_sections']} 节主稿 | README 相对链接 {st['readme_links']} 条\n"
+            f"成品：{st['published_sections']} 节主稿 | README 相对链接 {st['readme_links']} 条\n"
             f"硬错误 (ERROR)：{len(errors)} | 提示警告 (WARN)：{len(warnings)}"
         )
         if errors:
