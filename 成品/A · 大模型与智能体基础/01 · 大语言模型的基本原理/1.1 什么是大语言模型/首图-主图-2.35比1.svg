@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
-<title id="t">大语言模型的原理与形态谱系</title><desc id="d">从预测下一个词元到完成任务</desc>
+<title id="t">从续写文字看懂大语言模型</title><desc id="d">从预测下一个词元到理解上下文</desc>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="940" height="400" fill="#f5f7fa"/>
 <text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
 <text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">1.1</text>
 <path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<text x="44" y="163" text-anchor="start" font-size="52" font-weight="600" fill="#1f2937" letter-spacing="1">大语言模型的</text>
-<text x="43" y="264" text-anchor="start" font-size="52" font-weight="700" fill="#1f2937" letter-spacing="1">原理与形态谱系</text>
-<text x="46" y="342" text-anchor="start" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="1">从预测下一个词元到完成任务</text>
-<g transform="translate(515,139) scale(.96)">
-<rect x="2.0" y="62.0" width="112" height="74" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
-<text x="58" y="110.2" text-anchor="middle" font-size="32" font-weight="600" fill="#1d5494" letter-spacing="0">明月</text>
-<path d="M114 99L153 99" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<path d="M153 40L153 159" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<path d="M153 40L185 40" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<path d="M174.78468900865838 44.08012516354281L185 40L174.78468900865838 35.91987483645719Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<text x="216" y="50" text-anchor="middle" font-size="29" font-weight="500" fill="#1f2937" letter-spacing="0">照</text>
-<rect x="249" y="30" width="126" height="20" rx="2" fill="#3b82d6" stroke="none" stroke-width="1.5"/>
-<path d="M153 100L185 100" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<path d="M174.78468900865838 104.0801251635428L185 100L174.78468900865838 95.9198748364572Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<text x="216" y="110" text-anchor="middle" font-size="29" font-weight="500" fill="#1f2937" letter-spacing="0">松</text>
-<rect x="249" y="90" width="76" height="20" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
-<path d="M153 160L185 160" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<path d="M174.78468900865838 164.08012516354282L185 160L174.78468900865838 155.91987483645718Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<text x="216" y="170" text-anchor="middle" font-size="29" font-weight="500" fill="#1f2937" letter-spacing="0">几</text>
-<rect x="249" y="150" width="25" height="20" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="44" y="163" text-anchor="start" font-size="52" font-weight="600" fill="#1f2937" letter-spacing="1">从续写文字</text>
+<text x="43" y="258" text-anchor="start" font-size="54" font-weight="700" fill="#1f2937" letter-spacing="1">看懂大语言模型</text>
+<text x="46" y="342" text-anchor="start" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="1">从预测下一个词元到理解上下文</text>
+<g transform="translate(508,139) scale(.96)">
+<rect x="0.0" y="62.0" width="120" height="74" rx="5" fill="#eaf3fc" stroke="#3b82d6" stroke-width="1.5"/>
+<text x="60" y="109" text-anchor="middle" font-size="28" font-weight="600" fill="#1d5494" letter-spacing="0">忘了带</text>
+<path d="M120 99L152 99" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M152 40L152 159" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M152 40L180 40" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M169.78468900865838 44.08012516354281L180 40L169.78468900865838 35.91987483645719Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="216" y="49" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">伞</text>
+<rect x="256" y="30" width="124" height="20" rx="2" fill="#3b82d6" stroke="none" stroke-width="1.5"/>
+<path d="M152 100L180 100" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M169.78468900865838 104.0801251635428L180 100L169.78468900865838 95.9198748364572Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="216" y="109" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">钥匙</text>
+<rect x="256" y="90" width="74" height="20" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<path d="M152 160L180 160" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M169.78468900865838 164.08012516354282L180 160L169.78468900865838 155.91987483645718Z" fill="#94a3b8" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="216" y="169" text-anchor="middle" font-size="25" font-weight="500" fill="#1f2937" letter-spacing="0">手机</text>
+<rect x="256" y="150" width="25" height="20" rx="2" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
 </g>
 </svg>

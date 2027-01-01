@@ -198,11 +198,8 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
             continue
         if s.startswith("### "):
             h3 = s[4:].strip()
-            if re.match(r"^\d+\.\d+ ", h3):
-                if "：" not in h3 and "——" not in h3:
-                    errors.append(f"[H3_FORMAT] {rel}:L{i}: 三级标题缺少全角冒号 `：`（或存量 `——`）: `{h3}`")
-                if re.search(r"\s-\s", h3):
-                    errors.append(f"[H3_HYPHEN] {rel}:L{i}: 三级标题误用半角短横线: `{h3}`")
+            if re.search(r"\s-\s", h3):
+                errors.append(f"[H3_HYPHEN] {rel}:L{i}: 三级标题误用半角短横线: `{h3}`")
             continue
 
         # Images

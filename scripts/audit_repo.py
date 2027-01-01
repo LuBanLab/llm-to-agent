@@ -53,20 +53,27 @@ def canonical_url_key(url: str) -> str:
     return f"other:{host}{path}" + (f"?{sp.query}" if sp.query else "")
 
 
-def strip_code_fences(lines: list[str]) -> list[tuple[int, str]]:
-    """Return (line_no, line) outside fenced code blocks, inserting a placeholder for code blocks."""
+def strip_code_fences(lines: list[str]) -> tuple[list[tuple[int, str]], bool]:
+    """Return ((line_no, line) outside fenced code blocks, is_balanced) per CommonMark fence length rules."""
     out = []
-    in_code = False
+    fence_char = ""
+    fence_len = 0
     for idx, line in enumerate(lines, 1):
         s = line.strip()
-        if s.startswith("```") or s.startswith("~~~"):
-            if not in_code:
+        if not fence_char:
+            m_open = re.match(r"^(`{3,}|~{3,})", s)
+            if m_open:
+                fence_char = m_open.group(1)[0]
+                fence_len = len(m_open.group(1))
                 out.append((idx, "<CODE_BLOCK>"))
-            in_code = not in_code
-            continue
-        if not in_code:
+                continue
             out.append((idx, line))
-    return out
+        else:
+            m_close = re.match(rf"^({re.escape(fence_char)}{{{fence_len},}})\s*$", s)
+            if m_close:
+                fence_char = ""
+                fence_len = 0
+    return out, (fence_char == "")
 
 
 def check_raw_docs(errors: list[str], warnings: list[str]) -> tuple[dict[str, Path], dict]:
@@ -153,12 +160,9 @@ def check_chapters_and_links(raw_by_stem: dict[str, Path], errors: list[str], wa
             st["sections"] += 1
             st["lines"] += len(lines)
 
-        # Fence balance check
-        fence_cnt = sum(1 for l in lines if l.strip().startswith("```") or l.strip().startswith("~~~"))
-        if fence_cnt % 2 != 0:
-            errors.append(f"[FENCE_UNCLOSED] {rel}: 代码围栏未闭合（共 {fence_cnt} 处围栏）")
-
-        outside = strip_code_fences(lines)
+        outside, fence_balanced = strip_code_fences(lines)
+        if not fence_balanced:
+            errors.append(f"[FENCE_UNCLOSED] {rel}: 代码围栏未闭合")
 
         # Check empty headings & forbidden residuals & wikilinks
         for idx_pos, (lineno, line) in enumerate(outside):
@@ -168,8 +172,9 @@ def check_chapters_and_links(raw_by_stem: dict[str, Path], errors: list[str], wa
             if is_section and s == "## 资料":
                 errors.append(f"[CHAP_REFS_BLOCK] {rel}:L{lineno}: 章节正文不得含 `## 资料` 区块")
 
-            # Wikilink validation
-            for m in re.finditer(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]", s):
+            # Wikilink validation (ignore literal inline code spans `...`)
+            s_no_code = re.sub(r"`[^`]+`", "", s)
+            for m in re.finditer(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]", s_no_code):
                 target = m.group(1).strip()
                 if target not in vault_targets:
                     errors.append(f"[BROKEN_WIKILINK] {rel}:L{lineno}: 找不到双链目标 `[[{target}]]`")
