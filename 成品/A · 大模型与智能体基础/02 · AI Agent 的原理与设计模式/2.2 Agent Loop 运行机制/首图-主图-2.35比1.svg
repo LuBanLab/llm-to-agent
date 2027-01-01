@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
-<title id="t">Agent Loop 是怎样运转并停下来的？</title><desc id="d">感知、执行、状态机与终止边界</desc>
+<title id="t">Agent Loop 的运行与终止机制</title><desc id="d">感知、执行、状态机与终止边界</desc>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="940" height="400" fill="#f5f7fa"/>
 <text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
 <text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">2.2</text>
 <path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
-<text x="44" y="168" text-anchor="start" font-size="48" font-weight="600" fill="#1f2937" letter-spacing="0.5">Agent Loop 是怎样</text>
-<text x="43" y="256" text-anchor="start" font-size="46" font-weight="700" fill="#1f2937" letter-spacing="0.5">运转并停下来的？</text>
+<text x="44" y="168" text-anchor="start" font-size="48" font-weight="600" fill="#1f2937" letter-spacing="0.5">Agent Loop 的</text>
+<text x="43" y="256" text-anchor="start" font-size="48" font-weight="700" fill="#1f2937" letter-spacing="0.5">运行与终止机制</text>
 <text x="46" y="336" text-anchor="start" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="0.8">感知、执行、状态机与终止边界</text>
 
 <g transform="translate(535,118)">

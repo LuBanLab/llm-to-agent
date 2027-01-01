@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
-<title id="t">大模型是如何训练的？</title><desc id="d">预训练、监督微调与偏好对齐</desc>
+<title id="t">大模型的训练、微调与对齐流程</title><desc id="d">预训练、监督微调与偏好对齐</desc>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="940" height="400" fill="#f5f7fa"/>
 <text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
 <text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">1.4</text>
 <path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<text x="44" y="163" text-anchor="start" font-size="53" font-weight="600" fill="#1f2937" letter-spacing="1">大模型是</text>
-<text x="43" y="264" text-anchor="start" font-size="68" font-weight="700" fill="#1f2937" letter-spacing="1">如何训练的？</text>
+<text x="44" y="163" text-anchor="start" font-size="50" font-weight="600" fill="#1f2937" letter-spacing="1">大模型的训练、</text>
+<text x="43" y="264" text-anchor="start" font-size="52" font-weight="700" fill="#1f2937" letter-spacing="1">微调与对齐流程</text>
 <text x="46" y="342" text-anchor="start" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="1">预训练、监督微调与偏好对齐</text>
 <g transform="translate(515,139) scale(.96)">
 <rect x="-0.5" y="10.0" width="87" height="58" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>

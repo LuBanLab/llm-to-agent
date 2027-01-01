@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
-<title id="t">大模型怎样把文字变成向量？</title><desc id="d">从分词到嵌入向量</desc>
+<title id="t">大模型把文字变成向量的过程</title><desc id="d">从分词到嵌入向量</desc>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="600" height="600" fill="#f5f7fa"/>
 <text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
 <text x="556" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">1.2</text>
 <path d="M44 83L556 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<text x="300" y="158" text-anchor="middle" font-size="51" font-weight="600" fill="#1f2937" letter-spacing="0">大模型怎样</text>
-<text x="300" y="246" text-anchor="middle" font-size="60" font-weight="700" fill="#1f2937" letter-spacing="0">把文字变成向量？</text>
+<text x="300" y="158" text-anchor="middle" font-size="48" font-weight="600" fill="#1f2937" letter-spacing="0">大模型把文字</text>
+<text x="300" y="246" text-anchor="middle" font-size="48" font-weight="700" fill="#1f2937" letter-spacing="0">变成向量的过程</text>
 <text x="300" y="311" text-anchor="middle" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="0">从分词到嵌入向量</text>
 <g transform="translate(124,365) scale(.92)">
 <text x="47" y="22" text-anchor="middle" font-size="26" font-weight="600" fill="#1d5494" letter-spacing="0">春风</text>

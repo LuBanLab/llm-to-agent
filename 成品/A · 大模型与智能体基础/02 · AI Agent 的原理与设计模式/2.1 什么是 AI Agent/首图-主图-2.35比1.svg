@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
-<title id="t">AI Agent 和聊天机器人差在哪？</title><desc id="d">从单轮文本回复到闭环执行任务</desc>
+<title id="t">AI Agent 的核心构成与边界</title><desc id="d">从单轮文本回复到闭环执行任务</desc>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="940" height="400" fill="#f5f7fa"/>
 <text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
 <text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">2.1</text>
 <path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
-<text x="44" y="168" text-anchor="start" font-size="50" font-weight="600" fill="#1f2937" letter-spacing="1">AI Agent 和</text>
-<text x="43" y="256" text-anchor="start" font-size="44" font-weight="700" fill="#1f2937" letter-spacing="1">聊天机器人差在哪？</text>
+<text x="44" y="168" text-anchor="start" font-size="48" font-weight="600" fill="#1f2937" letter-spacing="1">AI Agent 的</text>
+<text x="43" y="256" text-anchor="start" font-size="48" font-weight="700" fill="#1f2937" letter-spacing="1">核心构成与边界</text>
 <text x="46" y="336" text-anchor="start" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="0.8">从单轮文本回复到闭环执行任务</text>
 
 <!-- Minimalist right graphic: Chatbot (linear stop) vs Agent (closed loop) -->

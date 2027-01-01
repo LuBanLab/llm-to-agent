@@ -4,7 +4,7 @@
 
 检查范围：
   1. 主稿结构与文风：微信公众号.md 首行唯一 `# 《从LLM到Agent》X.Y｜标题`（禁止含备选标题、公众号摘要及前置 `---` 元信息分隔线，便于直接导入公众号）、
-     H2 问句、H3 全角冒号 `：`（兼容存量 `——`）、<=140 可见字符短段、零感叹号/省略号/路标 Emoji/高频 AI 套话、
+     H2 陈述短语（兼容存量旧稿问句）、H3 全角冒号 `：`（兼容存量 `——`）、<=140 可见字符短段、零感叹号/省略号/路标 Emoji/高频 AI 套话、
      加粗健康度（无 ****、无未闭合 **、无括号误包）。
   2. 窄屏代码与表格：代码块 <=30 行、单行 <=90 字符、表格 <=5 列。
   3. 配图、封面与知乎.md：SVG XML 合法性、非占位模板图、同名 2x PNG 齐全且未过期、无孤儿图片、
@@ -193,11 +193,8 @@ def audit_article(md_path: Path, errors: list[str], warnings: list[str]) -> dict
         if s == "## 资料":
             errors.append(f"[RESIDUAL_REFS] {rel}:L{i}: 禁止保留 `## 资料` 区块")
 
-        # Headings
+        # Headings (H2 recommends declarative phrase; allow legacy question-style H2 in B-F without failing)
         if s.startswith("## "):
-            h2 = s[3:].strip()
-            if not (h2.endswith("？") or "总结" in h2 or h2.startswith("附录")):
-                warnings.append(f"[H2_QUESTION] {rel}:L{i}: 二级标题非问句 `{h2}`")
             continue
         if s.startswith("### "):
             h3 = s[4:].strip()

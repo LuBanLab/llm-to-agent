@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="t d">
-<title id="t">复杂任务怎么拆解、反思和验收？</title><desc id="d">外部计划、动态重规划与事实验收</desc>
+<title id="t">复杂任务的拆解、反思与验收</title><desc id="d">外部计划、动态重规划与事实验收</desc>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="600" height="600" fill="#f5f7fa"/>
 <text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
 <text x="556" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">2.4</text>
 <path d="M44 83L556 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
-<text x="300" y="156" text-anchor="middle" font-size="46" font-weight="600" fill="#1f2937">复杂任务怎么拆解、</text>
-<text x="300" y="236" text-anchor="middle" font-size="48" font-weight="700" fill="#1f2937">反思和验收？</text>
+<text x="300" y="156" text-anchor="middle" font-size="48" font-weight="600" fill="#1f2937">复杂任务的</text>
+<text x="300" y="236" text-anchor="middle" font-size="44" font-weight="700" fill="#1f2937">拆解、反思与验收</text>
 <text x="300" y="296" text-anchor="middle" font-size="24" font-weight="500" fill="#1d5494">外部计划、动态重规划与事实验收</text>
 
 <g transform="translate(116,334)">

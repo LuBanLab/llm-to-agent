@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="t d">
-<title id="t">大模型如何一步步生成回答？</title><desc id="d">从预测概率到采样解码。图中只列概率前三项。</desc>
+<title id="t">大模型的推理生成与显存瓶颈</title><desc id="d">从预测概率到采样解码。图中只列概率前三项。</desc>
 <style>text{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="940" height="400" fill="#f5f7fa"/>
 <text x="44" y="57" text-anchor="start" font-size="23" font-weight="600" fill="#1d5494" letter-spacing="1.1">从 LLM 到 Agent</text>
 <text x="896" y="57" text-anchor="end" font-size="27" font-weight="600" fill="#1d5494" letter-spacing="1">1.5</text>
 <path d="M44 83L896 83" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>
-<text x="44" y="163" text-anchor="start" font-size="53" font-weight="600" fill="#1f2937" letter-spacing="1">大模型如何</text>
-<text x="43" y="264" text-anchor="start" font-size="53" font-weight="700" fill="#1f2937" letter-spacing="1">一步步生成回答？</text>
+<text x="44" y="163" text-anchor="start" font-size="52" font-weight="600" fill="#1f2937" letter-spacing="1">大模型的推理</text>
+<text x="43" y="264" text-anchor="start" font-size="52" font-weight="700" fill="#1f2937" letter-spacing="1">生成与显存瓶颈</text>
 <text x="46" y="342" text-anchor="start" font-size="25" font-weight="500" fill="#1d5494" letter-spacing="1">从预测概率到采样解码</text>
 <g transform="translate(515,139) scale(.96)">
 <rect x="4.0" y="61.0" width="126" height="76" rx="5" fill="#f7f9fc" stroke="#cbd5e1" stroke-width="1.5"/>
